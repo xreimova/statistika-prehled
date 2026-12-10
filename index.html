@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistika – přehled látky (MUNI Statistika 1)</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#cbd5e1;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#d97706;--purple:#7c3aed;--teal:#0d9488}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+nav#toc{position:fixed;top:0;left:0;bottom:0;width:250px;overflow-y:auto;overscroll-behavior:contain;background:#0f172a;color:#e2e8f0;padding:56px 12px 16px;font-size:14px;z-index:20;transition:transform .25s}
+body.navhidden nav#toc{transform:translateX(-100%)}
+#navbtn{position:fixed;top:10px;left:10px;z-index:30;border:0;background:#2563eb;color:#fff;font-size:14px;padding:7px 12px;border-radius:8px;cursor:pointer;box-shadow:0 2px 6px #0004}
+h2.chap,h3{scroll-margin-top:12px}
+nav#toc h2{font-size:15px;margin:0 0 10px;color:#fff}
+nav#toc a{display:block;color:#cbd5e1;text-decoration:none;padding:5px 8px;border-radius:6px}
+nav#toc a:hover{background:#1e293b;color:#fff}
+nav#toc a.bonus{color:#fbbf24}
+main{margin-left:250px;padding:24px 28px 80px;max-width:1150px;transition:margin .25s}
+body.navhidden main{margin-left:auto;margin-right:auto}
+@media(max-width:1000px){main{margin-left:0!important;padding:56px 14px 80px}nav#toc{box-shadow:4px 0 16px #0006}}
+@media print{nav#toc,#navbtn,.top{display:none}main{margin:0;max-width:none}}
+h1{font-size:30px;margin:0 0 6px}
+h2.chap{font-size:25px;margin:48px 0 8px;padding:10px 14px;border-radius:10px;color:#fff;background:var(--blue)}
+h3{font-size:19px;margin:26px 0 8px}
+h4{font-size:16px;margin:14px 0 4px}
+.sub{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{border-left:5px solid var(--blue);background:#eff6ff;padding:10px 14px;border-radius:8px;margin:10px 0}
+.box.green{border-color:var(--green);background:#f0fdf4}
+.box.red{border-color:var(--red);background:#fef2f2}
+.box.amber{border-color:var(--amber);background:#fffbeb}
+.box.purple{border-color:var(--purple);background:#f5f3ff}
+.f{font-family:"Cambria Math","Times New Roman",serif;font-size:18px;background:#f8fafc;border:1px dashed var(--line);padding:8px 12px;border-radius:8px;margin:6px 0;overflow-x:auto}
+.f small{font-family:"Segoe UI",sans-serif;font-size:13px;color:var(--mut)}
+.simple{background:#ecfdf5;border:1px dashed #6ee7b7;padding:6px 12px;border-radius:8px;margin:4px 0 10px;font-size:15px}
+.simple b{color:#047857}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.fr i{font-style:normal;padding:0 4px}
+.fr i:first-child{border-bottom:1.5px solid currentColor}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#e2e8f0}
+code,pre{font-family:Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:10px 14px;border-radius:8px;overflow-x:auto;font-size:13.5px;line-height:1.45}
+code{background:#e2e8f0;padding:1px 5px;border-radius:4px;font-size:14px}
+a.ref{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--blue)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:#e2e8f0;color:#334155;margin-right:4px}
+/* strom rozhodování */
+ul.tree,ul.tree ul{list-style:none;margin:0;padding:0}
+ul.tree ul{margin-left:20px;padding-left:16px;border-left:2px solid #94a3b8}
+ul.tree li{position:relative;margin:7px 0}
+ul.tree ul>li::before{content:"";position:absolute;left:-16px;top:16px;width:14px;border-top:2px solid #94a3b8}
+.q{display:inline-block;background:#dbeafe;border:2px solid #60a5fa;padding:4px 10px;border-radius:8px;font-weight:600}
+.a{display:inline-block;background:#fef3c7;border:1.5px solid #f59e0b;padding:1px 8px;border-radius:6px;font-size:14px;font-weight:600;margin-right:6px}
+.a.y{background:#dcfce7;border-color:#16a34a;color:#166534}
+.a.n{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+.a::before{content:"➜ ";font-weight:900}
+.r{display:inline-block;background:#dcfce7;border:2px solid #22c55e;padding:4px 10px;border-radius:8px;font-weight:600}
+.r.no{background:#fee2e2;border-color:#ef4444}
+.plot{width:100%;max-width:640px;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;display:block;margin:8px 0}
+.plot.wide{max-width:860px}
+details{margin:10px 0}
+details>summary{cursor:pointer;font-weight:600;padding:8px 12px;border-radius:8px;background:#e2e8f0}
+details.gretl>summary{background:#ede9fe;color:#5b21b6}
+details.gretl{border:1px solid #c4b5fd;border-radius:8px;padding:0 0 8px}
+details.gretl>*:not(summary){margin-left:12px;margin-right:12px}
+details.more>summary{background:#e0f2fe;color:#075985}
+.bonusline{margin:60px 0 10px;border:0;border-top:5px dashed var(--amber)}
+.interp{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;font-size:15px}
+.interp div:nth-child(odd){font-weight:700;color:#334155}
+.widget input,.widget select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:15px}
+.widget .out{margin-top:10px;padding:10px 14px;border-radius:8px;background:#f1f5f9;font-weight:600}
+.top{position:fixed;right:16px;bottom:16px;background:var(--blue);color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:13px;box-shadow:0 2px 6px #0004}
+</style>
+</head>
+<body>
+<button id="navbtn" type="button" aria-label="Zobrazit nebo skrýt obsah">☰ Obsah</button>
+<nav id="toc">
+  <h2>📊 Statistika 1 – přehled</h2>
+  <a href="#uvod">0. Úvod a mapa učiva</a>
+  <a href="#pojmy">1. Základní pojmy, typy dat</a>
+  <a href="#popisna">2. Popisná statistika</a>
+  <a href="#eda">3. Grafy a průzkum dat</a>
+  <a href="#pravd">4. Pravděpodobnost</a>
+  <a href="#rozdeleni">5. Rozdělení pravděpodobnosti</a>
+  <a href="#odhady">6. Odhady (intervaly spolehlivosti)</a>
+  <a href="#testovani">7. Testování hypotéz</a>
+  <a href="#interpretace">7b. Jak číst výstupy testů</a>
+  <a href="#korelace">8. Korelace</a>
+  <a href="#regrese">9. Regrese (10.1–10.4)</a>
+  <a href="#tahak">📌 Tahák všech testů</a>
+  <a href="#bonus" class="bonus">⭐ BONUS: 10.5 a dál</a>
+</nav>
+
+<main>
+<h1>Statistika 1 – přehled látky</h1>
+<p class="sub">Podle přednášek MUNI (Statistické metody a zpracování dat 1, 2026). Stručně, v blocích a rozhodovacích stromech. Fialové roletky <b>🟣 MENDELU</b> obsahují rozšiřující látku (včetně postupů v programu Gretl).</p>
+
+<!-- ================= 0. ÚVOD ================= -->
+<h2 class="chap" id="uvod">0. Úvod a mapa učiva</h2>
+
+<div class="grid">
+  <div class="box"><b>Rychlá orientace: kde co najdeš</b>
+    <ul>
+      <li><b>Čtení výstupů testů</b> (Shapiro–Wilk, F-test, t-test): co vyšlo, H₀, H₁ a závěr → <a class="ref" href="#interpretace">7b</a></li>
+      <li><b>Rozdělení pravděpodobnosti</b> (např. binomické: co to je a k čemu slouží) → <a class="ref" href="#rozdeleni">5</a></li>
+      <li><b>Typy dat:</b> nominální × ordinální a k čemu slouží → <a class="ref" href="#pojmy">1</a></li>
+      <li>Jednoduché výpočty: pravděpodobnost, průměr, rozptyl → <a class="ref" href="#popisna">2</a>, <a class="ref" href="#pravd">4</a></li>
+      <li>Regrese je zpracována do kapitoly 10.4; kapitola 10.5 a dál je v <a class="ref" href="#bonus">bonusu</a> na konci.</li>
+    </ul>
+  </div>
+  <div class="box amber"><b>Jak s přehledem pracovat</b>
+    <ul>
+      <li><b>Zelený pruh „Jednoduše“</b> pod vzorcem = totéž lidsky, bez matematiky.</li>
+      <li><b>💡 bloky</b> vysvětlují, <i>proč</i> se něco počítá a co výsledek znamená.</li>
+      <li><b>📝 příklady</b> jsou počítané krok za krokem, výstupy z R jsou skutečné.</li>
+      <li>Výpočty se ve cvičeních dělají v <b>R</b>; vzorce je dobré znát, aby člověk rozuměl výsledku.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Celá statistika na jednom obrázku</h3>
+<ul class="tree card">
+  <li><span class="q">Mám data. Co s nimi chci?</span>
+    <ul>
+      <li><span class="a">jen je popsat</span> <span class="r">Popisná statistika</span> (průměr, rozptyl, grafy) → <a class="ref" href="#popisna">kap. 2</a>, <a class="ref" href="#eda">3</a>
+        <br><small class="sub">Závěry platí jen pro tento soubor dat, nedají se zobecnit.</small></li>
+      <li><span class="a">z výběru usuzovat na celek</span> <span class="r">Induktivní statistika</span> (opírá se o pravděpodobnost a rozdělení → <a class="ref" href="#pravd">4</a>, <a class="ref" href="#rozdeleni">5</a>)
+        <ul>
+          <li><span class="a">chci odhadnout hodnotu</span> <span class="r">Odhady a intervaly spolehlivosti</span> → <a class="ref" href="#odhady">6</a></li>
+          <li><span class="a">chci ověřit tvrzení</span> <span class="r">Testování hypotéz</span> → <a class="ref" href="#testovani">7</a></li>
+          <li><span class="a">chci zjistit souvislost dvou veličin</span> <span class="r">Korelace</span> (jak silná) → <a class="ref" href="#korelace">8</a>, <span class="r">Regrese</span> (jaký tvar) → <a class="ref" href="#regrese">9</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<div class="box purple">
+  <b>🟣 MENDELU:</b> v roletkách s fialovým záhlavím je rozšiřující látka (Gretl, jedno- a dvouvýběrové testy, test dobré shody, kombinatorika, další rozdělení, ANOVA).
+</div>
+
+<!-- ================= 1. POJMY ================= -->
+<h2 class="chap" id="pojmy" style="background:#0d9488">1. Základní pojmy a typy dat</h2>
+
+<div class="grid">
+  <div class="card"><h4>Populace × výběr</h4>
+    <table>
+      <tr><th></th><th>Populace (základní soubor)</th><th>Výběr (výběrový soubor)</th></tr>
+      <tr><td>Co to je</td><td>všechno, co nás zajímá</td><td>část populace, kterou jsme změřili</td></tr>
+      <tr><td>Rozsah</td><td><b>N</b></td><td><b>n</b></td></tr>
+      <tr><td>Průměr</td><td><b>μ</b> (parametr)</td><td><b>x̄</b> (charakteristika)</td></tr>
+      <tr><td>Směr. odchylka</td><td><b>σ</b></td><td><b>s</b></td></tr>
+      <tr><td>Rozptyl</td><td><b>σ²</b></td><td><b>s²</b></td></tr>
+    </table>
+    <p class="simple"><b>Jednoduše:</b> populace = všichni obyvatelé Brna, výběr = 500 lidí, které jsme se zeptali. Z výběru odhadujeme parametry populace. Výběr musí být <b>náhodný a reprezentativní</b>.</p>
+  </div>
+  <div class="card"><h4>Statistická jednotka, soubor, znak</h4>
+    <ul>
+      <li><b>Jednotka</b> = jeden prvek (stanice, obec, měření). Musí být vymezená věcně, časově a prostorově.</li>
+      <li><b>Soubor</b> = všechny jednotky stejného druhu.</li>
+      <li><b>Znak</b> = vlastnost, kterou sledujeme (teplota, typ půdy).</li>
+    </ul>
+    <ul class="tree">
+      <li><span class="q">Znak je…</span>
+        <ul>
+          <li><span class="a">kvalitativní (slovní)</span> alternativní (2 varianty: ano/ne) nebo množný (víc variant)</li>
+          <li><span class="a">kvantitativní (číselný)</span> diskrétní (počty, celá čísla) nebo spojitý (měřené, libovolná hodnota)</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<h3>Škály měření – nejdůležitější rozlišení</h3>
+<div class="card">
+<ul class="tree">
+  <li><span class="q">Dají se hodnoty seřadit od menší po větší?</span>
+    <ul>
+      <li><span class="a">NE</span> <span class="r">NOMINÁLNÍ</span> jen názvy kategorií
+        <br><small>Příklad: typ půdy, způsob využití území (land use), pohlaví, ano/ne.</small></li>
+      <li><span class="a">ANO</span> <span class="q">Mají rozdíly mezi hodnotami číselný smysl (o kolik)?</span>
+        <ul>
+          <li><span class="a">NE</span> <span class="r">ORDINÁLNÍ</span> pořadí je známé, rozestupy ne
+            <br><small>Příklad: řád toku, síla větru (Beaufort), bonita půdy, známky, hodnocení 1–5 hvězdiček.</small></li>
+          <li><span class="a">ANO</span> <span class="q">Znamená nula „nic / neexistuje“?</span>
+            <ul>
+              <li><span class="a">NE</span> <span class="r">INTERVALOVÁ</span> <small>Příklad: teplota v °C (0 °C neznamená „žádná teplota“, a 20 °C není „dvakrát tak teplo“ než 10 °C).</small></li>
+              <li><span class="a">ANO</span> <span class="r">POMĚROVÁ</span> <small>Příklad: srážky v mm, délka, výška, počet obyvatel. 20 mm je dvakrát víc než 10 mm.</small></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+<table>
+  <tr><th>Škála</th><th>Co s ní lze</th><th>Vhodná míra polohy</th><th>Typ testů</th></tr>
+  <tr><td><b>Nominální</b><br><small>kvalitativní</small></td><td>jen rovná se / nerovná se; počítat četnosti</td><td><b>modus</b></td><td>χ² (kontingence)</td></tr>
+  <tr><td><b>Ordinální</b><br><small>kvalitativní</small></td><td>navíc větší / menší (pořadí)</td><td>+ <b>medián</b>, kvantily</td><td>neparametrické (pořadové), Spearman</td></tr>
+  <tr><td><b>Intervalová</b><br><small>kvantitativní (metrická)</small></td><td>navíc rozdíly (odčítání)</td><td>+ <b>průměr</b></td><td>parametrické (t-test, F-test, Pearson)</td></tr>
+  <tr><td><b>Poměrová</b><br><small>kvantitativní (metrická)</small></td><td>navíc podíly (dělení)</td><td>+ geometrický průměr, variační koeficient</td><td>parametrické</td></tr>
+</table>
+<table>
+  <tr><th>Veličina</th><th>Škála</th><th>Proč</th></tr>
+  <tr><td>typ půdy, způsob využití území (les, pole, zástavba)</td><td><b>nominální</b></td><td>jen názvy, žádné pořadí</td></tr>
+  <tr><td>třída bonity půdy (1–5), síla větru podle Beauforta</td><td><b>ordinální</b></td><td>pořadí známe, ale rozdíl mezi 1. a 2. třídou nemusí být stejný jako mezi 4. a 5.</td></tr>
+  <tr><td>teplota vzduchu v °C</td><td><b>intervalová</b></td><td>rozdíly mají smysl (o 5 °C víc), ale 0 °C neznamená „žádná teplota“</td></tr>
+  <tr><td>roční úhrn srážek v mm, počet obyvatel obce</td><td><b>poměrová</b></td><td>nula = nic; 200 mm je dvakrát víc než 100 mm</td></tr>
+</table>
+<div class="box"><b>Jak si to zapamatovat:</b> nominální = <i>jména</i>, ordinální = <i>pořadí</i>, intervalová = <i>rozdíly</i>, poměrová = <i>podíly (s nulou)</i>. Každá další škála umí všechno, co ta předchozí. Intervalová a poměrová dohromady se jmenují <b>metrická (kardinální)</b> data.</div>
+</div>
+
+<div class="grid">
+  <div class="card"><h4>Popisná × induktivní statistika</h4>
+    <b>Popisná:</b> třídí a shrnuje data (tabulky, grafy, průměr…), nezobecňuje.<br>
+    <b>Induktivní:</b> z výběru usuzuje na celek s vypočtenou spolehlivostí (odhady, testy).
+  </div>
+  <div class="card"><h4>Náhodný výběr</h4>
+    Každý prvek populace má stejnou šanci, že se do výběru dostane. Typy: prostý, mechanický (každý k-tý), oblastní (stratifikovaný), vícestupňový.
+  </div>
+</div>
+
+<!-- ================= 2. POPISNÁ ================= -->
+<h2 class="chap" id="popisna" style="background:#16a34a">2. Popisná statistika</h2>
+
+<h3>2.1 Četnosti</h3>
+<table>
+  <tr><th>Značka</th><th>Název</th><th>Význam</th></tr>
+  <tr><td>nᵢ</td><td>absolutní četnost</td><td>kolik hodnot spadá do kategorie / intervalu</td></tr>
+  <tr><td>fᵢ = nᵢ / n</td><td>relativní četnost</td><td>podíl (desetinné číslo nebo %)</td></tr>
+  <tr><td>Nᵢ, Fᵢ</td><td>kumulované četnosti</td><td>součet po aktuální kategorii (od začátku „nabalujeme“)</td></tr>
+</table>
+<div class="f">Počet intervalů (Sturges): m = 1 + 3,3 · log₁₀(n) <small>např. n = 100 → 1 + 3,3·2 ≈ 8 intervalů (rozumně 5 až 20)</small></div>
+
+<h3>2.2 Míry polohy – kde „leží“ data</h3>
+<div class="card">
+<ul class="tree">
+  <li><span class="q">Kterou míru polohy použít?</span>
+    <ul>
+      <li><span class="a">nominální data</span> <span class="r">MODUS</span> nejčetnější hodnota (nejvyšší sloupec)</li>
+      <li><span class="a">ordinální data, odlehlé hodnoty nebo šikmé rozdělení</span> <span class="r">MEDIÁN</span> prostřední hodnota seřazených dat, extrémy mu nevadí</li>
+      <li><span class="a">metrická data, symetrické rozdělení</span> <span class="r">PRŮMĚR</span> těžiště dat (citlivý na extrémy)</li>
+      <li><span class="a">růst v čase, procenta, poměry</span> <span class="r">GEOMETRICKÝ PRŮMĚR</span></li>
+    </ul>
+  </li>
+</ul>
+</div>
+
+<div class="grid">
+<div class="card"><h4>Aritmetický průměr</h4>
+  <div class="f">x̄ = <span class="fr"><i>Σ xᵢ</i><i>n</i></span> &nbsp;(sumace i = 1…n)</div>
+  <div class="simple"><b>Jednoduše:</b> všechno sečtu a vydělím počtem.</div>
+  <div class="f">vážený: x̄ = <span class="fr"><i>Σ xᵢ · nᵢ</i><i>Σ nᵢ</i></span></div>
+  <div class="simple"><b>Jednoduše:</b> každou hodnotu vynásobím jejím počtem (váhou) a vydělím součtem vah. Např. denní teplota (T₇ + T₁₄ + 2·T₂₁) / 4.</div>
+  <small>Vlastnosti: Σ(xᵢ − x̄) = 0; přičtu-li ke všem k, průměr se zvýší o k; vynásobím-li všechny k, průměr se k-krát zvětší.</small>
+</div>
+<div class="card"><h4>Geometrický průměr</h4>
+  <div class="f">x̄g = ⁿ√(x₁ · x₂ · … · xₙ)</div>
+  <div class="simple"><b>Jednoduše:</b> vynásobím všechno a vezmu n-tou odmocninu. Používá se pro kladná čísla a tempa růstu. Např. z hodnot 2 a 8 je √16 = 4 (aritmetický by byl 5).</div>
+  <h4>Medián a kvantily</h4>
+  Data seřadím. Medián = uprostřed (50 % pod, 50 % nad); u sudého n průměr dvou prostředních hodnot. <b>Kvartily</b> Q₁ (25 %), Q₂ = medián, Q₃ (75 %); decily po 10 %, percentily po 1 %.
+</div>
+</div>
+
+<div class="card"><h4>💡 Proč existují dvě „středy“? Příklad s odlehlou hodnotou</h4>
+Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
+<b>Průměr</b> = (4 + 5 + 6 + 7 + 100) / 5 = <b>24,4</b>. Žádný zaměstnanec ale nemá ani zdaleka 24 tisíc, průměr stáhl nahoru jediný extrém.<br>
+<b>Medián</b> = prostřední hodnota seřazených dat = <b>6</b>. Ten vystihuje „typického“ zaměstnance.
+<div class="simple"><b>Jednoduše:</b> průměr je „těžiště“ a jedna extrémní hodnota ho přetáhne. Medián se extrému nehne. U šikmých dat a dat s odlehlými hodnotami (srážky, příjmy) proto dává větší smysl medián.</div></div>
+
+<h3>2.3 Míry variability – jak moc se data „rozbíhají“</h3>
+<table>
+  <tr><th>Míra</th><th>Vzorec (matematicky)</th><th>Jednoduše</th></tr>
+  <tr><td><b>Variační rozpětí R</b></td><td>R = x<sub>max</sub> − x<sub>min</sub></td><td>největší minus nejmenší (jen dvě hodnoty, hrubé)</td></tr>
+  <tr><td><b>Rozptyl s²</b></td><td>s² = <span class="fr"><i>Σ (xᵢ − x̄)²</i><i>n</i></span> &nbsp; (pro odhad: dělíme <b>n − 1</b>)</td><td>průměr čtverců odchylek od průměru (v jednotkách na druhou)</td></tr>
+  <tr><td><b>Směr. odchylka s</b></td><td>s = √s²</td><td>typická odchylka od průměru (ve stejných jednotkách jako data)</td></tr>
+  <tr><td><b>Variační koeficient v</b></td><td>v = <span class="fr"><i>s</i><i>x̄</i></span> · 100 %</td><td>směrodatná odchylka jako % z průměru; hodí se pro porovnání souborů s různou úrovní</td></tr>
+  <tr><td><b>Mezikvartilové rozpětí IQR</b></td><td>IQR = Q₃ − Q₁</td><td>šířka „krabice“ v boxplotu = rozpětí prostředních 50 % dat</td></tr>
+</table>
+<div class="box amber"><b>Pozor na n a n − 1:</b> v popisné statistice se rozptyl počítá dělením <b>n</b>. Ale když z výběru <b>odhadujeme</b> rozptyl populace, dělí se <b>n − 1</b> (nezkreslený odhad; ztratili jsme 1 stupeň volnosti tím, že jsme použili x̄). Funkce <code>var()</code> a <code>sd()</code> v R vždy dělí <b>n − 1</b>.</div>
+
+<div class="card"><h4>📝 Počítaný příklad: data 4, 8, 6, 5, 7</h4>
+<table>
+  <tr><th>xᵢ</th><th>xᵢ − x̄</th><th>(xᵢ − x̄)²</th></tr>
+  <tr><td>4</td><td>−2</td><td>4</td></tr><tr><td>8</td><td>2</td><td>4</td></tr><tr><td>6</td><td>0</td><td>0</td></tr><tr><td>5</td><td>−1</td><td>1</td></tr><tr><td>7</td><td>1</td><td>1</td></tr>
+  <tr><th>Σ = 30</th><th>Σ = 0 ✔</th><th>Σ = 10</th></tr>
+</table>
+x̄ = 30/5 = <b>6</b> · medián = <b>6</b> · R = 8 − 4 = <b>4</b><br>
+s² (dělím n) = 10/5 = <b>2</b> · s² (dělím n−1) = 10/4 = <b>2,5</b> · s = √2,5 ≈ <b>1,58</b> · v = 1,58/6 ≈ <b>26 %</b>
+</div>
+
+<div class="card"><h4>💡 Proč se rozptyl počítá právě takhle?</h4>
+Dva soubory mají stejný průměr 10, ale chovají se jinak: <b>A = 9, 10, 11</b> a <b>B = 0, 10, 20</b>.
+<ul>
+  <li><b>Proč odchylky umocňujeme:</b> odchylky od průměru se vždy vyruší (součet je 0), takže součet by nic neřekl. Čtverce jsou kladné a velké odchylky „trestají“ víc než malé.</li>
+  <li><b>Proč pak odmocňujeme:</b> rozptyl je v jednotkách na druhou (°C²). Směrodatná odchylka je zpět v °C, takže si ji umíme představit.</li>
+  <li><b>Proč n − 1:</b> průměr jsme spočítali ze stejných dat, takže data k němu leží o něco blíž, než by ležela k pravému μ populace. Dělení n by rozptyl systematicky podhodnotilo, dělení n − 1 to vyrovná. (Jakmile známe průměr a n − 1 hodnot, poslední je už dopočítaná, volně se mění jen n − 1 hodnot. Tomu se říká stupně volnosti.)</li>
+</ul>
+A: odchylky −1, 0, 1 → s² = (1 + 0 + 1) / 2 = <b>1</b>, s = 1. B: odchylky −10, 0, 10 → s² = 200 / 2 = <b>100</b>, s = 10. Stejný průměr, ale B je mnohem rozptýlenější.
+</div>
+
+<h3>2.4 Míry tvaru rozdělení</h3>
+<div class="grid">
+<div class="card"><h4>Šikmost (asymetrie)</h4>
+  <div class="f">α = <span class="fr"><i>Σ (xᵢ − x̄)³</i><i>n · s³</i></span></div>
+  <ul>
+    <li><b>α = 0</b> souměrné (průměr = medián = modus)</li>
+    <li><b>α &gt; 0</b> dlouhý <b>pravý</b> ocas (modus &lt; medián &lt; průměr), typicky srážky</li>
+    <li><b>α &lt; 0</b> dlouhý <b>levý</b> ocas (průměr &lt; medián &lt; modus)</li>
+  </ul>
+</div>
+<div class="card"><h4>Špičatost (exces)</h4>
+  <div class="f">ε = <span class="fr"><i>Σ (xᵢ − x̄)⁴</i><i>n · s⁴</i></span> − 3</div>
+  <ul>
+    <li><b>ε = 0</b> jako normální rozdělení</li>
+    <li><b>ε &gt; 0</b> špičatější (víc hodnot kolem středu a v ocasech)</li>
+    <li><b>ε &lt; 0</b> plošší</li>
+  </ul>
+</div>
+</div>
+<div id="g_skew"></div>
+<div id="g_kurt"></div>
+
+<!-- ================= 3. EDA ================= -->
+<h2 class="chap" id="eda" style="background:#0891b2">3. Průzkumová analýza dat (EDA) a grafy</h2>
+<div class="box"><b>EDA = podívat se na data dřív, než s nimi cokoli počítáš</b> („garbage in, garbage out“). Tři kroky: <b>① zkoumání zvláštností</b> (chyby, chybějící hodnoty, odlehlé hodnoty, šikmost) → <b>② ověření předpokladů</b> (normalita, nezávislost, homogenita, velikost vzorku) → <b>③ transformace dat</b>, když předpoklady neplatí.</div>
+
+<div class="grid">
+<div class="card"><h4>Krabičkový graf (boxplot, „graf pěti čísel“)</h4>
+  <div id="g_box"></div>
+  Ukazuje najednou úroveň (medián), variabilitu (výška krabice), šikmost (je medián uprostřed?) a odlehlé hodnoty. Skvěle se hodí na <b>porovnání více souborů</b>.
+  <div class="f">Hranice svorek: Q₁ − 1,5·IQR a Q₃ + 1,5·IQR <small>vše za hranicí = odlehlá hodnota (kolečko)</small></div>
+  <div class="simple"><b>Jak číst:</b> medián uprostřed krabice a svorky stejně dlouhé → souměrné rozdělení. Medián blíž k Q₁ a delší horní svorka → rozdělení zešikmené doprava (typicky srážky). Širší krabice = větší variabilita. Při porovnání dvou souborů se hned vidí, který leží výš a který je rozptýlenější.</div>
+</div>
+<div class="card"><h4>Další grafy</h4>
+  <ul>
+    <li><b>Histogram:</b> sloupce četností spojitých dat. Z něj poznám tvar rozdělení, shluky, mezery, odlehlé hodnoty.</li>
+    <li><b>Polygon četností:</b> čára spojující středy intervalů.</li>
+    <li><b>Součtová čára (kumulativní):</b> z ní se čtou kvantily.</li>
+    <li><b>Sloupkový, výsečový, spojnicový:</b> 1 proměnná. <b>Bodový graf (scatter):</b> 2 proměnné.</li>
+    <li>Speciální: strom života (věková pyramida), klimadiagram, větrná růžice, ternární graf, kartogram × kartodiagram.</li>
+  </ul>
+</div>
+</div>
+
+<h3>Jak graficky ověřit normalitu</h3>
+<div class="grid">
+  <div class="card"><b>Histogram</b> se zvonovitou křivkou: tvar by měl připomínat zvon.</div>
+  <div class="card"><b>Q–Q graf:</b> osa x = teoretické kvantily normálního rozdělení, osa y = naše seřazené hodnoty. Body leží <b>na přímce → normální</b>, ohýbají se pryč → nenormální.</div>
+</div>
+<div id="g_qq"></div>
+
+<h3>Transformace a standardizace</h3>
+<div class="card">
+  Když data nesplňují předpoklady (šikmost, nestejný rozptyl), použijeme transformaci (např. logaritmus u pravostranné šikmosti, pořadová transformace u neparametrických testů).<br>
+  <b>Standardizace (z-skóre):</b>
+  <div class="f">z = <span class="fr"><i>x − x̄</i><i>s</i></span></div>
+  <div class="simple"><b>Jednoduše:</b> „o kolik směrodatných odchylek je hodnota nad nebo pod průměrem.“ Po standardizaci je průměr = 0 a směrodatná odchylka = 1. Umožňuje srovnávat veličiny s různými jednotkami.</div>
+  <div class="box"><b>📝 Příklad:</b> Anna získala 80 bodů v testu s průměrem 70 a s = 10 → z = (80 − 70)/10 = <b>1</b>. Bára získala 60 bodů v jiném testu s průměrem 45 a s = 5 → z = (60 − 45)/5 = <b>3</b>. Bára je ve své skupině relativně lepší (3 směrodatné odchylky nad průměrem proti 1), i když má méně bodů.</div>
+</div>
+
+<!-- ================= 4. PRAVDĚPODOBNOST ================= -->
+<h2 class="chap" id="pravd" style="background:#7c3aed">4. Pravděpodobnost</h2>
+<div class="grid">
+<div class="card"><h4>Co je pravděpodobnost</h4>
+  Číslo mezi <b>0</b> (nemožné) a <b>1</b> (jisté), tedy 0–100 %.
+  <div class="f">a priori (klasicky): P(A) = <span class="fr"><i>m</i><i>n</i></span> <small>m = příznivé možnosti, n = všechny možnosti</small></div>
+  <div class="f">a posteriori (z pokusů): P(A) = <span class="fr"><i>nᵢ</i><i>n</i></span> <small>= relativní četnost; s rostoucím n se blíží a priori</small></div>
+  <div class="simple"><b>Příklad:</b> kostka, sudé číslo: m = 3 (2, 4, 6), n = 6 → P = 3/6 = <b>0,5</b>.</div>
+</div>
+<div class="card"><h4>Základní pravidla</h4>
+  <table>
+    <tr><td><b>Opačný jev</b></td><td>P(není A) = 1 − P(A)</td></tr>
+    <tr><td><b>A nebo B</b> (sjednocení)</td><td>P(A∪B) = P(A) + P(B) − P(A∩B)<br><small>(když se jevy vylučují, odečítáme 0)</small></td></tr>
+    <tr><td><b>A i B</b> (nezávislé jevy)</td><td>P(A∩B) = P(A) · P(B)</td></tr>
+    <tr><td><b>A za podmínky B</b></td><td>P(A|B) = P(A∩B) / P(B)</td></tr>
+  </table>
+  <div class="simple"><b>Příklad (nezávislé jevy):</b> dvakrát padne šestka: 1/6 · 1/6 = 1/36 ≈ 0,028.</div>
+  <div class="simple"><b>Příklad (A nebo B):</b> kostka, „sudé“ = {2, 4, 6} (3/6), „víc než 4“ = {5, 6} (2/6), obojí zároveň = {6} (1/6). P = 3/6 + 2/6 − 1/6 = <b>4/6 ≈ 0,67</b>. Šestku jsme napoprvé započítali dvakrát, proto ji jednou odečítáme.</div>
+  <div class="simple"><b>Příklad (podmíněná):</b> víme, že padlo sudé číslo (B). Jaká je šance, že je to víc než 4 (A)? P(A∩B) = 1/6, P(B) = 3/6 → P(A|B) = (1/6)/(3/6) = <b>1/3</b>. Z možností {2, 4, 6} vyhovuje jedna.</div>
+</div>
+</div>
+<div class="grid">
+<div class="card"><h4>Náhodný jev a náhodná veličina</h4>
+  <b>Náhodný jev:</b> výsledek, který závisí na náhodě (jistý, nemožný, elementární, složený).<br>
+  <b>Náhodná veličina:</b> číslo, jehož hodnotu nelze předem určit. <b>Diskrétní</b> (počty: 0, 1, 2…) × <b>spojitá</b> (měření: 12,37 °C).
+</div>
+<div class="card"><h4>Rozdělení pravděpodobnosti = „mapa možností“</h4>
+  Popisuje, jak pravděpodobnost „rozdělujeme“ mezi možné hodnoty. Zadává se:
+  <ul>
+    <li><b>frekvenční funkcí</b> (diskrétní: P(X = x); spojitá: hustota f(x) – křivka),</li>
+    <li><b>distribuční funkcí</b> F(x) = P(X ≤ x) (kumulativně),</li>
+    <li><b>parametry</b> (např. μ, σ).</li>
+  </ul>
+  U spojité veličiny je pravděpodobnost = <b>plocha pod křivkou</b> nad intervalem (celková plocha = 1).
+</div>
+</div>
+
+<details class="gretl"><summary>🟣 MENDELU: kombinatorika</summary>
+<ul class="tree">
+  <li><span class="q">Vybírám všechny prvky?</span>
+    <ul>
+      <li><span class="a">ANO</span> <span class="r">PERMUTACE</span> n!</li>
+      <li><span class="a">NE</span> <span class="q">Záleží na pořadí?</span>
+        <ul>
+          <li><span class="a">ANO</span> <span class="r">VARIACE</span> n! / (n − k)!</li>
+          <li><span class="a">NE</span> <span class="r">KOMBINACE</span> C(n, k) = n! / (k! · (n − k)!)</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+<small>Tip: když vybírám z několika skupin (barvy, ženy…), možnosti jednotlivých výběrů <b>násobím</b>. V kalkulačce: <code>nCr</code>.</small>
+</details>
+
+<!-- ================= 5. ROZDĚLENÍ ================= -->
+<h2 class="chap" id="rozdeleni" style="background:#e11d48">5. Teoretická rozdělení</h2>
+
+<h3>Které rozdělení kdy?</h3>
+<div class="card">
+<ul class="tree">
+  <li><span class="q">Jaká veličina to je?</span>
+    <ul>
+      <li><span class="a">DISKRÉTNÍ (počty)</span> <span class="q">Co počítám?</span>
+        <ul>
+          <li><span class="a">kolikrát se povedl pokus, který má jen 2 výsledky (ano/ne), n opakování</span> <span class="r">BINOMICKÉ</span></li>
+          <li><span class="a">kolik vzácných událostí za čas / na ploše (průměr λ)</span> <span class="r">POISSONOVO</span></li>
+        </ul>
+      </li>
+      <li><span class="a">SPOJITÁ (měřená)</span> <span class="q">Jaký má tvar?</span>
+        <ul>
+          <li><span class="a">symetrický zvon, opakovaná měření, součty</span> <span class="r">NORMÁLNÍ</span></li>
+          <li><span class="a">jen kladné hodnoty, pravostranně zešikmené (srážky, průtoky, koncentrace)</span> <span class="r">LOGNORMÁLNÍ / GAMA</span></li>
+          <li><span class="a">maxima a minima (nejvyšší roční teplota, povodeň)</span> <span class="r">EXTRÉMNÍ: Gumbel, Weibull, GEV</span></li>
+        </ul>
+      </li>
+      <li><span class="a">Rozdělení „pro testování“ (pomocná)</span>
+        <ul>
+          <li><span class="r">t</span> průměr, když neznám σ · <span class="r">χ²</span> rozptyl, shoda, kontingence · <span class="r">F</span> poměr dvou rozptylů, ANOVA, regrese</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+</div>
+
+<h3>5.1 Binomické rozdělení</h3>
+<div class="grid">
+<div class="card">
+  <b>Co to je:</b> rozdělení počtu „úspěchů“ <b>X</b> v <b>n</b> nezávislých pokusech, kde každý pokus má jen 2 výsledky (úspěch A s pravděpodobností <b>p</b>, neúspěch s q = 1 − p).
+  <div class="box green"><b>4 podmínky:</b> ① pevný počet pokusů n ② každý pokus má jen 2 výsledky ③ pokusy jsou nezávislé ④ p je stále stejné.</div>
+  <div class="f">P(X = x) = C(n, x) · pˣ · qⁿ⁻ˣ &nbsp;&nbsp;kde C(n, x) = <span class="fr"><i>n!</i><i>x! (n − x)!</i></span></div>
+  <div class="f">střední hodnota μ = n · p &nbsp;&nbsp; σ = √(n · p · q)</div>
+  <div class="simple"><b>Jednoduše:</b> „kolik z n pokusů vyjde“. Rozdělení je symetrické, když p = 0,5; při malém p je zešikmené doprava.</div>
+  <div class="simple"><b>Proč ten vzorec:</b> C(n, x) = na kolik různých pořadí se může x úspěchů v n pokusech rozmístit; pˣ · qⁿ⁻ˣ = pravděpodobnost jednoho takového pořadí. Vynásobíme „počet možností × šanci jedné z nich“.</div>
+  <b>Použití:</b> kolik let z n bude povodeň, kolik dní v měsíci mrzne, pohlaví dětí, počet správných odpovědí v testu naslepo.
+</div>
+<div class="card">
+  <div class="box"><b>📝 Příklad:</b> pravděpodobnost povodně v roce je p = 0,2. Jaká je šance, že za n = 5 let budou přesně 2 povodně?
+  <div class="f">P(X=2) = C(5,2) · 0,2² · 0,8³ = 10 · 0,04 · 0,512 = <b>0,2048</b></div>
+  Dvě povodně se mohou stát v C(5,2) = <b>10</b> různých dvojicích let a každá dvojice má pravděpodobnost 0,2²·0,8³. Očekávaný počet: μ = 5·0,2 = <b>1</b> povodeň; σ = √(5·0,2·0,8) ≈ 0,89.<br>V R: <code>dbinom(2, size=5, prob=0.2)</code></div>
+  <div id="g_binom"></div>
+</div>
+</div>
+
+<h3>5.2 Poissonovo rozdělení („rozdělení vzácných jevů“)</h3>
+<div class="grid">
+<div class="card">
+  <b>Co to je:</b> počet událostí, které nastanou za <b>určitý čas nebo na určité ploše</b>, když nastávají <b>vzácně, nezávisle a náhodně</b>. Parametr <b>λ</b> = průměrný počet událostí za interval.
+  <div class="f">P(X = x) = <span class="fr"><i>λˣ · e⁻λ</i><i>x!</i></span> &nbsp;&nbsp; μ = σ² = λ</div>
+  <div class="simple"><b>Jednoduše:</b> „kolik bouřek / nehod / hovorů za měsíc“. Průměr se rovná rozptylu, to je jeho poznávací znamení.</div>
+  <b>Použití:</b> bouřky, kroupy, dopravní nehody, počet stromů na ploše. Nahrazuje binomické, když <b>n &gt; 30 a p ≤ 0,1</b> (a λ = n·p).
+</div>
+<div class="card">
+  <div class="box"><b>📝 Příklad:</b> v létě jsou průměrně λ = 2 bouřky za měsíc. P(žádná) = e⁻² ≈ <b>0,135</b>. P(právě 3) = 2³·e⁻²/3! ≈ <b>0,180</b>.<br>V R: <code>dpois(3, lambda=2)</code></div>
+  <div id="g_pois"></div>
+</div>
+</div>
+
+<h3>5.3 Normální (Gaussovo) rozdělení N(μ, σ)</h3>
+<div class="grid">
+<div class="card">
+  <b>Tvar:</b> zvonovitá křivka symetrická kolem <b>μ</b> (posouvá křivku), <b>σ</b> určuje šířku (menší σ = užší a vyšší zvon). Průměr = medián = modus = μ. Plocha pod křivkou = 1.
+  <div class="f">f(x) = <span class="fr"><i>1</i><i>σ √(2π)</i></span> · e<sup>−(x − μ)² / (2σ²)</sup></div>
+  <b>Použití:</b> opakovaná měření téže veličiny, náhodné chyby, součty a průměry mnoha vlivů (výška, teplota…).
+  <div class="box green"><b>Pravidlo 3σ:</b> v rozmezí μ ± 1σ leží <b>68,3 %</b> hodnot, μ ± 2σ <b>95,5 %</b>, μ ± 3σ <b>99,7 %</b>.<br>Přesněji: 90 % → ±1,65σ, <b>95 % → ±1,96σ</b>, 99 % → ±2,58σ.</div>
+</div>
+<div class="card"><div id="g_norm"></div></div>
+</div>
+
+<div class="card"><h4>Normované (standardní) normální rozdělení N(0, 1) a jak z tabulky počítat pravděpodobnosti</h4>
+  Každé normální rozdělení převedu na N(0, 1) standardizací: <b>z = (x − μ) / σ</b>. Tabulky (nebo <code>pnorm</code>) dávají P(Z ≤ z).
+  <table>
+    <tr><th>Co hledám</th><th>Jak to vypočítám</th></tr>
+    <tr><td>P(X ≤ x)</td><td>přímo z tabulky pro z</td></tr>
+    <tr><td>P(X ≥ x)</td><td>1 − P(Z ≤ z)</td></tr>
+    <tr><td>P(x₁ ≤ X ≤ x₂)</td><td>P(Z ≤ z₂) − P(Z ≤ z₁)</td></tr>
+    <tr><td>záporné z</td><td>P(Z ≤ −z) = 1 − P(Z ≤ z) (symetrie)</td></tr>
+  </table>
+  <div class="box"><b>📝 Příklad:</b> roční teplota ~ N(μ = 10 °C, σ = 2 °C).<br>
+  P(X &lt; 12): z = (12 − 10)/2 = 1 → P = <b>0,8413</b>.<br>
+  P(X &gt; 14): z = 2 → 1 − 0,9772 = <b>0,0228</b>.<br>
+  P(8 &lt; X &lt; 12) = P(−1 &lt; Z &lt; 1) = <b>0,6827</b>.<br>
+  V R: <code>pnorm(12, mean=10, sd=2)</code></div>
+</div>
+
+<h3>5.4 Rozdělení pro testování (výběrová rozdělení)</h3>
+<div class="grid">
+<div class="card"><h4>t (Studentovo)</h4>
+  Podobné normálnímu, symetrické kolem 0, ale s <b>těžšími ocasy</b> (kvůli nejistotě, že σ neznáme). Parametr = stupně volnosti ν (= n − 1). Pro ν &gt; 30 je prakticky shodné s N(0,1).<br>
+  <b>K čemu:</b> odhady a testy průměrů u malých výběrů (n &lt; 30), korelace, regrese.
+</div>
+<div class="card"><h4>χ² (chí-kvadrát)</h4>
+  Součet druhých mocnin ν standardních normálních veličin. Jen kladné hodnoty, <b>pravostranně zešikmené</b>, s rostoucím ν se blíží normálnímu.<br>
+  <b>K čemu:</b> interval spolehlivosti pro rozptyl, test dobré shody, test nezávislosti v kontingenční tabulce.
+</div>
+<div class="card"><h4>F (Fisherovo–Snedecorovo)</h4>
+  Poměr dvou rozptylů (dva parametry ν₁, ν₂). Jen kladné hodnoty, pravostranně zešikmené.<br>
+  <b>K čemu:</b> <b>F-test shody rozptylů</b>, ANOVA, test modelu v regresi.
+</div>
+</div>
+<div id="g_tchi"></div>
+
+<h3>5.5 Další rozdělení využívaná v geografii</h3>
+<table>
+  <tr><th>Rozdělení</th><th>Poznávací znak</th><th>Příklady</th></tr>
+  <tr><td><b>Lognormální</b></td><td>kladné hodnoty; logaritmus dat je normální; výrazně pravostranné zešikmení</td><td>stáří obyvatel, koncentrace stopových prvků</td></tr>
+  <tr><td><b>Gama</b></td><td>kladné, nesymetrické</td><td>úhrny srážek, průtoky, délky období sucha</td></tr>
+  <tr><td><b>Extrémních hodnot</b> (Gumbel, Weibull, GEV)</td><td>modelují maxima / minima</td><td>roční maxima srážek, N-leté povodně (doba opakování)</td></tr>
+</table>
+
+<h3>5.6 Výběrové rozdělení průměrů a směrodatná chyba</h3>
+<div class="card">
+  Kdybychom z populace opakovaně dělali výběry, jejich průměry by tvořily své vlastní rozdělení. Pro velké n (centrální limitní věta) je téměř <b>normální</b> bez ohledu na tvar populace, s průměrem μ a
+  <div class="f">směrodatná chyba průměru: σ<sub>x̄</sub> = <span class="fr"><i>σ</i><i>√n</i></span></div>
+  <div class="simple"><b>Jednoduše:</b> čím větší výběr, tím přesnější průměr: chyba klesá s odmocninou z n (4× víc dat = 2× přesnější).</div>
+</div>
+
+<details class="gretl"><summary>🟣 MENDELU: výpočty rozdělení v Gretlu a další rozdělení</summary>
+<p><b>Gretl:</b> <i>Nástroje → Statistické tabulky</i>. Pro každé rozdělení vyplníš parametry a <code>hodnotu</code>; Gretl vrací kumulativní pravděpodobnost zleva, takže pro <b>pravděpodobnost intervalu hodnoty ODEČÍTÁM</b> (F(b) − F(a)).</p>
+<table>
+  <tr><th>Rozdělení</th><th>Co do Gretlu dát</th></tr>
+  <tr><td>Binomické</td><td>pravděpodobnost = p, pokusy = n, hodnota = x</td></tr>
+  <tr><td>Poissonovo</td><td>střední hodnota = λ (z dat: Σ(počet·četnost)/Σ četnost), hodnota = x</td></tr>
+  <tr><td>Normální</td><td>střední hodnota, směr. odchylka (ze zadání, nebo z intervalů: μ = Σ(střed·četnost)/Σ četnost), hodnota = pravý okraj intervalu → pak odečítat</td></tr>
+  <tr><td>Exponenciální</td><td>v Gretlu použij <b>Gamma</b>: tvar = <b>1</b> (vždy), měřítko = průměr (např. 1 součástka/rok), hodnota = pravý okraj</td></tr>
+  <tr><td>Rovnoměrné</td><td>pravděpodobnost dopočítat z délek intervalů (ne z četností)</td></tr>
+  <tr><td>Hypergeometrické</td><td>kombinační čísla v kalkulačce (<code>nCr</code>)</td></tr>
+</table>
+<b>Další rozdělení z MENDELU:</b> <b>Hypergeometrické</b> (tahání bez vracení: kolik vadných z n vytažených), <b>exponenciální</b> (doba čekání do události, bez „paměti“), <b>rovnoměrné</b> (všechny hodnoty v intervalu stejně pravděpodobné).
+</details>
+
+<!-- ================= 6. ODHADY ================= -->
+<h2 class="chap" id="odhady" style="background:#ea580c">6. Odhady parametrů a intervaly spolehlivosti</h2>
+<div class="grid">
+<div class="card"><h4>Bodový odhad</h4>
+  Jedno číslo z výběru jako „tip“ na parametr populace.
+  <div class="f">μ̂ = x̄ &nbsp;&nbsp;&nbsp; σ̂ = s = √(<span class="fr"><i>Σ (xᵢ − x̄)²</i><i>n − 1</i></span>)</div>
+  <small>Dělíme n − 1 (stupně volnosti ν = n − 1), jinak bychom rozptyl systematicky podhodnotili.</small>
+</div>
+<div class="card"><h4>Intervalový odhad</h4>
+  Rozmezí, ve kterém leží skutečný parametr s pravděpodobností <b>1 − α</b> (spolehlivost, např. 95 %). Hladina významnosti <b>α</b> = riziko, že tam parametr <i>není</i> (např. 0,05).<br>
+  Typy: <b>oboustranný</b> (od–do), <b>jednostranný</b> dolní nebo horní hranice (např. porovnání s limitní normou).
+</div>
+</div>
+
+<h3>Jak vybrat správný vzorec pro střední hodnotu μ</h3>
+<div class="card">
+<ul class="tree">
+  <li><span class="q">Interval pro průměr μ. Jak velký je výběr?</span>
+    <ul>
+      <li><span class="a">n &gt; 30 (velký)</span> použiju kvantil <b>normálního</b> rozdělení z<sub>1−α/2</sub> <small>(95 % → 1,96; 90 % → 1,645; 99 % → 2,576)</small></li>
+      <li><span class="a">n &lt; 30 (malý)</span> použiju kvantil <b>t-rozdělení</b> t<sub>1−α/2; n−1</sub> <small>(v R: <code>qt(0.975, df=n-1)</code>)</small></li>
+    </ul>
+  </li>
+</ul>
+<div class="f">x̄ ± z<sub>1−α/2</sub> · <span class="fr"><i>s</i><i>√n</i></span> &nbsp;&nbsp; resp. &nbsp;&nbsp; x̄ ± t<sub>1−α/2; n−1</sub> · <span class="fr"><i>s</i><i>√n</i></span> <small>(s s dělením n−1; v přednášce zapsáno jako s/√(n−1) při s s dělením n, jde o totéž)</small></div>
+<div class="simple"><b>Jednoduše:</b> průměr ± „kritická hodnota“ × „směrodatná chyba“. Ta část za ± se jmenuje <b>přípustná chyba Δ</b>.</div>
+<div class="grid">
+  <div class="box"><b>📝 Velký výběr:</b> n = 36, x̄ = 12,4, s = 3. Δ = 1,96·3/√36 = 0,98 → <b>μ ∈ (11,42; 13,38)</b>.</div>
+  <div class="box"><b>📝 Malý výběr:</b> n = 9, x̄ = 50, s = 6, t₀,₉₇₅;₈ = 2,306. Δ = 2,306·6/3 = 4,61 → <b>μ ∈ (45,39; 54,61)</b>.</div>
+</div>
+</div>
+
+<div class="card"><h4>💡 Co vlastně znamená „95% spolehlivost“ a proč je vzorec takový</h4>
+Kdybychom stejným postupem udělali 100 výběrů a z každého spočítali interval, přibližně <b>95 z nich by skutečné μ obsahovalo</b> a asi 5 by minulo. Konkrétní interval buď μ obsahuje, nebo ne. Spolehlivost popisuje spolehlivost <i>postupu</i>.<br>
+<b>Proč „průměr ± kritická hodnota · s/√n“:</b> s/√n (směrodatná chyba) říká, jak moc se průměr z výběru náhodně kolísá kolem pravého μ. Kritická hodnota (1,96 u 95 %) říká, kolik takových „kolísání“ musíme od průměru odměřit na každou stranu, aby se vešlo 95 % možností. Víc dat → menší s/√n → užší, tedy přesnější interval.
+</div>
+
+<div class="grid">
+<div class="card"><h4>Přesnost × spolehlivost</h4>
+  <ul>
+    <li><b>Spolehlivost</b> = 1 − α (jak jistě interval zachytí parametr).</li>
+    <li><b>Přesnost</b> = úzkost intervalu.</li>
+    <li>Chci jistější odhad (99 % místo 95 %) → interval je <b>širší</b>, tedy méně přesný. Přesnější interval získám <b>větším n</b>.</li>
+  </ul>
+</div>
+<div class="card"><h4>Kolik měření potřebuji? (rozsah výběru)</h4>
+  <div class="f">n = ( <span class="fr"><i>z<sub>1−α/2</sub> · σ</i><i>Δ</i></span> )²</div>
+  <div class="simple"><b>Jednoduše:</b> „chci přesnost ± Δ, tolik měření potřebuji.“ Vždy zaokrouhlit nahoru!<br><b>Příklad:</b> σ = 15, Δ = 3, 95 %: n = (1,96·15/3)² = 9,8² = 96,04 → <b>97</b> měření.</div>
+</div>
+</div>
+
+<div class="card"><h4>Interval pro rozptyl σ² (a směrodatnou odchylku σ)</h4>
+  Předpoklad: data jsou normální. Používá se rozdělení χ² s ν = n − 1.
+  <div class="f">dolní mez: <span class="fr"><i>(n − 1) · s²</i><i>χ²<sub>horní (1−α/2)</sub></i></span> &nbsp;&nbsp;&nbsp; horní mez: <span class="fr"><i>(n − 1) · s²</i><i>χ²<sub>dolní (α/2)</sub></i></span></div>
+  V R: <code>df*s2/qchisq(1-alpha/2, df)</code> (dolní) a <code>df*s2/qchisq(alpha/2, df)</code> (horní). Odmocněním mezí dostanu interval pro σ.
+  <div class="box"><b>📝 Příklad:</b> n = 10, s² = 4, α = 0,05, χ²₀,₉₇₅;₉ = 19,02, χ²₀,₀₂₅;₉ = 2,70 → dolní = 9·4/19,02 = <b>1,89</b>, horní = 9·4/2,70 = <b>13,33</b> → σ² ∈ (1,89; 13,33).</div>
+  <small>χ² interval <b>není symetrický</b> (kolem s² nejsou stejné vzdálenosti), protože χ² je zešikmené.</small>
+</div>
+
+<details class="gretl"><summary>🟣 MENDELU: intervaly spolehlivosti v Gretlu a rozpoznání typu úlohy</summary>
+<p><b>Rozpoznání úlohy podle zadání:</b></p>
+<ul>
+  <li>„vypočítejte hranici pro střední hodnotu“, „odhadněte interval, kde bude ležet střední hodnota“, „sestrojte interval spolehlivosti“ → <b>interval spolehlivosti</b> (jednostranný, pokud je „hranice, kterou … nepřekročí“),</li>
+  <li>„kolik lidí je potřeba k výzkumu?“, „s přesností na 3 kg / 2,5 %“ → <b>rozsah výběru</b> (Δ je ta „přesnost“).</li>
+</ul>
+<p><b>Gretl:</b> statistické tabulky → kritickou hodnotu (z nebo t) dosadím do vzorečku sama.</p>
+<div class="box red"><b>⚠ Gretl naopak (χ² pro rozptyl):</b> tabulky v Gretlu pro χ² vrací pravostranné pravděpodobnosti, proto se hodnoty <b>χ²<sub>α/2</sub> a χ²<sub>1−α/2</sub> v dolní a horní mezi pro rozptyl prohazují</b> oproti tomu, co čekáš podle indexů ve vzorci (hlídej si, aby <b>dolní mez</b> vyšla menší než horní).</div>
+<p>Pro podíl (procenta) a korelační koeficient existují analogické intervaly (u korelace tzv. „tunel“ přes Fisherovu z-transformaci). Interval pro χ² a jednostranné intervaly: pokud je v H₁ znaménko <code>&lt;</code>, dávám do tabulky 1 − α.</p>
+</details>
+
+<!-- ================= 7. TESTOVÁNÍ ================= -->
+<h2 class="chap" id="testovani" style="background:#dc2626">7. Testování statistických hypotéz</h2>
+
+<h3>7.1 Princip – 6 kroků</h3>
+<div class="card">
+<ol>
+  <li><b>Formuluji H₀ a H₁.</b>
+    <ul>
+      <li><b>H₀ (nulová hypotéza)</b> = „nic se neděje“: rozdíl neexistuje, závislost neexistuje, data jsou normální, rozptyly jsou shodné.</li>
+      <li><b>H₁ (alternativní hypotéza)</b> = „něco se děje“: rozdíl / závislost existuje. Je to to, co chci prokázat.</li>
+    </ul>
+  </li>
+  <li><b>Zvolím hladinu významnosti α</b> (obvykle <b>0,05</b>).</li>
+  <li><b>Vyberu vhodný test</b> (strom níže).</li>
+  <li><b>Spočítám testovací kritérium</b> (R to udělá za mě).</li>
+  <li><b>Rozhodnu:</b> p-hodnota ≤ α → <b>zamítám H₀</b> (rozdíl je statisticky významný); p-hodnota &gt; α → <b>nezamítám H₀</b> (nemám dost důkazů o rozdílu). Totéž lze rozhodnout porovnáním <b>testovacího kritéria s kritickou hodnotou</b> z tabulek (pro α a stupně volnosti): leží-li kritérium v kritickém oboru (např. |t| je větší než kritická hodnota), zamítám H₀.</li>
+  <li><b>Formuluji závěr slovy</b> (v kontextu zadání).</li>
+</ol>
+<div class="box amber"><b>Dvoustranný × jednostranný:</b> <b>H₁: μ ≠ μ₀</b> (dvoustranný, „liší se“), <b>H₁: μ &gt; μ₀</b> (pravostranný), <b>H₁: μ &lt; μ₀</b> (levostranný). Dvoustranný test používáme, když nás zajímá jakýkoli rozdíl.</div>
+</div>
+
+<div class="card"><h4>💡 Proč se to dělá takhle? Přirovnání k soudu</h4>
+H₀ je „obviněný je nevinný“ a platí, dokud se neprokáže opak. Zamítneme ji jen tehdy, když jsou data (důkazy) tak silná, že by takový výsledek při platnosti H₀ byl velmi nepravděpodobný. Když důkazy nestačí, obviněný je „osvobozen pro nedostatek důkazů“. To ale neznamená, že je prokázána jeho nevina, a proto říkáme <b>nezamítáme H₀</b>, ne „H₀ platí“.<br>
+Hladina α = jak velké riziko omylu (odsoudit nevinného) jsme ochotni snést, obvykle 5 %.
+</div>
+<div class="card"><h4>📝 Celý test krok za krokem (jednovýběrový t-test)</h4>
+Výrobce tvrdí, že balíček váží v průměru 50 g. Zvážíme n = 9 balíčků: x̄ = 52 g, s = 6 g. Liší se skutečný průměr od 50 g? (α = 0,05)
+<ol>
+  <li>H₀: μ = 50 g · H₁: μ ≠ 50 g</li>
+  <li>α = 0,05</li>
+  <li>Test: jednovýběrový t-test (σ neznáme, malý výběr)</li>
+  <li>t = (x̄ − μ₀) / (s/√n) = (52 − 50) / (6/√9) = 2 / 2 = <b>1,0</b>; df = n − 1 = 8</li>
+  <li>Kritická hodnota t₀,₉₇₅;₈ = 2,306. |t| = 1,0 &lt; 2,306 → <b>nezamítáme H₀</b> (stejně vychází p-hodnota ≈ 0,35 &gt; 0,05).</li>
+  <li>Závěr: naměřených 52 g se od deklarovaných 50 g statisticky významně neliší.</li>
+</ol>
+<div class="simple"><b>Co to znamená:</b> jmenovatel s/√n = 2 g je „jak moc se průměr běžně kolísá náhodou“. t říká, o kolik takových kolísání se průměr liší od 50. Hodnota t = 1 je málo, kolem 2 a výš už je to podezřelé.</div>
+</div>
+
+<h3 id="phodnota">7.2 p-hodnota – co to je a jak ji najít</h3>
+<div class="grid">
+<div class="card">
+  <b>Lidsky:</b> p-hodnota je pravděpodobnost, že bychom naměřili takový (nebo ještě extrémnější) výsledek, <b>kdyby H₀ platila</b>. Když je tahle pravděpodobnost moc malá, nevěříme H₀ a zamítneme ji.
+  <ul>
+    <li><b>p ≤ 0,05</b> → zamítám H₀ (statisticky významné)</li>
+    <li><b>p &gt; 0,05</b> → nezamítám H₀ (nevýznamné)</li>
+  </ul>
+  <b>Kde ji najdu:</b> v R výstupu na řádku <code>p-value = …</code>. V Excelu u t-testu a F-testu řádek <code>P(T&lt;=t) (2)</code> (oboustranná) nebo <code>(1)</code> (jednostranná).<br>
+  V textové interpretaci píšeme <b>„p-hodnota“</b> a stačí napsat, jestli je větší, nebo menší než 0,05.
+  <div class="box red"><b>Pozor na obrácení u testů předpokladů:</b> u Shapiro–Wilka a F-testu <b>chceme p &gt; 0,05</b> (data jsou normální, rozptyly jsou shodné = „vše OK“). U t-testu naopak <b>p &lt; 0,05</b> znamená, že jsme rozdíl našli.</div>
+  <div class="box">Nezamítnutí H₀ ≠ důkaz, že platí. Jen „nemáme důkaz proti“.</div>
+</div>
+<div class="card"><div id="g_p"></div><div id="g_rej"></div></div>
+</div>
+
+<h3>7.3 Chyby rozhodování</h3>
+<table>
+  <tr><th></th><th>H₀ ve skutečnosti platí</th><th>H₀ ve skutečnosti neplatí</th></tr>
+  <tr><td><b>Zamítnu H₀</b></td><td style="background:#fee2e2"><b>Chyba I. druhu</b> – „falešný poplach“ (vidím rozdíl, který tam není). Pravděpodobnost = α.</td><td style="background:#dcfce7">✔ správně</td></tr>
+  <tr><td><b>Nezamítnu H₀</b></td><td style="background:#dcfce7">✔ správně</td><td style="background:#fee2e2"><b>Chyba II. druhu</b> – „falešné uklidnění“ (nevidím rozdíl, který tam je).</td></tr>
+</table>
+<small>Snížím-li α (třeba z 0,05 na 0,01), klesne riziko chyby I. druhu, ale roste riziko chyby II. druhu.</small>
+<div class="simple"><b>Přirovnání:</b> požární hlásič. Chyba I. druhu = hlásič spustí poplach, i když nehoří. Chyba II. druhu = hoří, ale hlásič mlčí. Citlivější hlásič (vyšší α) dělá víc falešných poplachů, méně citlivý požár snáz přehlédne.</div>
+
+<h3>7.4 Který test vybrat? (rozhodovací strom)</h3>
+<div class="card">
+<ul class="tree">
+  <li><span class="q">① Chci porovnat 2 skupiny (průměry / mediány)</span>
+    <ul>
+      <li><span class="q">Jsou data v obou skupinách normální? (<b>Shapiro–Wilk</b>, p &gt; 0,05?)</span>
+        <ul>
+          <li><span class="a">ANO, p &gt; 0,05 → PARAMETRICKÝ test</span>
+            <ul>
+              <li><span class="q">Jsou skupiny nezávislé (různé objekty), nebo párové (před × po na stejných objektech)?</span>
+                <ul>
+                  <li><span class="a">NEZÁVISLÉ</span> <span class="q">Mají shodné rozptyly? (<b>F-test</b>)</span>
+                    <ul>
+                      <li><span class="a">p &gt; 0,05 → rozptyly shodné</span> <span class="r">dvouvýběrový t-test pro shodné rozptyly</span> <code>t.test(x, y, var.equal=TRUE)</code></li>
+                      <li><span class="a">p ≤ 0,05 → rozptyly neshodné</span> <span class="r">t-test pro neshodné rozptyly (Welchův)</span> <code>t.test(x, y, var.equal=FALSE)</code></li>
+                    </ul>
+                  </li>
+                  <li><span class="a">PÁROVÉ</span> <span class="r">párový t-test</span> <code>t.test(x, y, paired=TRUE)</code></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li><span class="a">NE, p ≤ 0,05 → NEPARAMETRICKÝ test</span>
+            <ul>
+              <li><span class="a">nezávislé skupiny</span> <span class="r">Mann–Whitney U-test</span> <code>wilcox.test(x, y)</code></li>
+              <li><span class="a">párová data (před a po)</span> <span class="r">Wilcoxonův párový test</span> <code>wilcox.test(x, y, paired=TRUE)</code> (příp. znaménkový)</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><span class="q">② Chci ověřit normalitu</span> <span class="r">Shapiro–Wilk</span> <code>shapiro.test(x)</code> (příp. χ², Kolmogorov–Smirnov, Lilliefors, Q–Q graf)</li>
+  <li><span class="q">③ Chci ověřit shodu rozptylů</span> <span class="r">F-test</span> <code>var.test(x, y)</code></li>
+  <li><span class="q">④ Chci zjistit souvislost dvou číselných veličin</span> <span class="r">test významnosti korelace</span> <code>cor.test(x, y)</code> → kap. <a class="ref" href="#korelace">8</a></li>
+  <li><span class="q">⑤ Chci zjistit souvislost dvou kategorií</span> <span class="r">χ² test nezávislosti</span> → <a class="ref" href="#bonus">bonus 10.5</a></li>
+</ul>
+<div class="box"><b>Parametrické × neparametrické:</b> parametrické testují parametry (průměr, rozptyl) a <b>vyžadují normalitu</b> a metrická data; mají větší sílu. Neparametrické nic o rozdělení nepředpokládají, fungují s pořadím (ordinální data, nenormální data), ale mají menší sílu. <b>Nezávislé × párové:</b> nezávislé = dvě různé skupiny; párové = totéž měřeno dvakrát (před a po) nebo stejné objekty.</div>
+</div>
+
+<h3>7.5 Přehled testů, které byste měli znát</h3>
+<table>
+  <tr><th>Test</th><th>K čemu</th><th>H₀</th><th>Co je v R</th></tr>
+  <tr><td><b>Shapiro–Wilk</b></td><td>normalita dat</td><td>data jsou z normálního rozdělení</td><td><code>shapiro.test()</code></td></tr>
+  <tr><td><b>F-test</b></td><td>shoda 2 rozptylů (před t-testem)</td><td>σ₁² = σ₂²</td><td><code>var.test()</code></td></tr>
+  <tr><td><b>t-test</b></td><td>porovnání průměrů</td><td>μ₁ = μ₂ (u jednovýběrového μ = μ₀)</td><td><code>t.test()</code></td></tr>
+  <tr><td><b>Mann–Whitney</b></td><td>2 nezávislé skupiny, neparametricky</td><td>mediány jsou shodné</td><td><code>wilcox.test()</code></td></tr>
+  <tr><td><b>Wilcoxon párový</b></td><td>před × po, neparametricky</td><td>medián rozdílů = 0</td><td><code>wilcox.test(paired=TRUE)</code></td></tr>
+  <tr><td><b>χ² test dobré shody</b></td><td>shoda empirických a teoretických četností</td><td>rozdělení odpovídá teoretickému</td><td><code>chisq.test()</code></td></tr>
+  <tr><td><b>Kolmogorov–Smirnov, Lilliefors</b></td><td>shoda rozdělení / normalita</td><td>rozdělení odpovídá teoretickému</td><td>–</td></tr>
+  <tr><td><b>Test korelace</b></td><td>existuje vztah dvou veličin?</td><td>ρ = 0 (žádný vztah)</td><td><code>cor.test()</code></td></tr>
+  <tr><td><b>Z-test</b></td><td>průměr vs. známé μ₀ (n &gt; 30)</td><td>μ = μ₀</td><td>–</td></tr>
+</table>
+
+<details class="more"><summary>Vzorce testovacích kritérií (jen pro představu; v praxi je spočítá R)</summary>
+<div class="f">F = <span class="fr"><i>s₁²</i><i>s₂²</i></span> <small>(větší rozptyl vždy do čitatele; ν₁ = n₁−1, ν₂ = n₂−1)</small></div>
+<div class="f">jednovýběrový t = <span class="fr"><i>|x̄ − μ₀|</i><i>s / √n</i></span> <small>ν = n − 1</small></div>
+<div class="f">dvouvýběrový t (shodné rozptyly) = <span class="fr"><i>|x̄₁ − x̄₂|</i><i>s<sub>p</sub> · √(1/n₁ + 1/n₂)</i></span> <small>ν = n₁ + n₂ − 2, s<sub>p</sub> = sdružená směrodatná odchylka</small></div>
+<div class="f">párový t = <span class="fr"><i>|d̄|</i><i>s<sub>d</sub> / √n</i></span> <small>d = rozdíly párů, ν = n − 1</small></div>
+<div class="f">χ² (dobrá shoda) = Σ <span class="fr"><i>(n<sub>e</sub> − n<sub>t</sub>)²</i><i>n<sub>t</sub></i></span> <small>ν = k − 1; teoretické četnosti nesmí být &lt; 5, jinak sloučit třídy</small></div>
+<div class="f">Mann–Whitney: U = min(U₁, U₂) <small>(čím <b>menší</b> U, tím spíš zamítáme H₀; v tabulce U ≤ U<sub>krit</sub> → zamítám)</small></div>
+</details>
+
+<details class="gretl"><summary>🟣 MENDELU: rozhodování „2 skupiny“, test dobré shody, ANOVA</summary>
+<ul class="tree">
+  <li><span class="q">Porovnávám 2 skupiny (ne korelace) → p-hodnota normality</span>
+    <ul>
+      <li><span class="a">p &gt; 0,05 ☺</span> <span class="r">PARAMETRICKÝ</span> (t-test nebo U-test)
+        <ul>
+          <li>nezávislé a znám skutečné σ² → <b>U-test</b></li>
+          <li>jen odhady s² → <b>F-test</b>: p &gt; 0,05 → „jednoduchý“ t-test (pooled), p &lt; 0,05 → „horší“ t-test (Welch, s upravenými stupni volnosti)</li>
+          <li>závislé (před a po) → <b>párový t-test</b> = jednovýběrový t-test na rozdílech</li>
+        </ul>
+      </li>
+      <li><span class="a">p &lt; 0,05 ☹</span> <span class="r no">NEPARAMETRICKÝ</span> dvě skupiny → Mann–Whitney (dvouvýběrový Wilcoxon), před a po → Wilcoxon párový / znaménkový</li>
+    </ul>
+  </li>
+  <li><span class="q">3 a víc skupin</span> <span class="r">ANOVA</span> (pokud je rozptyl <i>mezi</i> skupinami nápadně větší než <i>uvnitř</i>, faktor má vliv) + post-hoc (Tukey)</li>
+</ul>
+<h4>Formulace hypotéz u jednovýběrových testů</h4>
+„otestujte, že průměr je &lt; 200“, „že stroj je nastaven špatně“, „že úspěšnost je nižší než 50 %“, „že existuje závislost“ → <b>H₀ je vždy to opačné („nic se neděje“), H₁ je tvrzení, které chci prokázat.</b> Test je jednostranný, když je v zadání &lt; nebo &gt;.
+<h4>Test dobré shody v Gretlu</h4>
+<ul>
+  <li>Z dat spočítám teoretické pravděpodobnosti z rozdělení (Poisson, binomické, normální…) → teoretické četnosti = pravděpodobnost · n. <b>Teoretická četnost &lt; 5 → třídy sloučit!</b></li>
+  <li><b>Stupně volnosti:</b> <b>df = k − 1 − p</b> (k = počet skupin po sloučení, p = „daň“). Daň platí <b>jen když parametry dopočítávám z dat</b> (x̄ → −1, x̄ i σ → −2). Když mi parametry zadají, daň <b>neodečítám</b>.</li>
+  <li><b style="color:#dc2626">NIKDY NEPŮLÍM α!</b> (u χ² testu dobré shody).</li>
+  <li>Kritická hodnota χ² z tabulek v Gretlu: α se <b>nepůlí</b>. Σ &lt; KH → nezamítám H₀, Σ &gt; KH → zamítám H₀.</li>
+  <li>Kontingenční tabulka: očekávaná četnost = (součet řádku · součet sloupce) / N, H₀ = „data nesouvisí“, df = (řádky − 1)·(sloupce − 1).</li>
+</ul>
+</details>
+
+<details class="gretl"><summary>🟣 MENDELU: schéma „Parametrické testy“ (jedno- × dvouvýběrové)</summary>
+<ul class="tree">
+  <li><span class="q">PARAMETRICKÉ TESTY: kolik mám skupin?</span>
+    <ul>
+      <li><span class="a">1 skupina = JEDNOVÝBĚROVÉ</span> vzorce U / t / χ²
+        <br><small>H₀: μ = 6 (vždy rovnítko!) · H₁: μ ≠ 6 (&gt;, &lt;, ≠) · <b>df = n − 1</b></small>
+        <ul>
+          <li><span class="q">Znám σ²? (z populace, historická fakta… nikdy ne z výběru!)</span>
+            <ul>
+              <li><span class="a y">ANO</span> <span class="r">U-vzorec</span></li>
+              <li><span class="a n">NE</span> <span class="r">t-vzorec</span> <small>(výjimka: u n &gt; 30 se t chová jako Gaussovka → můžu použít U-test)</small></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><span class="a">2 skupiny = DVOUVÝBĚROVÉ</span>
+        <ul>
+          <li><span class="q">Jsou závislé (PŘED / PO…)?</span>
+            <ul>
+              <li><span class="a y">ANO</span> <span class="r">udělám rozdíly → mám 1 sloupec → pracuji jako jednovýběrově (párový t-test)</span></li>
+              <li><span class="a n">NE</span> <span class="q">Porovnávám μ (průměry)?</span>
+                <ul>
+                  <li><span class="a n">NE</span> <span class="r">je to U-test, df neřeším</span></li>
+                  <li><span class="a y">ANO</span> <span class="q">F-test (větší rozptyl / menší rozptyl)</span>
+                    <ul>
+                      <li><span class="a n">ZAMÍTÁM H₀</span> <span class="r no">nejsou homogenní → t = … (Welch), df = ν</span></li>
+                      <li><span class="a y">NEZAMÍTÁM H₀</span> <span class="r">jsou homogenní → t = …, df = n₁ + n₂ − 2</span></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+<h4>Test dobré shody – „místo, kde řeším df“</h4>
+<ul>
+  <li><b>df = k − 1 − p</b>; daň p odečítám jen když parametry (x̄, σ) sama dopočítávám z dat (x̄ → −1, x̄ a σ → −2). Když mi je zadají, daň neodečítám.</li>
+  <li>Test nezávislosti z tabulky: <b>df = (řádky − 1) · (sloupce − 1)</b>, počítám z čistých dat (bez součtů).</li>
+  <li style="color:#dc2626"><b>NIKDY NEPŮLÍM α!</b></li>
+</ul>
+</details>
+
+<!-- ================= 7b. INTERPRETACE ================= -->
+<h2 class="chap" id="interpretace" style="background:#be123c">7b. Jak číst výstupy testů</h2>
+
+<div class="card">
+<h4>Univerzální šablona odpovědi (5 vět)</h4>
+<div class="interp">
+  <div>1. Test</div><div>Který test byl použit (včetně <b>varianty t-testu</b>!) a proč.</div>
+  <div>2. H₀</div><div>Nulová hypotéza (slovně: „…neexistuje rozdíl / data jsou normální / rozptyly jsou shodné“).</div>
+  <div>3. H₁</div><div>Alternativní hypotéza (opak).</div>
+  <div>4. p-hodnota</div><div>Hodnota z výstupu a porovnání s α = 0,05 („je menší / větší než 0,05“).</div>
+  <div>5. Závěr</div><div>Zamítáme / nezamítáme H₀ a co to znamená věcně (kontext).</div>
+</div>
+<div class="box amber"><b>Zásady zápisu:</b> uveď <b>konkrétní variantu t-testu</b> a proč ji volíš (podle výsledku F-testu); u p-hodnoty stačí uvést, zda je větší nebo menší než 0,05; na obrázky odkazuj číslem (Obr. 1); mezi číslem a jednotkou je mezera (7,5 °C).</div>
+</div>
+
+<h3>Příklad A – Shapiro–Wilkův test (normalita)</h3>
+<div class="grid">
+<pre>	Shapiro-Wilk normality test
+
+data:  x
+W = 0.97334, p-value = 0.4562</pre>
+<div class="card">
+<div class="interp">
+  <div>H₀</div><div>data mají normální rozdělení</div>
+  <div>H₁</div><div>data nemají normální rozdělení</div>
+  <div>p-hodnota</div><div>0,4562 &gt; 0,05</div>
+  <div>Rozhodnutí</div><div><b>nezamítáme H₀</b></div>
+  <div>Závěr</div><div>Data lze považovat za normálně rozdělená, můžeme použít <b>parametrické</b> testy.</div>
+</div>
+<small>Kdyby vyšlo p = 0,003 &lt; 0,05 → zamítáme H₀ → data nejsou normální → <b>neparametrický</b> test (nebo transformace).</small>
+</div>
+</div>
+
+<h3>Příklad B – F-test (shoda rozptylů)</h3>
+<div class="grid">
+<pre>	F test to compare two variances
+
+data:  x and y
+F = 1.6568, num df = 39, denom df = 29, p-value = 0.1605
+alternative hypothesis: true ratio of variances is not equal to 1
+95 percent confidence interval:
+ 0.815090 3.250436
+sample estimates:
+ratio of variances
+          1.656806</pre>
+<div class="card">
+<div class="interp">
+  <div>H₀</div><div>σ₁² = σ₂² (rozptyly jsou shodné)</div>
+  <div>H₁</div><div>σ₁² ≠ σ₂² (rozptyly se liší)</div>
+  <div>p-hodnota</div><div>0,1605 &gt; 0,05</div>
+  <div>Rozhodnutí</div><div><b>nezamítáme H₀</b></div>
+  <div>Závěr</div><div>Mezi rozptyly není statisticky významný rozdíl → dále použijeme <b>dvouvýběrový t-test pro shodné rozptyly</b>.</div>
+</div>
+<small>Tip: interval spolehlivosti poměru rozptylů <b>obsahuje 1</b> → H₀ nezamítáme (kdyby 1 neobsahoval, zamítáme).</small>
+</div>
+</div>
+
+<h3>Příklad C – t-test (rozdíl průměrů)</h3>
+<div class="grid">
+<pre>	Two Sample t-test
+
+data:  x and y
+t = -4.9955, df = 68, p-value = 4.346e-06
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -1.5053456 -0.6459877
+sample estimates:
+mean of x mean of y
+  9.06800  10.14367</pre>
+<div class="card">
+<div class="interp">
+  <div>Test</div><div>dvouvýběrový t-test pro shodné rozptyly (výpis „Two Sample t-test“, F-test vyšel p &gt; 0,05)</div>
+  <div>H₀</div><div>μ₁ = μ₂ (průměry jsou shodné)</div>
+  <div>H₁</div><div>μ₁ ≠ μ₂ (průměry se liší)</div>
+  <div>p-hodnota</div><div>4,35·10⁻⁶ je mnohem menší než 0,05</div>
+  <div>Rozhodnutí</div><div><b>zamítáme H₀</b>, přijímáme H₁</div>
+  <div>Závěr</div><div>Mezi průměry existuje statisticky významný rozdíl; skupina y má vyšší průměr (10,14 oproti 9,07).</div>
+</div>
+<small>Číslo „4.346e-06“ v R znamená 4,346·10⁻⁶ = 0,000004346. Stačí napsat „p-hodnota je menší než 0,05“.</small>
+</div>
+</div>
+
+<h3>Co R napíše → co to znamená</h3>
+<table>
+  <tr><th>V R výstupu</th><th>Význam</th></tr>
+  <tr><td><code>Two Sample t-test</code></td><td>dvouvýběrový t-test pro <b>shodné</b> rozptyly (<code>var.equal=TRUE</code>)</td></tr>
+  <tr><td><code>Welch Two Sample t-test</code></td><td>t-test pro <b>neshodné</b> rozptyly (výchozí v R)</td></tr>
+  <tr><td><code>Paired t-test</code></td><td>párový t-test</td></tr>
+  <tr><td><code>One Sample t-test</code></td><td>jednovýběrový t-test (průměr vs. daná hodnota)</td></tr>
+  <tr><td><code>t = …, df = …</code></td><td>hodnota testovacího kritéria, stupně volnosti</td></tr>
+  <tr><td><code>p-value</code></td><td><b>p-hodnota</b> (tu porovnávám s 0,05)</td></tr>
+  <tr><td><code>alternative hypothesis</code></td><td>znění <b>H₁</b> („not equal to 0“ = dvoustranný; „greater/less“ = jednostranný)</td></tr>
+  <tr><td><code>95 percent confidence interval</code></td><td>interval spolehlivosti (u rozdílu průměrů: obsahuje <b>0</b> → nezamítám; u poměru rozptylů: obsahuje <b>1</b> → nezamítám)</td></tr>
+  <tr><td><code>sample estimates</code></td><td>vypočtené průměry / poměr rozptylů</td></tr>
+  <tr><td><code>W = …</code> (Shapiro) nebo <code>W</code> (Wilcoxon)</td><td>testová statistika (Shapiro: čím blíž 1, tím normálnější; u wilcox.test odpovídá U)</td></tr>
+</table>
+
+<div class="card widget"><h4>🧮 Mini pomůcka: rozhodnutí podle p-hodnoty</h4>
+  Test: <select id="w_test"><option value="s">Shapiro–Wilk</option><option value="f">F-test</option><option value="t">t-test</option></select>
+  p-hodnota: <input id="w_p" type="number" step="any" min="0" max="1" value="0.03" style="width:110px">
+  α: <input id="w_a" type="number" step="any" min="0" max="1" value="0.05" style="width:80px">
+  <div class="out" id="w_out"></div>
+</div>
+
+<!-- ================= 8. KORELACE ================= -->
+<h2 class="chap" id="korelace" style="background:#0369a1">8. Korelační analýza</h2>
+<div class="grid">
+<div class="card">
+  <b>Korelace</b> měří <b>sílu a směr</b> vztahu dvou veličin. (Regrese popisuje jeho <b>tvar</b>, kap. 9.)
+  <div class="box red"><b>Korelace ≠ příčinnost!</b> Prodej zmrzliny a počet utonutí spolu korelují. Příčinou obojího je teplé léto (tzv. třetí proměnná).</div>
+  <b>Korelační pole</b> = bodový graf dvojic (xᵢ, yᵢ) – vždy se na něj nejdřív podívat.
+</div>
+<div class="card"><div id="g_corr"></div></div>
+</div>
+
+<div class="grid">
+<div class="card"><h4>Pearsonův korelační koeficient r</h4>
+  <div class="f">r = <span class="fr"><i>s<sub>xy</sub></i><i>s<sub>x</sub> · s<sub>y</sub></i></span> &nbsp;&nbsp; s<sub>xy</sub> = <span class="fr"><i>Σ (xᵢ − x̄)(yᵢ − ȳ)</i><i>n − 1</i></span> <small>(kovariance)</small></div>
+  <div class="simple"><b>Jednoduše:</b> r je číslo mezi −1 a 1. <b>1 = jedou spolu (přímá), 0 = nesouvisí, −1 = proti sobě (nepřímá).</b> |r| blízko 1 = silný vztah.</div>
+  <small>Podmínky: normální rozdělení obou veličin (dvourozměrné normální), <b>lineární</b> vztah.</small>
+</div>
+<div class="card"><h4>Koeficient determinace r²</h4>
+  <div class="f">r² · 100 = kolik % variability y vysvětlují změny x</div>
+  <b>Příklad:</b> r = 0,8 → r² = 0,64 → 64 % variability y je vysvětleno vztahem s x.
+</div>
+</div>
+
+<div class="card"><h4>Je korelace významná? (test)</h4>
+  <b>H₀: ρ = 0</b> (v populaci mezi veličinami vztah není) · <b>H₁: ρ ≠ 0</b>.
+  <div class="f">t = <span class="fr"><i>r</i><i>√(1 − r²)</i></span> · √(n − 2) &nbsp;&nbsp; ν = n − 2</div>
+  <div class="box"><b>📝 Příklad:</b> r = 0,80, n = 10: t = 0,8/0,6 · √8 ≈ 3,77; kritická hodnota t₀,₉₇₅;₈ = 2,306 → 3,77 &gt; 2,306 → <b>zamítáme H₀</b>, korelace je statisticky významná. V R: <code>cor.test(x, y)</code> → p-hodnota &lt; 0,05 → významná.</div>
+  <div class="box amber"><b>Vliv n:</b> při velkém n vyjde významně i malé r; při malém n nemusí vyjít významně ani vysoké r. Proto vždy i graf a r².</div>
+</div>
+
+<div class="card"><h4>Spearmanova korelace (pořadová)</h4>
+  Když data nejsou normální, vztah není lineární nebo jsou ordinální. Hodnoty nahradím pořadími a spočtu rozdíly pořadí D:
+  <div class="f">r<sub>s</sub> = 1 − <span class="fr"><i>6 · Σ Dᵢ²</i><i>n (n² − 1)</i></span></div>
+  Čte se stejně jako r (−1 až 1). V R: <code>cor.test(x, y, method="spearman")</code>.
+  <small><br>Další míry: <b>korelační poměr η</b> (nelineární vztah), <b>parciální korelace</b> (vztah x a y po vyloučení vlivu třetí proměnné z), <b>mnohonásobná korelace</b>.</small>
+</div>
+
+<div class="box"><b>Jak číst výstup <code>cor.test()</code>:</b> <code>t = …, df = n−2, p-value = …</code>; <code>cor</code> = r; interval spolehlivosti pro r (obsahuje 0 → vztah není významný). Odpověď: „H₀: ρ = 0, H₁: ρ ≠ 0, p-hodnota je menší než 0,05, zamítáme H₀, mezi veličinami existuje statisticky významná (kladná / záporná) závislost, r = …“</div>
+
+<div class="card"><h4>📝 Příklad s výstupem z R</h4>
+<pre>	Pearson's product-moment correlation
+
+data:  a and b
+t = 16.605, df = 6, p-value = 3.043e-06
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.9397446 0.9981371
+sample estimates:
+      cor 
+0.9892944</pre>
+<div class="interp">
+  <div>H₀</div><div>ρ = 0 (mezi veličinami není vztah)</div>
+  <div>H₁</div><div>ρ ≠ 0 (vztah existuje)</div>
+  <div>p-hodnota</div><div>3,04·10⁻⁶ je menší než 0,05 → <b>zamítáme H₀</b></div>
+  <div>Závěr</div><div>Existuje statisticky významná, <b>silná kladná</b> závislost (r ≈ 0,99). r² ≈ 0,98 → asi 98 % variability b je vysvětleno vztahem s a. df = 6 znamená n = 8 dvojic hodnot (df = n − 2).</div>
+</div>
+<small>Interval spolehlivosti pro r (0,94 až 1,00) <b>neobsahuje 0</b>, což je ve shodě se zamítnutím H₀.</small>
+</div>
+
+<details class="gretl"><summary>🟣 MENDELU: korelace – 1 skupina × 2 skupiny</summary>
+<ul class="tree">
+  <li><span class="q">KORELACE: počet skupin?</span>
+    <ul>
+      <li><span class="a">1 skupina</span> <span class="q">Vím něco o té závislosti?</span>
+        <ul>
+          <li><span class="a n">NE</span> ptám se, jestli vůbec nějaká závislost existuje (např. výška × váha)
+            <br><b>H₀: ρ = 0</b> &nbsp; t = r · √((n − 2) / (1 − r²)) &nbsp; <b>df = n − 2</b></li>
+          <li><span class="a y">ANO</span> už nějakou závislost mám a testuji ji (výrobce tvrdí, že korelace mezi x a y je ρ<sub>c</sub> = 0,8…)
+            <br><b>H₀: ρ = c</b> &nbsp; U = (z − z<sub>c</sub>) · √(n − 3) <small>(z = Fisherova transformace r)</small></li>
+        </ul>
+      </li>
+      <li><span class="a">2 skupiny</span> (muži × ženy; v každé mám r; dvě jasně oddělené věci)
+        <br><b>H₀: ρ₁ = ρ₂</b> („je závislost v 1. skupině stejná jako ve 2.?“)
+        <br>U = (z₁ − z₂) / √( 1/(n₁ − 3) + 1/(n₂ − 3) )</li>
+    </ul>
+  </li>
+</ul>
+</details>
+
+<!-- ================= 9. REGRESE ================= -->
+<h2 class="chap" id="regrese" style="background:#4f46e5">9. Regresní analýza (kapitoly 10.1 – 10.4)</h2>
+<div class="grid">
+<div class="card"><h4>Regresní přímka</h4>
+  Hledám přímku, která nejlépe vystihuje závislost <b>y</b> (závisle proměnná) na <b>x</b> (nezávisle proměnná):
+  <div class="f">y′ = a + b · x</div>
+  <ul>
+    <li><b>b</b> (směrnice, koeficient regrese): o kolik se změní y, když x vzroste o 1. b &gt; 0 = roste, b &lt; 0 = klesá.</li>
+    <li><b>a</b> (úsek, intercept): hodnota y pro x = 0.</li>
+  </ul>
+  <b>Metoda nejmenších čtverců:</b> přímka s <b>nejmenším součtem čtverců svislých odchylek</b> (reziduí) bodů od přímky.
+  <div class="f">b = <span class="fr"><i>Σ xᵢyᵢ − n·x̄·ȳ</i><i>Σ xᵢ² − n·x̄²</i></span> = <span class="fr"><i>s<sub>xy</sub></i><i>s<sub>x</sub>²</i></span> &nbsp;&nbsp; a = ȳ − b · x̄</div>
+  <div class="simple"><b>Jednoduše:</b> b = „kolik y připadá na 1 jednotku x“; přímka vždy prochází bodem (x̄, ȳ).</div>
+</div>
+<div class="card"><div id="g_reg"></div>
+  <small>Svislé úsečky = <b>rezidua</b> eᵢ = yᵢ − y′ᵢ (skutečná minus modelová hodnota).</small></div>
+</div>
+
+<div class="card"><h4>📝 Počítaný příklad: x = 1, 2, 3, 4, 5; y = 2, 4, 5, 4, 6</h4>
+  x̄ = 3, ȳ = 4,2 · Σ(x−x̄)(y−ȳ) = 8,0 · Σ(x−x̄)² = 10 → <b>b = 0,8</b>; <b>a = 4,2 − 0,8·3 = 1,8</b> → <b>y′ = 1,8 + 0,8·x</b>.<br>
+  Předpověď pro x = 6: y′ = 1,8 + 4,8 = <b>6,6</b>.<br>
+  Rezidua: −0,6; 0,6; 0,8; −1,0; 0,2 (součet = 0). SS<sub>rez</sub> = 2,4; SS<sub>celk</sub> = 8,8 → <b>R² = 1 − 2,4/8,8 ≈ 0,727</b>; s<sub>e</sub> = √(2,4/3) ≈ <b>0,894</b>.
+</div>
+
+<div class="card"><h4>💡 Co výsledky znamenají a proč je počítáme</h4>
+<ul>
+  <li><b>Proč čtverce reziduí:</b> stejný důvod jako u rozptylu. Kladná a záporná rezidua by se vyrušila. Přímka s nejmenším součtem čtverců je ta „nejblíž všem bodům“.</li>
+  <li><b>Jak číst b:</b> v příkladu b = 0,8 → když x vzroste o 1, y v průměru vzroste o 0,8. a = 1,8 je hodnota y pro x = 0 (často jen matematický úsek bez praktického významu).</li>
+  <li><b>Jak číst R²:</b> 0,727 → model vysvětluje asi 73 % rozkolísanosti y, zbylých 27 % jsou jiné vlivy a náhoda (rezidua).</li>
+  <li><b>Proč df = n − 2:</b> z dat jsme odhadli dvě čísla (a a b), proto o dva stupně volnosti přicházíme.</li>
+  <li><b>K čemu je předpověď:</b> dosadím nové x do y′ = a + bx. Spolehlivá je jen uvnitř rozsahu naměřených x (interpolace); mimo něj (extrapolace) je riziková.</li>
+</ul></div>
+
+<h3>Čtení výstupu <code>summary(lm(y ~ x))</code></h3>
+<div class="grid">
+<pre>Call:
+lm(formula = y ~ x)
+
+Residuals:
+   1    2    3    4    5
+-0.6  0.6  0.8 -1.0  0.2
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept)   1.8000     0.9381   1.919   0.1508
+x             0.8000     0.2828   2.828   0.0663 .
+
+Residual standard error: 0.8944 on 3 degrees of freedom
+Multiple R-squared:  0.7273,  Adjusted R-squared:  0.6364
+F-statistic:     8 on 1 and 3 DF,  p-value: 0.06628</pre>
+<div class="card">
+<table>
+  <tr><th>Řádek výstupu</th><th>Co znamená</th></tr>
+  <tr><td><b>Estimate</b></td><td>(Intercept) = a, <b>x = b</b> (směrnice)</td></tr>
+  <tr><td><b>Pr(&gt;|t|)</b> u x</td><td>p-hodnota t-testu <b>H₀: b = 0</b> (x y neovlivňuje). Malá p → x má významný vliv</td></tr>
+  <tr><td><b>Residual standard error</b></td><td>s<sub>e</sub> – typická chyba předpovědi (čím <b>menší</b>, tím lepší model), df = n − 2</td></tr>
+  <tr><td><b>Multiple R-squared</b></td><td>R² – podíl vysvětlené variability (čím <b>vyšší</b>, tím lepší)</td></tr>
+  <tr><td><b>Adjusted R-squared</b></td><td>R² upravené o počet proměnných (pro srovnání modelů)</td></tr>
+  <tr><td><b>F-statistic, p-value</b></td><td>ANOVA test celého modelu: <b>H₀</b> = model nevysvětluje nic; p &lt; 0,05 → model je vhodný</td></tr>
+</table>
+</div>
+</div>
+<div class="box amber"><b>Pozn. k příkladu:</b> R² vyšlo vysoké (0,73), ale p-hodnota = 0,066 &gt; 0,05, takže model <b>není statisticky významný</b>. Důvod: máme jen n = 5 bodů. To je ukázka, proč nestačí dívat se jen na R², ale i na p-hodnotu a počet dat.</div>
+
+<h3>Jak poznat, že je model vhodný?</h3>
+<div class="grid">
+  <div class="card"><b>① Rezidua</b> musí být náhodná a nezávislá, normální s nulovým průměrem a stálým rozptylem (v grafu reziduí nesmí být žádný vzor).</div>
+  <div class="card"><b>② Směrodatná chyba odhadu s<sub>e</sub></b> = √(Σ(yᵢ − y′ᵢ)² / (n − 2)) – čím menší, tím lepší.</div>
+  <div class="card"><b>③ R²</b> = vysvětlená variabilita / celková variabilita – čím vyšší, tím lepší (ale samo o sobě nestačí).</div>
+</div>
+<div class="grid">
+<div class="card"><h4>Další typy modelů</h4>
+  Lineární není jediná možnost: <b>exponenciální</b>, <b>logaritmická</b>, <b>polynomická</b> (parabola…): v R např. <code>lm(y ~ poly(x, 2))</code>. Vybírám podle grafu, reziduí, s<sub>e</sub> a R².</div>
+<div class="card"><h4>Vícerozměrná regrese (10.4)</h4>
+  y závisí na více proměnných: <b>y′ = a + b₁x₁ + b₂x₂ + …</b> (pro dvě proměnné rovina). V R <code>lm(y ~ x1 + x2)</code>. Pro srovnání, která proměnná má větší vliv, se používají <b>standardizované regresní koeficienty</b> (jednotky se vyruší).</div>
+</div>
+<div class="box"><b>Korelace × regrese:</b> korelace = „jak silně spolu souvisí“ (symetrické, x a y lze zaměnit). Regrese = „jaký je vzorec“ (x vysvětluje y, nelze zaměnit). R² v jednoduché regresi = r².</div>
+
+<!-- ================= TAHÁK ================= -->
+<h2 class="chap" id="tahak" style="background:#334155">📌 Tahák: nejdůležitější pravidla na jedné stránce</h2>
+<div class="grid">
+<div class="card"><h4>Rozhodnutí</h4>
+  <ul>
+    <li><b>p ≤ 0,05 → zamítám H₀</b></li>
+    <li><b>p &gt; 0,05 → nezamítám H₀</b></li>
+    <li>Shapiro, F-test: chci p &gt; 0,05 (předpoklad splněn)</li>
+    <li>t-test, korelace, regrese: p &lt; 0,05 = nalezen rozdíl / vztah</li>
+  </ul></div>
+<div class="card"><h4>Který t-test?</h4>
+  <ul>
+    <li>F-test p &gt; 0,05 → <b>pro shodné rozptyly</b></li>
+    <li>F-test p ≤ 0,05 → <b>pro neshodné (Welch)</b></li>
+    <li>před × po → <b>párový</b></li>
+    <li>nenormální data → <b>Mann–Whitney / Wilcoxon</b></li>
+  </ul></div>
+<div class="card"><h4>Vzorce k zapamatování</h4>
+  <ul>
+    <li>x̄ = Σx / n, s² = Σ(x−x̄)² / (n−1)</li>
+    <li>z = (x − μ) / σ</li>
+    <li>Binom.: μ = np, σ = √(npq)</li>
+    <li>Poisson: μ = σ² = λ</li>
+    <li>CI: x̄ ± (z nebo t) · s/√n</li>
+    <li>r ∈ ⟨−1; 1⟩, r² = % vysvětleno</li>
+    <li>y′ = a + bx, a = ȳ − b·x̄</li>
+  </ul></div>
+</div>
+
+<!-- ================= BONUS ================= -->
+<hr class="bonusline">
+<h2 class="chap" id="bonus" style="background:#d97706">⭐ BONUS: kapitola 10.5 a dále</h2>
+<div class="box amber">Rozšiřující látka navazující na regresi. Patří sem měření závislosti <b>kvalitativních (kategorií) znaků</b>.</div>
+
+<h3>10.5 Kontingenční tabulka a χ² test nezávislosti</h3>
+<div class="grid">
+<div class="card">
+  Máme dva kategoriální znaky A (r tříd) a B (s tříd) → tabulka <b>r × s</b> (pro dva alternativní znaky tabulka 2 × 2 = čtyřpolní / asociační tabulka).<br>
+  <b>H₀:</b> znaky jsou <b>nezávislé</b> (mezi nimi není vztah) · <b>H₁:</b> závislé.
+  <div class="f">očekávaná četnost: n′<sub>ij</sub> = <span class="fr"><i>(součet řádku i) · (součet sloupce j)</i><i>n</i></span></div>
+  <div class="f">χ² = Σ Σ <span class="fr"><i>(n<sub>ij</sub> − n′<sub>ij</sub>)²</i><i>n′<sub>ij</sub></i></span> &nbsp;&nbsp; ν = (r − 1)(s − 1)</div>
+  <div class="simple"><b>Jednoduše:</b> porovnávám, kolik lidí v buňce je <i>doopravdy</i> a kolik by tam bylo, <i>kdyby spolu znaky nesouvisely</i>. Čím větší rozdíly, tím větší χ² a tím spíš zamítneme H₀. Zamítáme, když χ² &gt; χ²<sub>krit</sub> (nebo p &lt; α). V R: <code>chisq.test(tab)</code>.</div>
+  <small>Očekávané četnosti by měly být ≥ 5, jinak R varuje.</small>
+</div>
+<div class="card">
+  <h4>Zvláštní případ 2 × 2 (zkratka)</h4>
+  <div class="f">χ² = <span class="fr"><i>n (ad − bc)²</i><i>(a+b)(c+d)(a+c)(b+d)</i></span> &nbsp; ν = 1, χ²<sub>krit</sub>(0,05) = 3,84</div>
+  <div class="box"><b>📝 Příklad:</b> a = 30, b = 20, c = 10, d = 40, n = 100:<br>
+  χ² = 100·(30·40 − 20·10)² / (50·50·40·60) = 100·1 000 000 / 6 000 000 ≈ <b>16,7</b> &gt; 3,84 → <b>zamítáme H₀</b>, znaky spolu souvisejí.<br>
+  V R: <code>chisq.test(tab, correct=FALSE)</code></div>
+</div>
+</div>
+
+<p class="sub" style="margin-top:40px">Přehled vytvořen podle přednášek Statistika 1 (MUNI, 2026) a doplněn o rozšíření pro MENDELU (Gretl). Pro přípravu, ne jako oficiální materiál.</p>
+</main>
+<a class="top" href="#uvod">↑ nahoru</a>
+
+<script>
+const $ = id => document.getElementById(id);
+function put(id, w, h, body){ const el=$(id); if(el) el.innerHTML = `<svg class="plot" viewBox="0 0 ${w} ${h}" role="img">${body}</svg>`; }
+const npdf = (x,m=0,s=1)=>Math.exp(-0.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));
+function comb(n,k){let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function curve(fn,x0,x1,X,Y,step,col,w=2.5){let d='';for(let x=x0;x<=x1+1e-9;x+=step){d+=(d?'L':'M')+X(x).toFixed(1)+','+Y(fn(x)).toFixed(1);}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}"/>`;}
+function area(fn,a,b,X,Y,base,step,col){let d=`M${X(a)},${base}`;for(let x=a;x<=b+1e-9;x+=step)d+=`L${X(x).toFixed(1)},${Y(fn(x)).toFixed(1)}`;d+=`L${X(b)},${base}Z`;return `<path d="${d}" fill="${col}"/>`;}
+const T=(x,y,s,anchor='middle',size=12,fill='#334155',w='normal')=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" fill="${fill}" font-weight="${w}">${s}</text>`;
+
+/* ---- normální ---- */
+(function(){
+  const X=x=>30+(x+4)/8*500, Y=y=>190-y*380;
+  let b='';
+  b+=area(npdf,-3,3,X,Y,190,0.05,'#bfdbfe');
+  b+=area(npdf,-2,2,X,Y,190,0.05,'#93c5fd');
+  b+=area(npdf,-1,1,X,Y,190,0.05,'#3b82f6');
+  b+=curve(npdf,-4,4,X,Y,0.05,'#1e3a8a');
+  b+=`<line x1="30" y1="190" x2="530" y2="190" stroke="#334155"/>`;
+  for(let k=-3;k<=3;k++){b+=T(X(k),207,k==0?'μ':(k>0?`μ+${k}σ`:`μ−${-k}σ`));b+=`<line x1="${X(k)}" y1="190" x2="${X(k)}" y2="195" stroke="#334155"/>`;}
+  b+=T(X(0),120,'68,3 %','middle',14,'#fff','bold');
+  b+=T(X(1.55),178,'95,5 %','middle',11,'#1e3a8a','bold');
+  b+=T(X(2.6),178,'99,7 %','middle',11,'#1e3a8a','bold');
+  b+=T(280,18,'Normální rozdělení N(μ, σ)','middle',14,'#0f172a','bold');
+  put('g_norm',560,222,b);
+})();
+
+/* ---- binomické ---- */
+(function(){
+  const n=5,p=0.2;let b='';const W=560,H=200,base=165,bw=50;
+  let vals=[];for(let k=0;k<=n;k++)vals.push(comb(n,k)*p**k*(1-p)**(n-k));
+  vals.forEach((v,k)=>{const h=v*330,x=60+k*80;b+=`<rect x="${x}" y="${base-h}" width="${bw}" height="${h}" fill="${k==2?'#f59e0b':'#60a5fa'}"/>`+T(x+bw/2,base-h-5,v.toFixed(3))+T(x+bw/2,base+16,k);});
+  b+=`<line x1="40" y1="${base}" x2="540" y2="${base}" stroke="#334155"/>`;
+  b+=T(280,15,'Binomické rozdělení, n = 5, p = 0,2 (oranžově P(X = 2) = 0,205)','middle',13,'#0f172a','bold')+T(290,193,'počet povodní X','middle',12);
+  put('g_binom',W,H+10,b);
+})();
+
+/* ---- Poisson ---- */
+(function(){
+  const lam=2;let b='';const base=165;let fact=1;
+  for(let k=0;k<=8;k++){if(k>0)fact*=k;const v=Math.exp(-lam)*lam**k/fact,h=v*330,x=40+k*55;b+=`<rect x="${x}" y="${base-h}" width="38" height="${h}" fill="${k==3?'#f59e0b':'#34d399'}"/>`+T(x+19,base-h-5,v.toFixed(3),'middle',11)+T(x+19,base+16,k);}
+  b+=`<line x1="30" y1="${base}" x2="540" y2="${base}" stroke="#334155"/>`;
+  b+=T(285,15,'Poissonovo rozdělení, λ = 2 (oranžově P(X = 3) = 0,180)','middle',13,'#0f172a','bold')+T(285,193,'počet bouřek za měsíc X','middle',12);
+  put('g_pois',560,205,b);
+})();
+
+/* ---- šikmost ---- */
+(function(){
+  let b='';const pw=190;
+  // symetrické
+  let X=x=>15+(x+4)/8*(pw-30),Y=y=>150-y*270;
+  b+=curve(npdf,-4,4,X,Y,0.1,'#2563eb');b+=T(15+pw/2,15,'α = 0 (souměrné)','middle',12,'#0f172a','bold');
+  b+=`<line x1="${X(0)}" y1="150" x2="${X(0)}" y2="35" stroke="#16a34a" stroke-dasharray="4"/>`+T(X(0),166,'průměr = medián = modus','middle',9);
+  // pravostranné: x^2 e^-x /2
+  const g=x=>x<=0?0:x*x*Math.exp(-x)/2;
+  let ox=pw;X=x=>ox+15+x/9*(pw-30);Y=y=>150-y*330;
+  b+=curve(g,0,9,X,Y,0.05,'#2563eb');b+=T(ox+pw/2,15,'α > 0 (pravý ocas)','middle',12,'#0f172a','bold');
+  [[2,'#dc2626','modus'],[2.67,'#d97706','medián'],[3,'#16a34a','průměr']].forEach(([v,c,l],i)=>{b+=`<line x1="${X(v)}" y1="150" x2="${X(v)}" y2="${40+i*0}" stroke="${c}" stroke-dasharray="4"/>`;});
+  b+=T(ox+pw/2,166,'modus &lt; medián &lt; průměr','middle',9);
+  // levostranné
+  ox=2*pw;X=x=>ox+15+(9-x)/9*(pw-30);
+  b+=curve(g,0,9,X,Y,0.05,'#2563eb');b+=T(ox+pw/2,15,'α < 0 (levý ocas)','middle',12,'#0f172a','bold');
+  [[2,'#dc2626'],[2.67,'#d97706'],[3,'#16a34a']].forEach(([v,c])=>{b+=`<line x1="${X(v)}" y1="150" x2="${X(v)}" y2="40" stroke="${c}" stroke-dasharray="4"/>`;});
+  b+=T(ox+pw/2,166,'průměr &lt; medián &lt; modus','middle',9);
+  b+=T(285,185,'červená = modus · oranžová = medián · zelená = průměr','middle',10,'#64748b');
+  put('g_skew',3*pw,192,b);
+})();
+
+/* ---- špičatost ---- */
+(function(){
+  let b='';const X=x=>30+(x+4)/8*500,Y=y=>170-y*200;
+  const lap=x=>0.7071*Math.exp(-Math.abs(x)/0.7071);
+  const a=2.236,par=x=>Math.abs(x)<a?0.75/a*(1-(x/a)**2):0;
+  b+=curve(npdf,-4,4,X,Y,0.05,'#2563eb',2.5)+curve(lap,-4,4,X,Y,0.05,'#dc2626',2.5)+curve(par,-4,4,X,Y,0.02,'#16a34a',2.5);
+  b+=`<line x1="30" y1="170" x2="530" y2="170" stroke="#334155"/>`;
+  b+=T(40,14,'ε &gt; 0 špičatější (červená)','start',12,'#dc2626','bold')+T(40,30,'ε = 0 normální (modrá)','start',12,'#2563eb','bold')+T(40,46,'ε &lt; 0 plošší (zelená)','start',12,'#16a34a','bold');
+  put('g_kurt',560,185,b);
+})();
+
+/* ---- boxplot ---- */
+(function(){
+  const X=v=>40+v*5;let b='';const y=90;
+  b+=`<line x1="${X(0)}" y1="150" x2="${X(100)}" y2="150" stroke="#334155"/>`;
+  [0,20,40,60,80,100].forEach(v=>b+=T(X(v),166,v,'middle',11));
+  b+=`<line x1="${X(15)}" y1="${y}" x2="${X(40)}" y2="${y}" stroke="#0f172a" stroke-width="2"/><line x1="${X(60)}" y1="${y}" x2="${X(88)}" y2="${y}" stroke="#0f172a" stroke-width="2"/>`;
+  b+=`<line x1="${X(15)}" y1="${y-10}" x2="${X(15)}" y2="${y+10}" stroke="#0f172a" stroke-width="2"/><line x1="${X(88)}" y1="${y-10}" x2="${X(88)}" y2="${y+10}" stroke="#0f172a" stroke-width="2"/>`;
+  b+=`<rect x="${X(40)}" y="${y-22}" width="${X(60)-X(40)}" height="44" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2"/>`;
+  b+=`<line x1="${X(51)}" y1="${y-22}" x2="${X(51)}" y2="${y+22}" stroke="#dc2626" stroke-width="3.5"/>`;
+  b+=`<circle cx="${X(3)}" cy="${y}" r="4.5" fill="none" stroke="#0f172a" stroke-width="2"/><circle cx="${X(97)}" cy="${y}" r="4.5" fill="none" stroke="#0f172a" stroke-width="2"/>`;
+  b+=T(X(40),50,'Q₁ (25 %)','middle',11)+T(X(51),38,'medián','middle',11,'#dc2626','bold')+T(X(60),50,'Q₃ (75 %)','middle',11);
+  b+=T(X(50),142,'krabice = IQR = Q₃ − Q₁ (50 % dat)','middle',11,'#1e3a8a','bold');
+  b+=T(X(15),118,'svorka (min. v mezích)','start',10)+T(X(88),118,'svorka (max. v mezích)','end',10);
+  b+=T(X(3),70,'odlehlá','middle',10,'#b91c1c')+T(X(97),70,'odlehlá','middle',10,'#b91c1c');
+  put('g_box',580,176,b);
+})();
+
+/* ---- Q-Q graf ---- */
+(function(){
+  function qn(p){const q=p<0.5?p:1-p;const t=Math.sqrt(-2*Math.log(q));let z=t-(2.515517+0.802853*t+0.010328*t*t)/(1+1.432788*t+0.189269*t*t+0.001308*t**3);return p<0.5?-z:z;}
+  const n=24;let pts=[];for(let i=1;i<=n;i++){pts.push(qn((i-0.5)/n));}
+  function panel(ox,title,f){let b='';const X=x=>ox+30+(x+2.5)/5*190,Y=y=>170-(y+2.5)/5*140;
+    b+=`<rect x="${ox+30}" y="30" width="190" height="140" fill="#fff" stroke="#cbd5e1"/>`;
+    b+=`<line x1="${X(-2.5)}" y1="${Y(-2.5)}" x2="${X(2.5)}" y2="${Y(2.5)}" stroke="#dc2626" stroke-dasharray="4"/>`;
+    pts.forEach((z,i)=>{b+=`<circle cx="${X(z).toFixed(1)}" cy="${Y(f(z,i)).toFixed(1)}" r="3.2" fill="#2563eb"/>`;});
+    b+=T(ox+125,20,title,'middle',12,'#0f172a','bold')+T(ox+125,188,'teoretické kvantily','middle',10);return b;}
+  const bad=z=>(Math.exp(0.4*z)-1.08)/0.55;
+  const good=(z,i)=>z+0.15*Math.sin(i*2.1);
+  put('g_qq',520,198,panel(0,'Normální data (body u přímky)',good)+panel(260,'Nenormální data (body se ohýbají)',bad));
+})();
+
+/* ---- t a chí-kvadrát ---- */
+(function(){
+  let b='';
+  // t vs N
+  const tp=x=>0.3676*Math.pow(1+x*x/3,-2);
+  let X=x=>30+(x+4)/8*210,Y=y=>150-y*300;
+  b+=curve(npdf,-4,4,X,Y,0.05,'#2563eb')+curve(tp,-4,4,X,Y,0.05,'#dc2626');
+  b+=`<line x1="30" y1="150" x2="240" y2="150" stroke="#334155"/>`+T(135,20,'t (ν = 3) × N(0,1)','middle',12,'#0f172a','bold')+T(135,172,'červená = t (těžší ocasy), modrá = normální','middle',9.5);
+  // chi2
+  const c2=(k)=>x=>{if(x<=0)return 0;const g={2:1,5:1.3293,10:24};return Math.pow(x,k/2-1)*Math.exp(-x/2)/(Math.pow(2,k/2)*g[k]);};
+  X=x=>300+x/20*240;Y=y=>150-y*220;
+  [[2,'#16a34a'],[5,'#d97706'],[10,'#7c3aed']].forEach(([k,c])=>{b+=curve(c2(k),0.05,20,X,Y,0.1,c);});
+  b+=`<line x1="300" y1="150" x2="540" y2="150" stroke="#334155"/>`+T(420,20,'χ² (ν = 2, 5, 10)','middle',12,'#0f172a','bold')+T(420,172,'zelená ν=2, oranžová ν=5, fialová ν=10','middle',9.5);
+  put('g_tchi',560,182,b);
+})();
+
+/* ---- p-hodnota osa ---- */
+(function(){
+  let b='';
+  b+=`<rect x="30" y="40" width="40" height="30" fill="#fecaca" stroke="#dc2626"/><rect x="70" y="40" width="460" height="30" fill="#bbf7d0" stroke="#16a34a"/>`;
+  b+=T(50,32,'0','middle',11)+T(70,32,'0,05','middle',11,'#b91c1c','bold')+T(530,32,'1','middle',11);
+  b+=T(50,88,'p ≤ 0,05','middle',11,'#b91c1c','bold')+T(50,100,'zamítám H₀','middle',10,'#b91c1c');
+  b+=T(300,60,'p &gt; 0,05 → nezamítám H₀','middle',13,'#166534','bold');
+  b+=T(280,18,'Osa p-hodnoty (není v měřítku)','middle',12,'#0f172a','bold');
+  put('g_p',560,110,b);
+})();
+
+/* ---- kritický obor ---- */
+(function(){
+  const X=x=>30+(x+4)/8*500,Y=y=>170-y*340;let b='';
+  b+=area(npdf,-4,-1.96,X,Y,170,0.05,'#fca5a5')+area(npdf,1.96,4,X,Y,170,0.05,'#fca5a5')+area(npdf,-1.96,1.96,X,Y,170,0.05,'#bbf7d0');
+  b+=curve(npdf,-4,4,X,Y,0.05,'#0f172a')+`<line x1="30" y1="170" x2="530" y2="170" stroke="#334155"/>`;
+  [-1.96,0,1.96].forEach(v=>b+=T(X(v),186,v,'middle',11));
+  b+=T(X(0),100,'nezamítáme H₀','middle',12,'#166534','bold')+T(X(-3),150,'zamítáme H₀','middle',11,'#b91c1c','bold')+T(X(3),150,'zamítáme H₀','middle',11,'#b91c1c','bold');
+  b+=T(X(0),15,'Kritický obor dvoustranného testu (α = 0,05; každý ocas 2,5 %)','middle',12,'#0f172a','bold');
+  put('g_rej',560,196,b);
+})();
+
+/* ---- korelace ---- */
+(function(){
+  const r=rng(7);let b='';
+  [['r ≈ +0,9 (přímá)',1,0.35],['r ≈ 0 (žádná)',0,1],['r ≈ −0,9 (nepřímá)',-1,0.35]].forEach(([t,s,noise],i)=>{
+    const ox=i*190;b+=`<rect x="${ox+10}" y="28" width="170" height="130" fill="#fff" stroke="#cbd5e1"/>`;
+    for(let k=0;k<26;k++){const x=r(),y=s===0?r():Math.min(1,Math.max(0,(s>0?x:1-x)+(r()-0.5)*noise));b+=`<circle cx="${(ox+18+x*154).toFixed(1)}" cy="${(150-y*114).toFixed(1)}" r="3" fill="#2563eb"/>`;}
+    b+=T(ox+95,18,t,'middle',11.5,'#0f172a','bold');});
+  put('g_corr',570,170,b);
+})();
+
+/* ---- regrese ---- */
+(function(){
+  const xs=[1,2,3,4,5],ys=[2,4,5,4,6];const X=x=>40+x/6.5*420,Y=y=>170-y/7*150;let b='';
+  b+=`<line x1="40" y1="170" x2="470" y2="170" stroke="#334155"/><line x1="40" y1="20" x2="40" y2="170" stroke="#334155"/>`;
+  for(let i=0;i<=6;i++)b+=T(X(i),185,i,'middle',10);
+  for(let i=0;i<=7;i+=1)b+=T(30,Y(i)+4,i,'end',10);
+  b+=`<line x1="${X(0)}" y1="${Y(1.8)}" x2="${X(6)}" y2="${Y(6.6)}" stroke="#dc2626" stroke-width="2.5"/>`;
+  xs.forEach((x,i)=>{const yh=1.8+0.8*x;b+=`<line x1="${X(x)}" y1="${Y(ys[i])}" x2="${X(x)}" y2="${Y(yh)}" stroke="#f59e0b" stroke-width="2"/><circle cx="${X(x)}" cy="${Y(ys[i])}" r="5" fill="#2563eb"/>`;});
+  b+=T(380,40,'y′ = 1,8 + 0,8·x','middle',13,'#dc2626','bold');
+  b+=T(260,14,'Regresní přímka a rezidua','middle',12,'#0f172a','bold');
+  put('g_reg',500,196,b);
+})();
+
+/* ---- mini pomůcka ---- */
+function wRefresh(){
+  const t=$('w_test').value,p=parseFloat($('w_p').value),a=parseFloat($('w_a').value),o=$('w_out');
+  if(isNaN(p)||isNaN(a)){o.textContent='Zadej p-hodnotu a α.';return;}
+  const rej=p<=a;let txt='';
+  const head=`p = ${p} ${rej?'≤':'&gt;'} α = ${a} → <b>${rej?'zamítáme':'nezamítáme'} H₀</b>. `;
+  if(t==='s')txt=head+(rej?'Data <b>nejsou normální</b> → použij neparametrický test (nebo transformaci).':'Data lze považovat za <b>normální</b> → parametrický test.');
+  if(t==='f')txt=head+(rej?'Rozptyly se <b>liší</b> → t-test pro <b>neshodné</b> rozptyly (Welch).':'Rozptyly jsou <b>shodné</b> → t-test pro <b>shodné</b> rozptyly.');
+  if(t==='t')txt=head+(rej?'Průměry se <b>statisticky významně liší</b>.':'Mezi průměry <b>není</b> statisticky významný rozdíl.');
+  o.innerHTML=txt;o.style.background=rej?'#fee2e2':'#dcfce7';
+}
+['w_test','w_p','w_a'].forEach(id=>$(id).addEventListener('input',wRefresh));wRefresh();
+/* obarvení větví ANO / NE ve stromech */
+document.querySelectorAll('.a').forEach(el=>{const t=el.textContent.trim();if(/^ANO\b/.test(t))el.classList.add('y');else if(/^NE\b/.test(t))el.classList.add('n');});
+/* postranní panel s obsahem */
+(function(){const b=document.body,btn=$('navbtn');if(window.innerWidth<1000)b.classList.add('navhidden');
+ btn.addEventListener('click',()=>b.classList.toggle('navhidden'));
+ document.querySelectorAll('#toc a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<1000)b.classList.add('navhidden');}));})();
+</script>
+</body>
+</html>
