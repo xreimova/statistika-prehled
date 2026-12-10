@@ -691,61 +691,71 @@ Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
 
 <!-- ================= 6. ODHADY ================= -->
 <h2 class="chap" id="odhady" style="background:#ea580c">6. Odhady parametrů a intervaly spolehlivosti</h2>
+
+<div class="box"><b>K čemu jsou odhady a proč je děláme?</b><br>
+V praxi nikdy nemáme k dispozici celou populaci (třeba všechny obyvatele ČR nebo všechna budoucí měření řeky) – máme jen <b>malý výběr</b> (vzorek). Z něj ale potřebujeme zjistit, jaká je skutečná hodnota v celé populaci (neznámý parametr <b>μ</b> nebo <b>σ²</b>). Právě k tomu slouží <b>odhady</b>: z jednoho vzorku se co nejpřesněji „trefujeme“ do pravdy o celé populaci.</div>
+
 <div class="grid">
-<div class="card"><h4>Bodový odhad</h4>
-  Jedno číslo z výběru jako „tip“ na parametr populace.
-  <div class="f">μ̂ = x̄ &nbsp;&nbsp;&nbsp; σ̂ = s = √(<span class="fr"><i>Σ (xᵢ − x̄)²</i><i>n − 1</i></span>)</div>
-  <small>Dělíme n − 1 (stupně volnosti ν = n − 1), jinak bychom rozptyl systematicky podhodnotili.</small>
+<div class="card"><h4>1. Bodový odhad (jedno číslo)</h4>
+  Nejjednodušší „tip“ na parametr populace jedním číslem z našeho výběru:
+  <div class="f">odhad průměru: μ̂ = x̄ &nbsp;&nbsp;&nbsp; odhad směr. odchylky: σ̂ = s = √(<span class="fr"><i>Σ (xᵢ − x̄)²</i><i>n − 1</i></span>)</div>
+  <div class="simple"><b>Slabina bodového odhadu:</b> řekne třeba „průměrná výška je 174 cm“, ale už neřekne, jestli je to přesné na milimetr, nebo ± 10 cm.</div>
 </div>
-<div class="card"><h4>Intervalový odhad</h4>
-  Rozmezí, ve kterém leží skutečný parametr s pravděpodobností <b>1 − α</b> (spolehlivost, např. 95 %). Hladina významnosti <b>α</b> = riziko, že tam parametr <i>není</i> (např. 0,05).<br>
-  Typy: <b>oboustranný</b> (od–do), <b>jednostranný</b> dolní nebo horní hranice (např. porovnání s limitní normou).
+<div class="card"><h4>2. Intervalový odhad (rozmezí od–do)</h4>
+  Místo jednoho čísla určíme <b>interval spolehlivosti</b>, ve kterém se skutečný parametr populace skrývá s předem zvolenou pravděpodobností <b>1 − α</b> (spolehlivost, nejčastěji 95 %). Riziko, že se interval netrefí, je hladina významnosti <b>α</b> (např. 0,05 = 5 %).<br>
+  <b>Typy:</b> <b>oboustranný</b> (od–do) nebo <b>jednostranný</b> (jen dolní nebo horní hranice, např. kontrola limitu škodlivin).
 </div>
 </div>
 
-<h3>Jak vybrat správný vzorec pro střední hodnotu μ</h3>
+<h3>Jak vybrat správný vzorec pro interval střední hodnoty μ</h3>
 <div class="card">
 <ul class="tree">
-  <li><span class="q">Interval pro průměr μ. Jak velký je výběr?</span>
+  <li><span class="q">Chci interval spolehlivosti pro průměr μ. Jak velký je výběr?</span>
     <ul>
-      <li><span class="a">n &gt; 30 (velký)</span> použiju kvantil <b>normálního</b> rozdělení z<sub>1−α/2</sub> <small>(95 % → 1,96; 90 % → 1,645; 99 % → 2,576)</small></li>
-      <li><span class="a">n &lt; 30 (malý)</span> použiju kvantil <b>t-rozdělení</b> t<sub>1−α/2; n−1</sub> <small>(v R: <code>qt(0.975, df=n-1)</code>)</small></li>
+      <li><span class="a">n &gt; 30 (velký)</span> použiju <b>kritickou hodnotu normálního rozdělení</b> <code>z</code> <small>(pro 95 % → <b>1,96</b>; 90 % → 1,645; 99 % → 2,576)</small></li>
+      <li><span class="a">n &lt; 30 (malý)</span> použiju <b>kritickou hodnotu t-rozdělení</b> <code>t</code> pro ν = n − 1 <small>(v R: <code>qt(0.975, df=n-1)</code>)</small></li>
     </ul>
   </li>
 </ul>
-<div class="f">x̄ ± z<sub>1−α/2</sub> · <span class="fr"><i>s</i><i>√n</i></span> &nbsp;&nbsp; resp. &nbsp;&nbsp; x̄ ± t<sub>1−α/2; n−1</sub> · <span class="fr"><i>s</i><i>√n</i></span> <small>(s s dělením n−1; v přednášce zapsáno jako s/√(n−1) při s s dělením n, jde o totéž)</small></div>
-<div class="simple"><b>Jednoduše:</b> průměr ± „kritická hodnota“ × „směrodatná chyba“. Ta část za ± se jmenuje <b>přípustná chyba Δ</b>.</div>
+<div class="f">velký výběr: x̄ ± z<sub>1−α/2</sub> · <span class="fr"><i>s</i><i>√n</i></span> &nbsp;&nbsp;&nbsp; malý výběr: x̄ ± t<sub>1−α/2; n−1</sub> · <span class="fr"><i>s</i><i>√n</i></span></div>
+<div class="box green"><b>Co je to „kritická hodnota“ (z nebo t)?</b><br>
+Je to číslo z tabulek (nebo R), které říká, <b>kolikrát musíme od průměru doleva i doprava odměřit směrodatnou chybu (<code>s/√n</code>)</b>, abychom zachytili požadovaných např. 95 % možností.<br>
+• Pro velký výběr (95 %) je to vždy <b>1,96</b>.<br>
+• Pro malý výběr je kritická hodnota o něco větší (třeba 2,31), protože u malého vzorku máme větší nejistotu, tak musí být interval širší. Část za znaménkem <code>±</code> se nazývá <b>přípustná chyba Δ</b>.</div>
 <div class="grid">
-  <div class="box"><b>📝 Velký výběr:</b> n = 36, x̄ = 12,4, s = 3. Δ = 1,96·3/√36 = 0,98 → <b>μ ∈ (11,42; 13,38)</b>.</div>
-  <div class="box"><b>📝 Malý výběr:</b> n = 9, x̄ = 50, s = 6, t₀,₉₇₅;₈ = 2,306. Δ = 2,306·6/3 = 4,61 → <b>μ ∈ (45,39; 54,61)</b>.</div>
+  <div class="box"><b>📝 Velký výběr:</b> n = 36, x̄ = 12,4, s = 3, spolehlivost 95 % (z = 1,96).<br>Δ = 1,96 · 3 / √36 = 0,98 → <b>μ ∈ (11,42; 13,38)</b>.</div>
+  <div class="box"><b>📝 Malý výběr:</b> n = 9, x̄ = 50, s = 6, spolehlivost 95 % (t₀,₉₇₅;₈ = 2,306).<br>Δ = 2,306 · 6 / √9 = 4,61 → <b>μ ∈ (45,39; 54,61)</b>.</div>
 </div>
 </div>
 
-<div class="card"><h4>💡 Co vlastně znamená „95% spolehlivost“ a proč je vzorec takový</h4>
-Kdybychom stejným postupem udělali 100 výběrů a z každého spočítali interval, přibližně <b>95 z nich by skutečné μ obsahovalo</b> a asi 5 by minulo. Konkrétní interval buď μ obsahuje, nebo ne. Spolehlivost popisuje spolehlivost <i>postupu</i>.<br>
-<b>Proč „průměr ± kritická hodnota · s/√n“:</b> s/√n (směrodatná chyba) říká, jak moc se průměr z výběru náhodně kolísá kolem pravého μ. Kritická hodnota (1,96 u 95 %) říká, kolik takových „kolísání“ musíme od průměru odměřit na každou stranu, aby se vešlo 95 % možností. Víc dat → menší s/√n → užší, tedy přesnější interval.
-</div>
+<div class="card"><h4>💡 Co znamená „95% spolehlivost“?</h4>
+Kdybychom stejným postupem udělali 100 různých výběrů a z každého spočítali interval, přibližně <b>95 z nich by skutečné μ obsahovalo</b> a asi 5 by minulo. Spolehlivost tedy popisuje spolehlivost použitého postupu.</div>
 
 <div class="grid">
-<div class="card"><h4>Přesnost × spolehlivost</h4>
+<div class="card"><h4>Přesnost × spolehlivost (věčný kompromis)</h4>
   <ul>
-    <li><b>Spolehlivost</b> = 1 − α (jak jistě interval zachytí parametr).</li>
-    <li><b>Přesnost</b> = úzkost intervalu.</li>
-    <li>Chci jistější odhad (99 % místo 95 %) → interval je <b>širší</b>, tedy méně přesný. Přesnější interval získám <b>větším n</b>.</li>
+    <li><b>Spolehlivost (1 − α):</b> jak moc jsme si jistí, že interval skutečnou hodnotu zachytí (např. 95 % vs. 99 %).</li>
+    <li><b>Přesnost:</b> jak úzký je interval (odhad <code>174 ± 1 cm</code> je přesnější než <code>174 ± 15 cm</code>).</li>
   </ul>
+  <div class="simple"><b>Proč jdou proti sobě:</b> když řekneš <i>„průměrná výška je mezi 140 a 210 cm“</i>, máš skoro <b>100% spolehlivost</b>, ale <b>mizernou přesnost</b>. Když chceš vyšší spolehlivost (99 % místo 95 %) u stejných dat, interval se musí rozšířit (klesne přesnost). Jediný způsob, jak získat <b>zároveň vysokou spolehlivost i vysokou přesnost</b>, je nasbírat <b>větší vzorek n</b>.</div>
 </div>
-<div class="card"><h4>Kolik měření potřebuji? (rozsah výběru)</h4>
+<div class="card"><h4>Kolik měření potřebuji? (určení rozsahu n)</h4>
   <div class="f">n = ( <span class="fr"><i>z<sub>1−α/2</sub> · σ</i><i>Δ</i></span> )²</div>
-  <div class="simple"><b>Jednoduše:</b> „chci přesnost ± Δ, tolik měření potřebuji.“ Vždy zaokrouhlit nahoru!<br><b>Příklad:</b> σ = 15, Δ = 3, 95 %: n = (1,96·15/3)² = 9,8² = 96,04 → <b>97</b> měření.</div>
+  <div class="simple"><b>K čemu to je:</b> než začneš sbírat data, spočítáš si, kolik lidí/měření potřebuješ, aby chyba odhadu nebyla větší než ± Δ. Vždy zaokrouhlit nahoru!<br><b>📝 Příklad:</b> chci chybu max. Δ = 3 při 95 % (z = 1,96), σ = 15 → n = (1,96·15/3)² = 9,8² = 96,04 → potřebuji <b>97</b> měření.</div>
 </div>
 </div>
 
-<div class="card"><h4>Interval pro rozptyl σ² (a směrodatnou odchylku σ)</h4>
-  Předpoklad: data jsou normální. Používá se rozdělení χ² s ν = n − 1.
+<div class="card"><h4>Interval spolehlivosti pro rozptyl σ² (a směrodatnou odchylku σ)</h4>
+  <p><b>K čemu je dobrý?</b> V praxi nás často nezajímá jen průměr, ale hlavně <b>jak moc veličina kolísá</b> (stabilita, spolehlivost, riziko extrémů). U řeky nestačí znát průměrnou výšku hladiny – potřebujeme vědět, jak velké bývají její výkyvy (velký rozptyl = hrozí povodně i sucha). Stejně tak ve výrobě nebo laboratoři hlídáme, aby kolísání měření nepřekročilo normu.</p>
+  <p>Předpoklad: data jsou normální. Používá se rozdělení χ² s ν = n − 1.</p>
   <div class="f">dolní mez: <span class="fr"><i>(n − 1) · s²</i><i>χ²<sub>horní (1−α/2)</sub></i></span> &nbsp;&nbsp;&nbsp; horní mez: <span class="fr"><i>(n − 1) · s²</i><i>χ²<sub>dolní (α/2)</sub></i></span></div>
   V R: <code>df*s2/qchisq(1-alpha/2, df)</code> (dolní) a <code>df*s2/qchisq(alpha/2, df)</code> (horní). Odmocněním mezí dostanu interval pro σ.
-  <div class="box"><b>📝 Příklad:</b> n = 10, s² = 4, α = 0,05, χ²₀,₉₇₅;₉ = 19,02, χ²₀,₀₂₅;₉ = 2,70 → dolní = 9·4/19,02 = <b>1,89</b>, horní = 9·4/2,70 = <b>13,33</b> → σ² ∈ (1,89; 13,33).</div>
-  <small>χ² interval <b>není symetrický</b> (kolem s² nejsou stejné vzdálenosti), protože χ² je zešikmené.</small>
+  <div class="box"><b>📝 Příklad (výška vodní hladiny):</b> Ze <b>12</b> měření vyšel výběrový rozptyl kolísání hladiny <b>s² = 0,64 m²</b> (tedy směrodatná odchylka s = 0,8 m). Chceme s 95% spolehlivostí odhadnout skutečný rozptyl σ² všech měření.<br>
+  • Stupně volnosti: df = 12 − 1 = 11.<br>
+  • Kritické hodnoty z χ² tabulek (pro α = 0,05): χ²<sub>0,975; 11</sub> = <b>21,92</b> a χ²<sub>0,025; 11</sub> = <b>3,82</b>.<br>
+  • Dolní mez: <code>11 · 0,64 / 21,92 = <b>0,32 m²</b></code> · Horní mez: <code>11 · 0,64 / 3,82 = <b>1,84 m²</b></code>.<br>
+  • <b>Závěr:</b> s 95% spolehlivostí leží skutečný rozptyl kolísání hladiny v intervalu <b>(0,32; 1,84) m²</b>. Po odmocnění leží směrodatná odchylka σ v intervalu <b>(0,57; 1,36) m</b>.</div>
+  <small>χ² interval <b>není symetrický</b> (kolem s² = 0,64 nejsou stejné vzdálenosti), protože rozdělení χ² je pravostranně zešikmené.</small>
 </div>
 
 <details class="gretl"><summary>🟣 MENDELU: intervaly spolehlivosti v Gretlu a rozpoznání typu úlohy</summary>
