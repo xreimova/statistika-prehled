@@ -472,11 +472,14 @@ Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
 <!-- ================= 4. PRAVDĚPODOBNOST ================= -->
 <h2 class="chap" id="pravd" style="background:#7c3aed">4. Pravděpodobnost</h2>
 <div class="grid">
-<div class="card"><h4>Co je pravděpodobnost</h4>
-  Číslo mezi <b>0</b> (nemožné) a <b>1</b> (jisté), tedy 0–100 %.
-  <div class="f">a priori (klasicky): P(A) = <span class="fr"><i>m</i><i>n</i></span> <small>m = příznivé možnosti, n = všechny možnosti</small></div>
-  <div class="f">a posteriori (z pokusů): P(A) = <span class="fr"><i>nᵢ</i><i>n</i></span> <small>= relativní četnost; s rostoucím n se blíží a priori</small></div>
-  <div class="simple"><b>Příklad:</b> kostka, sudé číslo: m = 3 (2, 4, 6), n = 6 → P = 3/6 = <b>0,5</b>.</div>
+<div class="card"><h4>Co je pravděpodobnost a dva způsoby výpočtu</h4>
+  Číslo mezi <b>0</b> (nemožný jev, 0 %) a <b>1</b> (jistý jev, 100 %).
+  <div class="f">1) a priori (teoretická, bez pokusů): P(A) = <span class="fr"><i>m</i><i>n</i></span> <small>m = příznivé, n = všechny možnosti</small></div>
+  <div class="simple"><b>Kdy použít:</b> když všechny výsledky předem známe a mají stejnou šanci (kostka, mince, karty).<br>
+  <b>📝 Příklad:</b> kostka, sudé číslo: m = 3 (2, 4, 6), n = 6 → P = 3/6 = <b>0,5 (50 %)</b>.</div>
+  <div class="f">2) a posteriori (empirická, z pokusů/dat): P(A) = <span class="fr"><i>nᵢ</i><i>n</i></span> <small>nᵢ = kolikrát se stalo, n = počet všech pozorování</small></div>
+  <div class="simple"><b>Kdy použít:</b> v přírodě a geografii šanci z hlavy neznáme – musíme ji spočítat z historických záznamů nebo měření. Čím víc pokusů (n) máme, tím přesnější číslo dostaneme.<br>
+  <b>📝 Příklad:</b> ze 40 sledovaných let byla povodeň v 6 letech → P = 6/40 = <b>0,15 (15 %)</b>.</div>
 </div>
 <div class="card"><h4>Základní pravidla</h4>
   <table>
@@ -492,17 +495,26 @@ Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
 </div>
 <div class="grid">
 <div class="card"><h4>Náhodný jev a náhodná veličina</h4>
-  <b>Náhodný jev:</b> výsledek, který závisí na náhodě (jistý, nemožný, elementární, složený).<br>
-  <b>Náhodná veličina:</b> číslo, jehož hodnotu nelze předem určit. <b>Diskrétní</b> (počty: 0, 1, 2…) × <b>spojitá</b> (měření: 12,37 °C).
-</div>
-<div class="card"><h4>Rozdělení pravděpodobnosti = „mapa možností“</h4>
-  Popisuje, jak pravděpodobnost „rozdělujeme“ mezi možné hodnoty. Zadává se:
   <ul>
-    <li><b>frekvenční funkcí</b> (diskrétní: P(X = x); spojitá: hustota f(x) – křivka),</li>
-    <li><b>distribuční funkcí</b> F(x) = P(X ≤ x) (kumulativně),</li>
-    <li><b>parametry</b> (např. μ, σ).</li>
+    <li><b>Náhodný jev:</b> událost, jejíž výsledek závisí na náhodě (jev jistý P = 1, nemožný P = 0, elementární = jediný výsledek, složený = víc výsledků).</li>
+    <li><b>Náhodná veličina (X):</b> číselná hodnota výsledku náhodného pokusu. Může být <b>diskrétní</b> (počty: 0, 1, 2…) nebo <b>spojitá</b> (měření: 12,37 °C).</li>
   </ul>
-  U spojité veličiny je pravděpodobnost = <b>plocha pod křivkou</b> nad intervalem (celková plocha = 1).
+  <div class="box"><b>Jak číst zápisy jako <code>P(X ≤ x)</code> nebo <code>P(X &gt; x)</code>:</b><br>
+  • Velké <b>X</b> = náhodná veličina obecně (třeba „dnešní teplota“).<br>
+  • Malé <b>x</b> = konkrétní číslo (třeba 12 °C).<br>
+  • <code>P(X = 2)</code> = šance, že vyjde přesně 2 (používá se u diskrétních dat).<br>
+  • <code>P(X ≤ 12)</code> = šance, že naměříme <b>12 nebo méně</b>.<br>
+  • <code>P(X &gt; 12)</code> = šance, že naměříme <b>víc než 12</b> (= <code>1 − P(X ≤ 12)</code>).</div>
+</div>
+<div class="card"><h4>Rozdělení pravděpodobnosti = „mapa všech možností“</h4>
+  <p>Říká, jaké hodnoty může náhodná veličina nabývat a jakou mají jednotlivé hodnoty (nebo intervaly) pravděpodobnost. Zadává se třemi způsoby:</p>
+  <ul>
+    <li><b>Frekvenční funkce:</b>
+      <br>– u <i>diskrétní</i> veličiny (sloupky): říká přímo šanci jedné hodnoty <code>P(X = x)</code>.
+      <br>– u <i>spojité</i> veličiny (plynulá křivka <i>hustoty f(x)</i>): u jednoho přesného čísla (třeba přesně 12,0000… °C) je pravděpodobnost nula – pravděpodobnost se určuje vždy jako <b>plocha pod křivkou</b> nad určitým intervalem (celková plocha = 1 = 100 %).</li>
+    <li><b>Distribuční funkce <code>F(x) = P(X ≤ x)</code>:</b> „kumulovaná“ pravděpodobnost zleva – jaká je šance, že hodnota bude <b>x nebo menší</b> (od 0 % na levém kraji roste ke 100 % vpravo).</li>
+    <li><b>Parametry rozdělení:</b> čísla, která určují přesný tvar a polohu křivky (např. u normálního rozdělení μ a σ, u Poissonova λ).</li>
+  </ul>
 </div>
 </div>
 
@@ -557,18 +569,20 @@ Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
 <h3>5.1 Binomické rozdělení</h3>
 <div class="grid">
 <div class="card">
-  <b>Co to je:</b> rozdělení počtu „úspěchů“ <b>X</b> v <b>n</b> nezávislých pokusech, kde každý pokus má jen 2 výsledky (úspěch A s pravděpodobností <b>p</b>, neúspěch s q = 1 − p).
-  <div class="box green"><b>4 podmínky:</b> ① pevný počet pokusů n ② každý pokus má jen 2 výsledky ③ pokusy jsou nezávislé ④ p je stále stejné.</div>
+  <b>Co to je:</b> rozdělení pro situace typu <b>ANO / NE</b> (panna/orel, kluk/holka, trefa/vedle), kdy pokus opakujeme přesně <b>n-krát</b> a zajímá nás, <b>kolikrát padne „úspěch“ (X)</b>.
+  <div class="box green"><b>4 podmínky použití:</b> ① znám pevný počet pokusů <b>n</b> ② každý pokus má jen <b>2 výsledky</b> (úspěch s šancí <b>p</b>, neúspěch s q = 1 − p) ③ pokusy se navzájem neovlivňují ④ šance <b>p</b> je v každém pokusu stejná.</div>
   <div class="f">P(X = x) = C(n, x) · pˣ · qⁿ⁻ˣ &nbsp;&nbsp;kde C(n, x) = <span class="fr"><i>n!</i><i>x! (n − x)!</i></span></div>
-  <div class="f">střední hodnota μ = n · p &nbsp;&nbsp; σ = √(n · p · q)</div>
-  <div class="simple"><b>Jednoduše:</b> „kolik z n pokusů vyjde“. Rozdělení je symetrické, když p = 0,5; při malém p je zešikmené doprava.</div>
-  <div class="simple"><b>Proč ten vzorec:</b> C(n, x) = na kolik různých pořadí se může x úspěchů v n pokusech rozmístit; pˣ · qⁿ⁻ˣ = pravděpodobnost jednoho takového pořadí. Vynásobíme „počet možností × šanci jedné z nich“.</div>
-  <b>Použití:</b> kolik let z n bude povodeň, kolik dní v měsíci mrzne, pohlaví dětí, počet správných odpovědí v testu naslepo.
+  <div class="f">průměrný počet úspěchů μ = n · p &nbsp;&nbsp; směr. odchylka σ = √(n · p · q)</div>
+  <div class="simple"><b>Proč ten vzorec:</b> <code>pˣ · qⁿ⁻ˣ</code> je šance jedné konkrétní kombinace (třeba že vyjdou první dva pokusy a zbytek ne). Jenže ty dva úspěchy můžou být na různých místech – proto to vynásobíme kombinačním číslem <code>C(n, x)</code>, které spočítá, kolik různých pořadí existuje.</div>
+  <b>Použití:</b> pohlaví dětí v rodině, hody mincí, počet zmetků ve vzorku, počet deštivých/mrazových dnů za určitý počet dní, počet let s povodní za n let.
 </div>
 <div class="card">
-  <div class="box"><b>📝 Příklad:</b> pravděpodobnost povodně v roce je p = 0,2. Jaká je šance, že za n = 5 let budou přesně 2 povodně?
-  <div class="f">P(X=2) = C(5,2) · 0,2² · 0,8³ = 10 · 0,04 · 0,512 = <b>0,2048</b></div>
-  Dvě povodně se mohou stát v C(5,2) = <b>10</b> různých dvojicích let a každá dvojice má pravděpodobnost 0,2²·0,8³. Očekávaný počet: μ = 5·0,2 = <b>1</b> povodeň; σ = √(5·0,2·0,8) ≈ 0,89.<br>V R: <code>dbinom(2, size=5, prob=0.2)</code></div>
+  <div class="box"><b>📝 Příklad 1 (klasický – děti v rodině):</b> Rodina má <b>n = 4</b> děti, šance na dívku je <b>p = 0,5</b> (na chlapce q = 0,5). Jaká je pravděpodobnost, že budou přesně <b>2 dívky</b>?
+  <br><code>C(4,2) = 6</code> možných pořadí (DDCC, DCDC…).
+  <div class="f">P(X = 2) = 6 · 0,5² · 0,5² = 6 · 0,0625 = <b>0,375 (37,5 %)</b></div></div>
+  <div class="box"><b>📝 Příklad 2 (geografický – povodně):</b> Na řece je každý rok buď povodeň (šance <b>p = 0,2</b> = 20 %), nebo není (<b>q = 0,8</b> = 80 %) – jako cinknutá mince hozená jednou za rok. Jaká je šance, že za <b>n = 5 let</b> přijdou přesně <b>2 povodně</b>?
+  <div class="f">P(X = 2) = C(5,2) · 0,2² · 0,8³ = 10 · 0,04 · 0,512 = <b>0,2048 (20,5 %)</b></div>
+  Očekávaný počet: μ = 5·0,2 = <b>1</b> povodeň; V R: <code>dbinom(2, size=5, prob=0.2)</code></div>
   <div id="g_binom"></div>
 </div>
 </div>
@@ -576,58 +590,69 @@ Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
 <h3>5.2 Poissonovo rozdělení („rozdělení vzácných jevů“)</h3>
 <div class="grid">
 <div class="card">
-  <b>Co to je:</b> počet událostí, které nastanou za <b>určitý čas nebo na určité ploše</b>, když nastávají <b>vzácně, nezávisle a náhodně</b>. Parametr <b>λ</b> = průměrný počet událostí za interval.
+  <b>Co to je:</b> počítá, kolik <b>vzácných, náhodných a nezávislých událostí</b> nastane za <b>určitý čas nebo na určité ploše</b>.
+  <div class="box green"><b>Rozdíl oproti binomickému:</b> u binomického znáš přesný počet pokusů <b>n</b> (třeba 5 hodů). U Poissonova <b>n neznáš</b> – znáš jen <b>průměrný výskyt λ</b> za hodinu, měsíc nebo hektar (např. průměrně 2 bouřky za měsíc).</div>
   <div class="f">P(X = x) = <span class="fr"><i>λˣ · e⁻λ</i><i>x!</i></span> &nbsp;&nbsp; μ = σ² = λ</div>
-  <div class="simple"><b>Jednoduše:</b> „kolik bouřek / nehod / hovorů za měsíc“. Průměr se rovná rozptylu, to je jeho poznávací znamení.</div>
-  <b>Použití:</b> bouřky, kroupy, dopravní nehody, počet stromů na ploše. Nahrazuje binomické, když <b>n &gt; 30 a p ≤ 0,1</b> (a λ = n·p).
+  <div class="simple"><b>Jednoduše:</b> poznáš ho podle toho, že se tě ptají na „počet výskytů za dobu / na ploše“ a v zadání máš průměr λ. Zajímavost: u Poissonova rozdělení je <b>průměr roven rozptylu</b> (μ = σ² = λ).</div>
+  <b>Použití:</b> počet zimních bouřek či krupobití za rok, počet dopravních nehod na úseku silnice za týden, počet borovic na 1 ha lesa. Také nahrazuje binomické rozdělení, když je pokusů hodně a šance malá (<b>n &gt; 30 a p ≤ 0,1</b>, pak λ = n·p).
 </div>
 <div class="card">
-  <div class="box"><b>📝 Příklad:</b> v létě jsou průměrně λ = 2 bouřky za měsíc. P(žádná) = e⁻² ≈ <b>0,135</b>. P(právě 3) = 2³·e⁻²/3! ≈ <b>0,180</b>.<br>V R: <code>dpois(3, lambda=2)</code></div>
+  <div class="box"><b>📝 Příklad:</b> V létě jsou v oblasti průměrně <b>λ = 2</b> krupobití za měsíc.<br>
+  • Šance, že nepřijde žádné (x = 0): <code>2⁰ · e⁻² / 0! = e⁻² ≈ <b>0,135 (13,5 %)</b></code><br>
+  • Šance, že přijdou přesně 3 (x = 3): <code>2³ · e⁻² / 3! = 8 · 0,1353 / 6 ≈ <b>0,180 (18 %)</b></code><br>
+  V R: <code>dpois(3, lambda=2)</code></div>
   <div id="g_pois"></div>
 </div>
 </div>
 
-<h3>5.3 Normální (Gaussovo) rozdělení N(μ, σ)</h3>
+<h3>5.3 Normální (Gaussovo) rozdělení N(μ, σ) – základ většiny statistiky</h3>
 <div class="grid">
 <div class="card">
-  <b>Tvar:</b> zvonovitá křivka symetrická kolem <b>μ</b> (posouvá křivku), <b>σ</b> určuje šířku (menší σ = užší a vyšší zvon). Průměr = medián = modus = μ. Plocha pod křivkou = 1.
+  <p><b>Nejdůležitější rozdělení vůbec</b> – vychází z něj intervaly spolehlivosti i parametrické testy (t-test, F-test, ANOVA). Kdykoli se na výsledek skládá mnoho drobných náhodných vlivů (opakovaná měření, výška lidí, teplota), vzniká symetrický „zvon“.</p>
+  <ul>
+    <li><b>Parametr μ (střední hodnota):</b> určuje, <b>kde leží střed zvonu</b> (posouvá křivku doleva/doprava). Zároveň platí <code>průměr = medián = modus = μ</code>.</li>
+    <li><b>Parametr σ (směrodatná odchylka):</b> určuje <b>šířku a výšku zvonu</b> (malé σ = úzký vysoký zvon, data jsou u sebe; velké σ = nízký rozpláclý zvon).</li>
+  </ul>
   <div class="f">f(x) = <span class="fr"><i>1</i><i>σ √(2π)</i></span> · e<sup>−(x − μ)² / (2σ²)</sup></div>
-  <b>Použití:</b> opakovaná měření téže veličiny, náhodné chyby, součty a průměry mnoha vlivů (výška, teplota…).
-  <div class="box green"><b>Pravidlo 3σ:</b> v rozmezí μ ± 1σ leží <b>68,3 %</b> hodnot, μ ± 2σ <b>95,5 %</b>, μ ± 3σ <b>99,7 %</b>.<br>Přesněji: 90 % → ±1,65σ, <b>95 % → ±1,96σ</b>, 99 % → ±2,58σ.</div>
+  <div class="box green"><b>Pravidlo 3σ (nutno znát):</b><br>
+  • v rozmezí <code>μ ± 1σ</code> leží <b>68,3 %</b> všech hodnot<br>
+  • v rozmezí <code>μ ± 2σ</code> leží <b>95,5 %</b> všech hodnot<br>
+  • v rozmezí <code>μ ± 3σ</code> leží <b>99,7 %</b> všech hodnot (téměř vše)<br>
+  <small>Přesně pro odhady: 90 % → ±1,65σ · <b>95 % → ±1,96σ</b> · 99 % → ±2,58σ.</small></div>
 </div>
 <div class="card"><div id="g_norm"></div></div>
 </div>
 
-<div class="card"><h4>Normované (standardní) normální rozdělení N(0, 1) a jak z tabulky počítat pravděpodobnosti</h4>
-  Každé normální rozdělení převedu na N(0, 1) standardizací: <b>z = (x − μ) / σ</b>. Tabulky (nebo <code>pnorm</code>) dávají P(Z ≤ z).
+<div class="card"><h4>Normované normální rozdělení N(0, 1) a standardizace – kdy a proč?</h4>
+  <div class="box"><b>Kdy se standardizace dělá?</b> Vždycky tehdy, když <b>data UŽ normální jsou</b> (mají nějaké své μ a σ, např. μ = 10 °C, σ = 2 °C) a my pro ně chceme spočítat pravděpodobnost pomocí tabulek. Tabulky totiž neexistují zvlášť pro každé μ a σ – existuje jen jedna tabulka pro <b>normované rozdělení N(0, 1)</b> (střed = 0, odchylka = 1).<br>
+  <i>(Pozor: standardizace nemění šikmost – z šikmých dat normální neudělá, k tomu je transformace v <a class="ref" href="#eda">kap. 3</a>.)</i></div>
+  <div class="f">z = <span class="fr"><i>x − μ</i><i>σ</i></span> <small>z říká: „o kolik směrodatných odchylek σ je hodnota x nad (+) nebo pod (−) střední hodnotou μ“</small></div>
   <table>
-    <tr><th>Co hledám</th><th>Jak to vypočítám</th></tr>
-    <tr><td>P(X ≤ x)</td><td>přímo z tabulky pro z</td></tr>
-    <tr><td>P(X ≥ x)</td><td>1 − P(Z ≤ z)</td></tr>
-    <tr><td>P(x₁ ≤ X ≤ x₂)</td><td>P(Z ≤ z₂) − P(Z ≤ z₁)</td></tr>
-    <tr><td>záporné z</td><td>P(Z ≤ −z) = 1 − P(Z ≤ z) (symetrie)</td></tr>
+    <tr><th>Zápis (co hledám)</th><th>Jak to číst česky</th><th>Jak to spočítám z tabulky pro z</th></tr>
+    <tr><td><code>P(X ≤ x)</code></td><td>šance, že naměříme <b>x nebo méně</b></td><td>přímo hodnota z tabulky pro z</td></tr>
+    <tr><td><code>P(X ≥ x)</code></td><td>šance, že naměříme <b>x nebo více</b></td><td><code>1 − P(Z ≤ z)</code> (protože celek je 1)</td></tr>
+    <tr><td><code>P(x₁ ≤ X ≤ x₂)</code></td><td>šance, že hodnota padne <b>mezi x₁ a x₂</b></td><td><code>P(Z ≤ z₂) − P(Z ≤ z₁)</code></td></tr>
+    <tr><td>záporné <code>−z</code></td><td>hodnota je pod průměrem (vlevo od středu)</td><td><code>P(Z ≤ −z) = 1 − P(Z ≤ z)</code> (křivka je symetrická)</td></tr>
   </table>
-  <div class="box"><b>📝 Příklad:</b> roční teplota ~ N(μ = 10 °C, σ = 2 °C).<br>
-  P(X &lt; 12): z = (12 − 10)/2 = 1 → P = <b>0,8413</b>.<br>
-  P(X &gt; 14): z = 2 → 1 − 0,9772 = <b>0,0228</b>.<br>
-  P(8 &lt; X &lt; 12) = P(−1 &lt; Z &lt; 1) = <b>0,6827</b>.<br>
-  V R: <code>pnorm(12, mean=10, sd=2)</code></div>
+  <div class="box"><b>📝 Příklad krok za krokem:</b> Roční teplota má normální rozdělení s průměrem <b>μ = 10 °C</b> a směrodatnou odchylkou <b>σ = 2 °C</b>.<br>
+  • <b>Jaká je šance, že bude méně než 12 °C, tedy <code>P(X ≤ 12)</code>?</b><br>
+    <code>z = (12 − 10) / 2 = +1</code> (12 °C je o 1 směrodatnou odchylku nad průměrem). V tabulce pro z = 1 najdeme <b>0,8413 (84,1 %)</b>.<br>
+  • <b>Jaká je šance, že bude více než 14 °C, tedy <code>P(X &gt; 14)</code>?</b><br>
+    <code>z = (14 − 10) / 2 = +2</code>. V tabulce pro z = 2 je 0,9772 (šance na méně než 14 °C). Šance na více je zbytek do jedničky: <code>1 − 0,9772 = <b>0,0228 (2,3 %)</b></code>.<br>
+  • <b>V rozmezí 8 až 12 °C, tedy <code>P(8 ≤ X ≤ 12)</code>:</b> to je přesně <code>μ ± 1σ</code> → <b>0,6827 (68,3 %)</b>.<br>
+  V R není potřeba ani převádět na z: <code>pnorm(12, mean=10, sd=2)</code>.</div>
 </div>
 
-<h3>5.4 Rozdělení pro testování (výběrová rozdělení)</h3>
-<div class="grid">
-<div class="card"><h4>t (Studentovo)</h4>
-  Podobné normálnímu, symetrické kolem 0, ale s <b>těžšími ocasy</b> (kvůli nejistotě, že σ neznáme). Parametr = stupně volnosti ν (= n − 1). Pro ν &gt; 30 je prakticky shodné s N(0,1).<br>
-  <b>K čemu:</b> odhady a testy průměrů u malých výběrů (n &lt; 30), korelace, regrese.
-</div>
-<div class="card"><h4>χ² (chí-kvadrát)</h4>
-  Součet druhých mocnin ν standardních normálních veličin. Jen kladné hodnoty, <b>pravostranně zešikmené</b>, s rostoucím ν se blíží normálnímu.<br>
-  <b>K čemu:</b> interval spolehlivosti pro rozptyl, test dobré shody, test nezávislosti v kontingenční tabulce.
-</div>
-<div class="card"><h4>F (Fisherovo–Snedecorovo)</h4>
-  Poměr dvou rozptylů (dva parametry ν₁, ν₂). Jen kladné hodnoty, pravostranně zešikmené.<br>
-  <b>K čemu:</b> <b>F-test shody rozptylů</b>, ANOVA, test modelu v regresi.
-</div>
+<h3>5.4 Rozdělení pro testování – kdy vybrat které?</h3>
+<div class="card">
+<p>Tato rozdělení nepopisují samotná naměřená data v přírodě, ale chování <b>testových statistik</b> při výpočtech odhadů a hypotéz. Které vybereme, závisí na tom, <b>co testujeme</b> a <b>jak velký máme vzorek / zda známe σ populace</b>:</p>
+<table>
+  <tr><th>Rozdělení</th><th>Kdy ho vybrat a od čeho závisí</th><th>Tvar a vlastnosti</th><th>Typické použití</th></tr>
+  <tr><td><b>Normální (Z)</b></td><td>testuji nebo odhaduji <b>průměr</b> a buď <b>znám σ populace</b>, nebo mám <b>velký vzorek (n &gt; 30)</b></td><td>symetrický zvon kolem 0, nemá stupně volnosti</td><td>Z-test, interval spolehlivosti při n &gt; 30</td></tr>
+  <tr><td><b>Studentovo (t)</b></td><td>testuji nebo odhaduji <b>průměr</b>, <b>neznám σ populace</b> (odhaduji ho pomocí s) a mám <b>malý vzorek (n &lt; 30)</b></td><td>symetrické kolem 0, má <b>těžší ocasy</b> (širší okraje kvůli nejistotě z malého vzorku). Parametr = <b>ν = n − 1</b>. Pro ν &gt; 30 splývá s N(0,1).</td><td>t-testy (jedno-, dvouvýběrový, párový), CI pro n &lt; 30, korelace, regrese</td></tr>
+  <tr><td><b>Chí-kvadrát (χ²)</b></td><td>testuji <b>rozptyl</b> (1 souboru) nebo porovnávám <b>četnosti</b> (kategorie)</td><td>jen <b>kladné</b> hodnoty (od 0), pravostranně zešikmené. Parametr = stupně volnosti <b>ν</b>. S velkým ν se blíží normálnímu.</td><td>interval spolehlivosti pro rozptyl σ², test dobré shody, test nezávislosti v kontingenční tabulce</td></tr>
+  <tr><td><b>Fisherovo–Snedecorovo (F)</b></td><td>porovnávám <b>dva rozptyly</b> (jejich poměr)</td><td>jen <b>kladné</b> hodnoty (F &gt; 0), pravostranně zešikmené. Má <b>dva</b> parametry stupňů volnosti: <b>ν₁, ν₂</b>.</td><td><b>F-test</b> shody rozptylů (před t-testem), ANOVA, test celkové vhodnosti regresního modelu</td></tr>
+</table>
 </div>
 <div id="g_tchi"></div>
 
@@ -639,11 +664,15 @@ Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
   <tr><td><b>Extrémních hodnot</b> (Gumbel, Weibull, GEV)</td><td>modelují maxima / minima</td><td>roční maxima srážek, N-leté povodně (doba opakování)</td></tr>
 </table>
 
-<h3>5.6 Výběrové rozdělení průměrů a směrodatná chyba</h3>
+<h3>5.6 Výběrové rozdělení průměrů – proč tu je a co znamená?</h3>
 <div class="card">
-  Kdybychom z populace opakovaně dělali výběry, jejich průměry by tvořily své vlastní rozdělení. Pro velké n (centrální limitní věta) je téměř <b>normální</b> bez ohledu na tvar populace, s průměrem μ a
+  <p><b>Představ si situaci:</b> chceš zjistit průměrnou výšku všech studentů v ČR. Nemůžeš změřit všechny, tak náhodně vybereš 100 studentů a spočítáš jejich průměr (třeba 174,2 cm). Kdybychom vybrali jiných 100 studentů, vyjde 175,1 cm. Kdybychom takových výběrů udělali tisíce, dostaneme tisíce různých průměrů – a právě ty tvoří <b>výběrové rozdělení průměrů</b>.</p>
+  <ul>
+    <li><b>Proč je tahle kapitola důležitá:</b> právě na ní stojí celá následující kapitola o intervalech spolehlivosti a t-testech! Díky <b>centrální limitní větě</b> platí, že při větším <i>n</i> mají tyto výběrové průměry vždy <b>normální rozdělení</b> kolem pravého průměru populace μ – i kdyby původní data normální nebyla.</li>
+    <li><b>Jak moc průměry kolísají?</b> To měří tzv. <b>směrodatná chyba průměru</b>:</li>
+  </ul>
   <div class="f">směrodatná chyba průměru: σ<sub>x̄</sub> = <span class="fr"><i>σ</i><i>√n</i></span></div>
-  <div class="simple"><b>Jednoduše:</b> čím větší výběr, tím přesnější průměr: chyba klesá s odmocninou z n (4× víc dat = 2× přesnější).</div>
+  <div class="simple"><b>Jednoduše:</b> říká, jak daleko od pravého průměru populace μ se průměr z jednoho náhodného vzorku běžně „trefí“. Čím větší vzorek <i>n</i> vezmeš, tím menší je chyba: pro <b>2× přesnější</b> odhad potřebuješ <b>4× víc měření</b> (protože je v jmenovateli odmocnina √n).</div>
 </div>
 
 <details class="gretl"><summary>🟣 MENDELU: výpočty rozdělení v Gretlu a další rozdělení</summary>
@@ -1272,6 +1301,7 @@ const T=(x,y,s,anchor='middle',size=12,fill='#334155',w='normal')=>`<text x="${x
   b+=T(X(1.55),178,'95,5 %','middle',11,'#1e3a8a','bold');
   b+=T(X(2.6),178,'99,7 %','middle',11,'#1e3a8a','bold');
   b+=T(280,18,'Normální rozdělení N(μ, σ)','middle',14,'#0f172a','bold');
+  b+=T(280,34,'μ = střed (poloha zvonu) · σ = šířka zvonu','middle',11,'#475569','bold');
   put('g_norm',560,222,b);
 })();
 
