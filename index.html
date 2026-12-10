@@ -188,8 +188,8 @@ details.more>summary{background:#e0f2fe;color:#075985}
             <br><small>Příklad: řád toku, síla větru (Beaufort), bonita půdy, známky, hodnocení 1–5 hvězdiček.</small></li>
           <li><span class="a">ANO</span> <span class="q">Znamená nula „nic / neexistuje“?</span>
             <ul>
-              <li><span class="a">NE</span> <span class="r">INTERVALOVÁ</span> <small>Příklad: teplota v °C (0 °C neznamená „žádná teplota“, a 20 °C není „dvakrát tak teplo“ než 10 °C).</small></li>
-              <li><span class="a">ANO</span> <span class="r">POMĚROVÁ</span> <small>Příklad: srážky v mm, délka, výška, počet obyvatel. 20 mm je dvakrát víc než 10 mm.</small></li>
+              <li><span class="a">NE</span> <span class="r">INTERVALOVÁ</span> <small>Příklad: teplota v °C – <b>0 °C existuje a je to teplota jako každá jiná</b> (neznamená „žádná teplota“; 20 °C není „dvakrát tak teplo“ než 10 °C).</small></li>
+              <li><span class="a">ANO</span> <span class="r">POMĚROVÁ</span> <small>Příklad: srážky v mm, délka, výška, počet obyvatel – <b>0 mm srážek znamená, že žádné srážky nejsou</b> (20 mm je opravdu dvakrát víc než 10 mm).</small></li>
             </ul>
           </li>
         </ul>
@@ -228,13 +228,27 @@ details.more>summary{background:#e0f2fe;color:#075985}
 <h2 class="chap" id="popisna" style="background:#16a34a">2. Popisná statistika</h2>
 
 <h3>2.1 Četnosti</h3>
+<div class="card">
 <table>
   <tr><th>Značka</th><th>Název</th><th>Význam</th></tr>
-  <tr><td>nᵢ</td><td>absolutní četnost</td><td>kolik hodnot spadá do kategorie / intervalu</td></tr>
-  <tr><td>fᵢ = nᵢ / n</td><td>relativní četnost</td><td>podíl (desetinné číslo nebo %)</td></tr>
-  <tr><td>Nᵢ, Fᵢ</td><td>kumulované četnosti</td><td>součet po aktuální kategorii (od začátku „nabalujeme“)</td></tr>
+  <tr><td><b>nᵢ</b></td><td>absolutní četnost</td><td>kolikrát se hodnota (nebo interval) v datech vyskytla</td></tr>
+  <tr><td><b>fᵢ = nᵢ / n</b></td><td>relativní četnost</td><td>podíl z celku (desetinné číslo nebo %, součet = 100 %)</td></tr>
+  <tr><td><b>Nᵢ</b></td><td>kumulovaná absolutní</td><td>kolik hodnot je „až po tenhle řádek včetně“ (postupně sčítám nᵢ)</td></tr>
+  <tr><td><b>Fᵢ</b></td><td>kumulovaná relativní</td><td>kolik % dat je „až po tenhle řádek včetně“ (postupně sčítám fᵢ až do 100 %)</td></tr>
 </table>
-<div class="f">Počet intervalů (Sturges): m = 1 + 3,3 · log₁₀(n) <small>např. n = 100 → 1 + 3,3·2 ≈ 8 intervalů (rozumně 5 až 20)</small></div>
+<h4>📝 Příklad: známky z testu u 20 studentů (n = 20)</h4>
+<table>
+  <tr><th>Známka</th><th>nᵢ (kolik lidí)</th><th>fᵢ (podíl / %)</th><th>Nᵢ (kumul. počet)</th><th>Fᵢ (kumul. %)</th></tr>
+  <tr><td>1</td><td>4</td><td>4 / 20 = 0,20 (20 %)</td><td>4</td><td>20 %</td></tr>
+  <tr><td>2</td><td>10</td><td>10 / 20 = 0,50 (50 %)</td><td>4 + 10 = 14</td><td>70 %</td></tr>
+  <tr><td>3</td><td>6</td><td>6 / 20 = 0,30 (30 %)</td><td>14 + 6 = 20</td><td>100 %</td></tr>
+</table>
+<div class="simple"><b>Jak tabulku číst:</b> 10 studentů (50 %) dostalo dvojku. Kumulovaná četnost N₂ = 14 (70 %) hned říká, že 14 z 20 studentů mělo známku <b>2 nebo lepší</b>.</div>
+
+<h4>💡 Co je počet intervalů (Sturgesovo pravidlo) a k čemu se vůbec používá?</h4>
+<p>Když máš spojitá data (třeba 100 denních teplot: <i>11,2 °C; 11,7 °C; 12,1 °C…</i>), skoro každé číslo je tam jen jednou – tabulka četností ani histogram by nedávaly smysl. Proto data rozdělíš do <b>přihrádek (intervalů)</b>, třeba 10–12 °C, 12–14 °C… Kdyby přihrádek bylo moc málo (třeba 2), nepoznáš tvar dat; kdyby jich bylo moc (třeba 50), většina bude prázdná. <b>Sturgesovo pravidlo</b> jen doporučí rozumný počet přihrádek pro histogram:</p>
+<div class="f">m = 1 + 3,3 · log₁₀(n) <small>např. n = 100 → 1 + 3,3·2 ≈ 8 intervalů (v praxi se bere zhruba 5 až 20)</small></div>
+</div>
 
 <h3>2.2 Míry polohy – kde „leží“ data</h3>
 <div class="card">
@@ -251,75 +265,138 @@ details.more>summary{background:#e0f2fe;color:#075985}
 </div>
 
 <div class="grid">
-<div class="card"><h4>Aritmetický průměr</h4>
-  <div class="f">x̄ = <span class="fr"><i>Σ xᵢ</i><i>n</i></span> &nbsp;(sumace i = 1…n)</div>
-  <div class="simple"><b>Jednoduše:</b> všechno sečtu a vydělím počtem.</div>
+<div class="card"><h4>Aritmetický průměr (prostý × vážený)</h4>
+  <div class="f">prostý: x̄ = <span class="fr"><i>Σ xᵢ</i><i>n</i></span> &nbsp;(sumace i = 1…n)</div>
+  <div class="simple"><b>Jednoduše:</b> všechno sečtu a vydělím počtem. Používám, když má každé měření stejnou důležitost.</div>
   <div class="f">vážený: x̄ = <span class="fr"><i>Σ xᵢ · nᵢ</i><i>Σ nᵢ</i></span></div>
-  <div class="simple"><b>Jednoduše:</b> každou hodnotu vynásobím jejím počtem (váhou) a vydělím součtem vah. Např. denní teplota (T₇ + T₁₄ + 2·T₂₁) / 4.</div>
+  <div class="simple"><b>Kdy zvolit vážený místo prostého?</b> Když jednotlivé hodnoty <b>nemají stejnou „váhu“ (počet / velikost / důležitost)</b>.
+    <br><i>Příklad:</i> v jednom městě žije 100 000 lidí (průměrný plat 45 tis.) a ve vesnici 500 lidí (plat 30 tis.). Kdybys udělala prostý průměr (45 + 30)/2 = 37,5, malá vesnice by měla stejný vliv jako velké město. Vážený průměr každou hodnotu vynásobí jejím počtem obyvatel. Další příklad: denní teplota <code>(T₇ + T₁₄ + 2·T₂₁) / 4</code>, kde večerní měření má dvojnásobnou váhu.</div>
   <small>Vlastnosti: Σ(xᵢ − x̄) = 0; přičtu-li ke všem k, průměr se zvýší o k; vynásobím-li všechny k, průměr se k-krát zvětší.</small>
 </div>
 <div class="card"><h4>Geometrický průměr</h4>
   <div class="f">x̄g = ⁿ√(x₁ · x₂ · … · xₙ)</div>
-  <div class="simple"><b>Jednoduše:</b> vynásobím všechno a vezmu n-tou odmocninu. Používá se pro kladná čísla a tempa růstu. Např. z hodnot 2 a 8 je √16 = 4 (aritmetický by byl 5).</div>
-  <h4>Medián a kvantily</h4>
-  Data seřadím. Medián = uprostřed (50 % pod, 50 % nad); u sudého n průměr dvou prostředních hodnot. <b>Kvartily</b> Q₁ (25 %), Q₂ = medián, Q₃ (75 %); decily po 10 %, percentily po 1 %.
+  <div class="simple"><b>Jednoduše:</b> hodnoty mezi sebou vynásobím a vezmu n-tou odmocninu.</div>
+  <div class="simple"><b>Kdy zvolit geometrický místo aritmetického?</b> Když se hodnoty <b>násobí v čase</b> (tempo růstu, inflace, úroky, procentuální změny, poměry) a jsou kladné.
+    <br><i>Příklad:</i> 1. rok cena stoupne na dvojnásobek (×2 = +100 %), 2. rok klesne na polovinu (×0,5 = −50 %). Ve skutečnosti jsi zpátky na začátku (×1). Aritmetický průměr (2 + 0,5)/2 = 1,25 by lhal, že cena rostla o 25 % ročně. Geometrický √(2 · 0,5) = √1 = <b>1</b> (změna 0 %) ukáže pravdu.</div>
 </div>
 </div>
 
-<div class="card"><h4>💡 Proč existují dvě „středy“? Příklad s odlehlou hodnotou</h4>
+<div class="card"><h4>Medián, kvartily a kvantily – jak si je neplést</h4>
+  <p><b>Kvantil</b> je obecný název pro jakýkoli „řez“ v seřazených datech (říká, pod jakou hodnotou leží určité procento dat). Podle toho, na kolik stejných dílů data rozřežeš, dostaneš konkrétní názvy:</p>
+  <table>
+    <tr><th>Název</th><th>Na kolik dílů dělí data</th><th>Konkrétní body</th><th>Co to znamená</th></tr>
+    <tr><td><b>Kvantil</b> (obecně)</td><td>libovolně</td><td>např. x̃<sub>p</sub></td><td>obecný pojem – zahrnuje všechny řádky níže</td></tr>
+    <tr><td><b>Medián</b></td><td>na <b>2</b> poloviny</td><td><b>Q₂</b> = x̃<sub>50</sub></td><td>prostřední hodnota: 50 % dat je pod ní, 50 % nad ní (u sudého n průměr dvou prostředních)</td></tr>
+    <tr><td><b>Kvartily</b></td><td>na <b>4</b> čtvrtiny</td><td><b>Q₁</b> (25 %), <b>Q₂</b> (50 %), <b>Q₃</b> (75 %)</td><td>z nich se kreslí „krabice“ v boxplotu (od Q₁ do Q₃)</td></tr>
+    <tr><td><b>Decily</b></td><td>na <b>10</b> desetin</td><td>x̃<sub>10</sub>, x̃<sub>20</sub>, …, x̃<sub>90</sub></td><td>po 10 %</td></tr>
+    <tr><td><b>Percentily</b></td><td>na <b>100</b> setin</td><td>x̃<sub>1</sub>, x̃<sub>2</sub>, …, x̃<sub>99</sub></td><td>po 1 % (např. „90. percentil“ = 90 % hodnot je pod ním)</td></tr>
+  </table>
+  <div class="simple"><b>Jak si to zapamatovat:</b> <b>kvantil</b> = jakákoli <i>kvantita (%)</i>; <b>kvartil</b> = <i>kvarta / čtvrtina</i> (4 díly). Medián je zároveň 2. kvartil i 50. percentil.</div>
+</div>
+
+<div class="card"><h4>💡 Proč existují dva středy? Příklad s odlehlou hodnotou</h4>
 Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
 <b>Průměr</b> = (4 + 5 + 6 + 7 + 100) / 5 = <b>24,4</b>. Žádný zaměstnanec ale nemá ani zdaleka 24 tisíc, průměr stáhl nahoru jediný extrém.<br>
 <b>Medián</b> = prostřední hodnota seřazených dat = <b>6</b>. Ten vystihuje „typického“ zaměstnance.
 <div class="simple"><b>Jednoduše:</b> průměr je „těžiště“ a jedna extrémní hodnota ho přetáhne. Medián se extrému nehne. U šikmých dat a dat s odlehlými hodnotami (srážky, příjmy) proto dává větší smysl medián.</div></div>
 
 <h3>2.3 Míry variability – jak moc se data „rozbíhají“</h3>
-<table>
-  <tr><th>Míra</th><th>Vzorec (matematicky)</th><th>Jednoduše</th></tr>
-  <tr><td><b>Variační rozpětí R</b></td><td>R = x<sub>max</sub> − x<sub>min</sub></td><td>největší minus nejmenší (jen dvě hodnoty, hrubé)</td></tr>
-  <tr><td><b>Rozptyl s²</b></td><td>s² = <span class="fr"><i>Σ (xᵢ − x̄)²</i><i>n</i></span> &nbsp; (pro odhad: dělíme <b>n − 1</b>)</td><td>průměr čtverců odchylek od průměru (v jednotkách na druhou)</td></tr>
-  <tr><td><b>Směr. odchylka s</b></td><td>s = √s²</td><td>typická odchylka od průměru (ve stejných jednotkách jako data)</td></tr>
-  <tr><td><b>Variační koeficient v</b></td><td>v = <span class="fr"><i>s</i><i>x̄</i></span> · 100 %</td><td>směrodatná odchylka jako % z průměru; hodí se pro porovnání souborů s různou úrovní</td></tr>
-  <tr><td><b>Mezikvartilové rozpětí IQR</b></td><td>IQR = Q₃ − Q₁</td><td>šířka „krabice“ v boxplotu = rozpětí prostředních 50 % dat</td></tr>
-</table>
-<div class="box amber"><b>Pozor na n a n − 1:</b> v popisné statistice se rozptyl počítá dělením <b>n</b>. Ale když z výběru <b>odhadujeme</b> rozptyl populace, dělí se <b>n − 1</b> (nezkreslený odhad; ztratili jsme 1 stupeň volnosti tím, že jsme použili x̄). Funkce <code>var()</code> a <code>sd()</code> v R vždy dělí <b>n − 1</b>.</div>
+<p>Samotný průměr nestačí – dva soubory mohou mít stejný průměr, ale jeden má hodnoty těsně u sebe a druhý rozházené do extrémů. Proto měříme <b>variabilitu</b> (rozkolísanost).</p>
 
-<div class="card"><h4>📝 Počítaný příklad: data 4, 8, 6, 5, 7</h4>
-<table>
-  <tr><th>xᵢ</th><th>xᵢ − x̄</th><th>(xᵢ − x̄)²</th></tr>
-  <tr><td>4</td><td>−2</td><td>4</td></tr><tr><td>8</td><td>2</td><td>4</td></tr><tr><td>6</td><td>0</td><td>0</td></tr><tr><td>5</td><td>−1</td><td>1</td></tr><tr><td>7</td><td>1</td><td>1</td></tr>
-  <tr><th>Σ = 30</th><th>Σ = 0 ✔</th><th>Σ = 10</th></tr>
-</table>
-x̄ = 30/5 = <b>6</b> · medián = <b>6</b> · R = 8 − 4 = <b>4</b><br>
-s² (dělím n) = 10/5 = <b>2</b> · s² (dělím n−1) = 10/4 = <b>2,5</b> · s = √2,5 ≈ <b>1,58</b> · v = 1,58/6 ≈ <b>26 %</b>
-</div>
+<div id="g_var"></div>
 
-<div class="card"><h4>💡 Proč se rozptyl počítá právě takhle?</h4>
-Dva soubory mají stejný průměr 10, ale chovají se jinak: <b>A = 9, 10, 11</b> a <b>B = 0, 10, 20</b>.
-<ul>
-  <li><b>Proč odchylky umocňujeme:</b> odchylky od průměru se vždy vyruší (součet je 0), takže součet by nic neřekl. Čtverce jsou kladné a velké odchylky „trestají“ víc než malé.</li>
-  <li><b>Proč pak odmocňujeme:</b> rozptyl je v jednotkách na druhou (°C²). Směrodatná odchylka je zpět v °C, takže si ji umíme představit.</li>
-  <li><b>Proč n − 1:</b> průměr jsme spočítali ze stejných dat, takže data k němu leží o něco blíž, než by ležela k pravému μ populace. Dělení n by rozptyl systematicky podhodnotilo, dělení n − 1 to vyrovná. (Jakmile známe průměr a n − 1 hodnot, poslední je už dopočítaná, volně se mění jen n − 1 hodnot. Tomu se říká stupně volnosti.)</li>
-</ul>
-A: odchylky −1, 0, 1 → s² = (1 + 0 + 1) / 2 = <b>1</b>, s = 1. B: odchylky −10, 0, 10 → s² = 200 / 2 = <b>100</b>, s = 10. Stejný průměr, ale B je mnohem rozptýlenější.
-</div>
-
-<h3>2.4 Míry tvaru rozdělení</h3>
 <div class="grid">
-<div class="card"><h4>Šikmost (asymetrie)</h4>
-  <div class="f">α = <span class="fr"><i>Σ (xᵢ − x̄)³</i><i>n · s³</i></span></div>
+<div class="card"><h4>Rozptyl (s²)</h4>
+  <div class="f">popisný: s² = <span class="fr"><i>Σ (xᵢ − x̄)²</i><i>n</i></span> &nbsp;&nbsp; výběrový (odhad): s² = <span class="fr"><i>Σ (xᵢ − x̄)²</i><i>n − 1</i></span></div>
+  <div class="simple"><b>K čemu je:</b> měří, jak daleko od průměru hodnoty v průměru leží. Používá se hlavně uvnitř dalších výpočtů (F-test, ANOVA), protože je v <b>jednotkách na druhou</b> (např. °C²).</div>
+  <div class="simple"><b>Jak se počítá jednoduše:</b> ① od každé hodnoty odečtu průměr → ② každé číslo umocním na druhou → ③ sečtu → ④ vydělím počtem (n nebo n − 1).</div>
+</div>
+<div class="card"><h4>Směrodatná odchylka (s)</h4>
+  <div class="f">s = √s²</div>
+  <div class="simple"><b>K čemu je:</b> nejpoužívanější míra variability – je to prostě <b>odmocněný rozptyl</b>, takže je zpět v normálních jednotkách (°C, cm, Kč). Říká, o kolik se typická hodnota liší od průměru.</div>
+  <div class="simple"><b>Představa:</b> když je průměrná teplota 10 °C a s = 2 °C, většina běžných dní se pohybuje kolem 8 až 12 °C.</div>
+</div>
+</div>
+
+<div class="grid">
+<div class="card"><h4>Variační rozpětí (R) a IQR</h4>
+  <div class="f">R = x<sub>max</sub> − x<sub>min</sub> &nbsp;&nbsp;&nbsp; IQR = Q₃ − Q₁</div>
+  <div class="simple"><b>R:</b> největší minus nejmenší hodnota. Rychlé, ale stačí jeden extrém a R vyskočí.<br>
+  <b>IQR (mezikvartilové rozpětí):</b> rozpětí prostředních 50 % dat (= šířka krabice v boxplotu). Extrémy ho neovlivní – používá se k mediánu.</div>
+</div>
+<div class="card"><h4>Variační koeficient (v)</h4>
+  <div class="f">v = <span class="fr"><i>s</i><i>x̄</i></span> · 100 %</div>
+  <div class="simple"><b>K čemu je:</b> převede směrodatnou odchylku na <b>procenta z průměru</b> (bez jednotek). Díky tomu můžeš porovnat, jestli víc kolísá třeba váha slonů (v tunách) nebo myší (v gramech) – nebo srážky v poušti vs. na horách.</div>
+</div>
+</div>
+
+<div class="box amber"><b>Kdy dělit <code>n</code> a kdy <code>n − 1</code>? (jasné pravidlo)</b>
   <ul>
-    <li><b>α = 0</b> souměrné (průměr = medián = modus)</li>
-    <li><b>α &gt; 0</b> dlouhý <b>pravý</b> ocas (modus &lt; medián &lt; průměr), typicky srážky</li>
-    <li><b>α &lt; 0</b> dlouhý <b>levý</b> ocas (průměr &lt; medián &lt; modus)</li>
+    <li><b>Dělím <code>n</code> (popisná statistika):</b> když mám <b>úplně všechna data</b> (celou populaci), nebo jen popisuji přesně tuto konkrétní skupinu a nic z ní neodhaduji pro zbytek světa.</li>
+    <li><b>Dělím <code>n − 1</code> (induktivní statistika – odhady, testy, R):</b> když mám jen <b>výběr (vzorek)</b> a chci z něj odhadnout rozptyl celé populace. Protože jsem průměr x̄ spočítala ze stejných dat, body jsou k němu vždy o trochu blíž než ke skutečnému průměru celé populace μ – dělení o jedničku menším číslem (<code>n − 1</code>) tohle malé podhodnocení vyrovná. <b>V R funkce <code>var()</code> a <code>sd()</code> vždy dělí <code>n − 1</code>.</b></li>
   </ul>
 </div>
-<div class="card"><h4>Špičatost (exces)</h4>
-  <div class="f">ε = <span class="fr"><i>Σ (xᵢ − x̄)⁴</i><i>n · s⁴</i></span> − 3</div>
+
+<div class="card"><h4>💡 Proč rozptyl umocňujeme a pak zase odmocňujeme? (lidsky)</h4>
+  <ol>
+    <li>Kdybychom odchylky od průměru jen sečetli (např. u dat <code>9, 10, 11</code> jsou odchylky <code>−1, 0, +1</code>), kladná a záporná čísla se <b>vždycky vyruší na nulu</b>.</li>
+    <li>Proto každou odchylku <b>umocníme na druhou</b> → všechna čísla jsou kladná (<code>1, 0, 1</code>) a z jejich průměru dostaneme <b>rozptyl s²</b>.</li>
+    <li>Jenže umocněním jsme z °C udělali °C² (nesmyslná jednotka). Tak výsledek na konci <b>odmocníme</b> a dostaneme <b>směrodatnou odchylku s</b> zpátky v °C.</li>
+  </ol>
+</div>
+
+<div class="card"><h4>📝 Počítaný příklad krok za krokem: denní teploty za 5 dní (°C): 4, 8, 6, 5, 7</h4>
+  <p><b>Cíl:</b> z naměřených teplot spočítat průměr, variační rozpětí, rozptyl, směrodatnou odchylku a variační koeficient.</p>
+  <ol>
+    <li><b>Průměr:</b> sečtu všech 5 teplot a vydělím 5 → <code>(4 + 8 + 6 + 5 + 7) / 5 = 30 / 5 = <b>6 °C</b></code>.</li>
+    <li><b>Odchylky od průměru (xᵢ − x̄) a jejich čtverce:</b></li>
+  </ol>
+  <table>
+    <tr><th>Den</th><th>Teplota xᵢ (°C)</th><th>Odchylka: xᵢ − 6</th><th>Čtverec odchylky: (xᵢ − 6)²</th></tr>
+    <tr><td>1.</td><td>4</td><td>4 − 6 = −2</td><td>(−2)² = 4</td></tr>
+    <tr><td>2.</td><td>8</td><td>8 − 6 = +2</td><td>(+2)² = 4</td></tr>
+    <tr><td>3.</td><td>6</td><td>6 − 6 = 0</td><td>0² = 0</td></tr>
+    <tr><td>4.</td><td>5</td><td>5 − 6 = −1</td><td>(−1)² = 1</td></tr>
+    <tr><td>5.</td><td>7</td><td>7 − 6 = +1</td><td>(+1)² = 1</td></tr>
+    <tr><th colspan="2">Součet Σ = 30</th><th>Σ = 0 ✔ (kontrola!)</th><th>Součet čtverců = 10</th></tr>
+  </table>
+  <ol start="3">
+    <li><b>Variační rozpětí:</b> nejvyšší minus nejnižší → <code>R = 8 − 4 = <b>4 °C</b></code>.</li>
+    <li><b>Rozptyl:</b>
+      <br>– čistě popisně (dělím n = 5): <code>s² = 10 / 5 = <b>2 °C²</b></code>
+      <br>– jako výběrový odhad (dělím n − 1 = 4, tak počítá R): <code>s² = 10 / 4 = <b>2,5 °C²</b></code></li>
+    <li><b>Směrodatná odchylka:</b> odmocním výběrový rozptyl → <code>s = √2,5 ≈ <b>1,58 °C</b></code> (teploty se typicky liší od průměru asi o 1,6 °C).</li>
+    <li><b>Variační koeficient:</b> <code>v = (1,58 / 6) · 100 ≈ <b>26,3 %</b></code>.</li>
+  </ol>
+</div>
+
+<h3>2.4 Míry tvaru rozdělení – šikmost a špičatost</h3>
+<div class="grid">
+<div class="card"><h4>Šikmost – koeficient asymetrie (α)</h4>
+  <div class="f">α = <span class="fr"><i>Σ (xᵢ − x̄)³</i><i>n · s³</i></span></div>
+  <p><b>Co mi říká o datech:</b> jestli jsou hodnoty rozložené souměrně kolem středu, nebo jestli na jedné straně „trčí“ dlouhý ocas odlehlých hodnot.</p>
   <ul>
-    <li><b>ε = 0</b> jako normální rozdělení</li>
-    <li><b>ε &gt; 0</b> špičatější (víc hodnot kolem středu a v ocasech)</li>
-    <li><b>ε &lt; 0</b> plošší</li>
+    <li><b>α = 0 (souměrné):</b> levá i pravá půlka jsou zrcadlově stejné → <code>průměr = medián = modus</code>.</li>
+    <li><b>α &gt; 0 (kladná, pravý ocas):</b> většina hodnot je nízká, ale občas se objeví velké extrémy doprava (např. srážky – většinou málo, občas liják; nebo příjmy). Extrémy „táhnou“ průměr doprava → <code>modus &lt; medián &lt; průměr</code>.</li>
+    <li><b>α &lt; 0 (záporná, levý ocas):</b> většina hodnot je vysoká, ale pár extrémů je nízko vlevo (např. lehký test – skoro všichni mají přes 80 bodů, pár lidí 10). Extrémy táhnou průměr doleva → <code>průměr &lt; medián &lt; modus</code>.</li>
   </ul>
+  <div class="simple"><b>🧠 Jak si to zapamatovat i za půl roku:</b> dívej se na <b>OCAS</b> (kam ukazuje špička chvostu na číselné ose)!<br>
+  • Ocas míří doprava do <b>plusu (+)</b> → <b>α &gt; 0</b> (a průměr jde za ocasem úplně doprava).<br>
+  • Ocas míří doleva do <b>minusu (−)</b> → <b>α &lt; 0</b> (a průměr jde za ocasem úplně doleva).<br>
+  <small>*(Pozor na češtinu v některých materiálech: někde se podle polohy vrcholu říká „zešikmené doleva“ pro α &gt; 0. Vždycky se řiď směrem ocasu a znaménkem α!)*</small></div>
+</div>
+<div class="card"><h4>Špičatost – koeficient špičatosti / exces (ε)</h4>
+  <div class="f">ε = <span class="fr"><i>Σ (xᵢ − x̄)⁴</i><i>n · s⁴</i></span> − 3</div>
+  <p><b>Co mi říká o datech:</b> porovnává tvar našich dat s normálním „zvonem“ (proto se odečítá 3). Říká, jak moc jsou data <b>nahňácaná u průměru</b> a jak moc mají <b>extrémy na krajích</b>.</p>
+  <ul>
+    <li><b>ε = 0 (normální zvon):</b> vyvážený střed i okraje – odpovídá normálnímu rozdělení.</li>
+    <li><b>ε &gt; 0 (kladná = „věž / špičatá“):</b> hodně hodnot je velmi těsně kolem průměru (vysoký úzký vrchol), ale zároveň se občas vyskytnou výrazné extrémy daleko od středu. <i>Příklad:</i> přesná výrobní linka nebo stabilní klima, které skoro vždy dává stejné hodnoty, ale jednou za čas přijde velký výkyv.</li>
+    <li><b>ε &lt; 0 (záporná = „placka / plochá“):</b> data jsou rozprostřená doširoka bez výrazného vrcholu a bez dalekých extrémů (všechny hodnoty v rozsahu se objevují podobně často).</li>
+  </ul>
+  <div class="simple"><b>🧠 Jak si to zapamatovat:</b><br>
+  • <b>+ (ε &gt; 0)</b> = špička trčí <b>NAHORU</b> (věž / jehla)<br>
+  • <b>0 (ε = 0)</b> = normální <b>ZVON</b><br>
+  • <b>− (ε &lt; 0)</b> = splácnuté <b>DOLŮ</b> (placka)</div>
 </div>
 </div>
 <div id="g_skew"></div>
@@ -1188,25 +1265,50 @@ const T=(x,y,s,anchor='middle',size=12,fill='#334155',w='normal')=>`<text x="${x
   put('g_pois',560,205,b);
 })();
 
+/* ---- variabilita (rozptyl a směr. odchylka) ---- */
+(function(){
+  const X=v=>45+v*24;let b='';
+  b+=T(285,18,'Stejný průměr (10), ale úplně jiná variabilita','middle',13,'#0f172a','bold');
+  // Soubor A: 9, 10, 11
+  b+=T(20,58,'A:','start',13,'#16a34a','bold')+`<line x1="${X(0)}" y1="54" x2="${X(20)}" y2="54" stroke="#cbd5e1" stroke-width="2"/>`;
+  b+=`<line x1="${X(10)}" y1="36" x2="${X(10)}" y2="122" stroke="#2563eb" stroke-dasharray="4" stroke-width="1.5"/>`;
+  [9,10,11].forEach(v=>{b+=`<circle cx="${X(v)}" cy="54" r="6" fill="#16a34a"/>`;});
+  b+=T(X(10),33,'průměr x̄ = 10','middle',11,'#2563eb','bold');
+  b+=T(X(14.8),58,'malá variabilita: s² = 1, s = 1 (těsně u průměru)','start',11,'#166534','bold');
+  // Soubor B: 0, 10, 20
+  b+=T(20,104,'B:','start',13,'#dc2626','bold')+`<line x1="${X(0)}" y1="100" x2="${X(20)}" y2="100" stroke="#cbd5e1" stroke-width="2"/>`;
+  b+=`<line x1="${X(0)}" y1="100" x2="${X(10)}" y2="100" stroke="#f59e0b" stroke-width="3"/><line x1="${X(10)}" y1="100" x2="${X(20)}" y2="100" stroke="#f59e0b" stroke-width="3"/>`;
+  [0,10,20].forEach(v=>{b+=`<circle cx="${X(v)}" cy="100" r="6" fill="#dc2626"/>`;});
+  b+=T(X(5),93,'odchylka −10','middle',10,'#b45309','bold')+T(X(15),93,'odchylka +10','middle',10,'#b45309','bold');
+  b+=T(X(10),122,'velká variabilita: s² = 100, s = 10 (rozházené daleko od průměru)','middle',11,'#991b1b','bold');
+  [0,5,10,15,20].forEach(v=>{b+=T(X(v),142,v,'middle',10,'#64748b');});
+  put('g_var',570,152,b);
+})();
+
 /* ---- šikmost ---- */
 (function(){
   let b='';const pw=190;
   // symetrické
-  let X=x=>15+(x+4)/8*(pw-30),Y=y=>150-y*270;
-  b+=curve(npdf,-4,4,X,Y,0.1,'#2563eb');b+=T(15+pw/2,15,'α = 0 (souměrné)','middle',12,'#0f172a','bold');
-  b+=`<line x1="${X(0)}" y1="150" x2="${X(0)}" y2="35" stroke="#16a34a" stroke-dasharray="4"/>`+T(X(0),166,'průměr = medián = modus','middle',9);
-  // pravostranné: x^2 e^-x /2
+  let X=x=>15+(x+4)/8*(pw-30),Y=y=>145-y*260;
+  b+=curve(npdf,-4,4,X,Y,0.1,'#2563eb');b+=`<line x1="15" y1="145" x2="${pw-15}" y2="145" stroke="#94a3b8"/>`;
+  b+=T(pw/2,16,'α = 0 (souměrné)','middle',12,'#0f172a','bold');
+  b+=`<line x1="${X(0)}" y1="145" x2="${X(0)}" y2="38" stroke="#16a34a" stroke-dasharray="4"/>`+T(pw/2,162,'průměr = medián = modus','middle',9.5);
+  // pravostranné (ocas doprava do +)
   const g=x=>x<=0?0:x*x*Math.exp(-x)/2;
-  let ox=pw;X=x=>ox+15+x/9*(pw-30);Y=y=>150-y*330;
-  b+=curve(g,0,9,X,Y,0.05,'#2563eb');b+=T(ox+pw/2,15,'α > 0 (pravý ocas)','middle',12,'#0f172a','bold');
-  [[2,'#dc2626','modus'],[2.67,'#d97706','medián'],[3,'#16a34a','průměr']].forEach(([v,c,l],i)=>{b+=`<line x1="${X(v)}" y1="150" x2="${X(v)}" y2="${40+i*0}" stroke="${c}" stroke-dasharray="4"/>`;});
-  b+=T(ox+pw/2,166,'modus &lt; medián &lt; průměr','middle',9);
-  // levostranné
+  let ox=pw;X=x=>ox+15+x/9*(pw-30);Y=y=>145-y*320;
+  b+=curve(g,0,9,X,Y,0.05,'#2563eb');b+=`<line x1="${ox+15}" y1="145" x2="${ox+pw-15}" y2="145" stroke="#94a3b8"/>`;
+  b+=T(ox+pw/2,16,'α &gt; 0 (ocas do + doprava)','middle',11.5,'#0f172a','bold');
+  [[2,'#dc2626'],[2.67,'#d97706'],[3.2,'#16a34a']].forEach(([v,c])=>{b+=`<line x1="${X(v)}" y1="145" x2="${X(v)}" y2="42" stroke="${c}" stroke-dasharray="4" stroke-width="1.6"/>`;});
+  b+=T(ox+pw-45,128,'ocas → +','middle',10,'#2563eb','bold');
+  b+=T(ox+pw/2,162,'modus &lt; medián &lt; průměr','middle',9.5);
+  // levostranné (ocas doleva do −)
   ox=2*pw;X=x=>ox+15+(9-x)/9*(pw-30);
-  b+=curve(g,0,9,X,Y,0.05,'#2563eb');b+=T(ox+pw/2,15,'α < 0 (levý ocas)','middle',12,'#0f172a','bold');
-  [[2,'#dc2626'],[2.67,'#d97706'],[3,'#16a34a']].forEach(([v,c])=>{b+=`<line x1="${X(v)}" y1="150" x2="${X(v)}" y2="40" stroke="${c}" stroke-dasharray="4"/>`;});
-  b+=T(ox+pw/2,166,'průměr &lt; medián &lt; modus','middle',9);
-  b+=T(285,185,'červená = modus · oranžová = medián · zelená = průměr','middle',10,'#64748b');
+  b+=curve(g,0,9,X,Y,0.05,'#2563eb');b+=`<line x1="${ox+15}" y1="145" x2="${ox+pw-15}" y2="145" stroke="#94a3b8"/>`;
+  b+=T(ox+pw/2,16,'α &lt; 0 (ocas do − doleva)','middle',11.5,'#0f172a','bold');
+  [[2,'#dc2626'],[2.67,'#d97706'],[3.2,'#16a34a']].forEach(([v,c])=>{b+=`<line x1="${X(v)}" y1="145" x2="${X(v)}" y2="42" stroke="${c}" stroke-dasharray="4" stroke-width="1.6"/>`;});
+  b+=T(ox+45,128,'− ← ocas','middle',10,'#2563eb','bold');
+  b+=T(ox+pw/2,162,'průměr &lt; medián &lt; modus','middle',9.5);
+  b+=T(285,182,'červená = modus (vrchol) · oranžová = medián (střed) · zelená = průměr (tažený ocasem)','middle',10,'#475569','bold');
   put('g_skew',3*pw,192,b);
 })();
 
@@ -1217,7 +1319,7 @@ const T=(x,y,s,anchor='middle',size=12,fill='#334155',w='normal')=>`<text x="${x
   const a=2.236,par=x=>Math.abs(x)<a?0.75/a*(1-(x/a)**2):0;
   b+=curve(npdf,-4,4,X,Y,0.05,'#2563eb',2.5)+curve(lap,-4,4,X,Y,0.05,'#dc2626',2.5)+curve(par,-4,4,X,Y,0.02,'#16a34a',2.5);
   b+=`<line x1="30" y1="170" x2="530" y2="170" stroke="#334155"/>`;
-  b+=T(40,14,'ε &gt; 0 špičatější (červená)','start',12,'#dc2626','bold')+T(40,30,'ε = 0 normální (modrá)','start',12,'#2563eb','bold')+T(40,46,'ε &lt; 0 plošší (zelená)','start',12,'#16a34a','bold');
+  b+=T(35,16,'ε &gt; 0 : + nahoru „věž“ (červená)','start',11.5,'#dc2626','bold')+T(35,32,'ε = 0 : normální „zvon“ (modrá)','start',11.5,'#2563eb','bold')+T(35,48,'ε &lt; 0 : − dolů „placka“ (zelená)','start',11.5,'#16a34a','bold');
   put('g_kurt',560,185,b);
 })();
 
