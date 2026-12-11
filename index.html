@@ -91,7 +91,6 @@ details.more>summary{background:#e0f2fe;color:#075985}
   <a href="#interpretace">7b. Jak číst výstupy testů</a>
   <a href="#korelace">8. Korelace</a>
   <a href="#regrese">9. Regrese (10.1–10.4)</a>
-  <a href="#tahak">📌 Tahák všech testů</a>
   <a href="#bonus" class="bonus">⭐ BONUS: 10.5 a dál</a>
 </nav>
 
@@ -1079,44 +1078,67 @@ mean of x mean of y
 
 <!-- ================= 8. KORELACE ================= -->
 <h2 class="chap" id="korelace" style="background:#0369a1">8. Korelační analýza</h2>
+
+<div class="box"><b>K čemu je korelace a kdy ji děláme?</b><br>
+Máme <b>dvě číselné veličiny</b> naměřené na stejných objektech (třeba <i>nadmořskou výšku</i> a <i>průměrnou teplotu</i> na 20 stanicích, nebo <i>počet hodin učení</i> a <i>body z testu</i>) a ptáme se: <b>souvisí spolu nějak? Jak silně a jakým směrem?</b><br>
+<small>(Korelace řeší <b>sílu a směr</b> vztahu. Pokud chceme navíc rovnici pro předpověď konkrétní hodnoty, děláme regresi v <a class="ref" href="#regrese">kap. 9</a>.)</small></div>
+
 <div class="grid">
 <div class="card">
-  <b>Korelace</b> měří <b>sílu a směr</b> vztahu dvou veličin. (Regrese popisuje jeho <b>tvar</b>, kap. 9.)
-  <div class="box red"><b>Korelace ≠ příčinnost!</b> Prodej zmrzliny a počet utonutí spolu korelují. Příčinou obojího je teplé léto (tzv. třetí proměnná).</div>
-  <b>Korelační pole</b> = bodový graf dvojic (xᵢ, yᵢ) – vždy se na něj nejdřív podívat.
+  <h4>Co znamená korelační pole a hodnoty r</h4>
+  Nejdřív obě veličiny vyneseme do bodového grafu – tzv. <b>korelačního pole</b>. Pak spočítáme korelační koeficient <b>r</b>, který leží vždy mezi <b>−1 a +1</b>:
+  <ul>
+    <li><b>r blízko +1 (přímá / kladná závislost):</b> když roste x, roste i y. <i>Příklad: víc hodin učení → víc bodů v testu.</i></li>
+    <li><b>r blízko 0 (žádná lineární závislost):</b> body jsou rozházené bez směru. <i>Příklad: číslo boty → výsledek testu ze statistiky.</i></li>
+    <li><b>r blízko −1 (nepřímá / záporná závislost):</b> když roste x, y klesá. <i>Příklad: vyšší nadmořská výška → nižší teplota vzduchu.</i></li>
+  </ul>
+  <div class="simple"><b>Síla vztahu podle velikosti |r|:</b> kolem 0,8–1,0 = silný vztah · 0,5–0,8 = střední · pod 0,3 = slabý / žádný.</div>
+  <div class="box red"><b>Korelace ≠ příčinnost!</b> Prodej zmrzliny a počet utonutí spolu silně korelují. Neznamená to ale, že zmrzlina způsobuje utonutí – za obojím stojí <b>třetí proměnná</b> (teplé léto).</div>
 </div>
 <div class="card"><div id="g_corr"></div></div>
 </div>
 
 <div class="grid">
-<div class="card"><h4>Pearsonův korelační koeficient r</h4>
+<div class="card"><h4>Pearsonův korelační koeficient (r)</h4>
   <div class="f">r = <span class="fr"><i>s<sub>xy</sub></i><i>s<sub>x</sub> · s<sub>y</sub></i></span> &nbsp;&nbsp; s<sub>xy</sub> = <span class="fr"><i>Σ (xᵢ − x̄)(yᵢ − ȳ)</i><i>n − 1</i></span> <small>(kovariance)</small></div>
-  <div class="simple"><b>Jednoduše:</b> r je číslo mezi −1 a 1. <b>1 = jedou spolu (přímá), 0 = nesouvisí, −1 = proti sobě (nepřímá).</b> |r| blízko 1 = silný vztah.</div>
-  <small>Podmínky: normální rozdělení obou veličin (dvourozměrné normální), <b>lineární</b> vztah.</small>
+  <div class="simple"><b>Kdy ho použít:</b> obě veličiny jsou metrické, mají normální rozdělení a vztah v grafu připomíná <b>přímku</b> (lineární vztah).<br>
+  <b>Proč dělíme s<sub>x</sub>·s<sub>y</sub>:</b> samotná kovariance s<sub>xy</sub> závisí na jednotkách (metry vs. kilometry), takže nejde srovnávat. Vydělením se jednotky vyruší a r je vždy čisté číslo od −1 do +1.</div>
 </div>
-<div class="card"><h4>Koeficient determinace r²</h4>
-  <div class="f">r² · 100 = kolik % variability y vysvětlují změny x</div>
-  <b>Příklad:</b> r = 0,8 → r² = 0,64 → 64 % variability y je vysvětleno vztahem s x.
+<div class="card"><h4>Koeficient determinace (r²) – co to je a k čemu slouží?</h4>
+  <p>Samotné r je těžké intuitivně „odměřit“. Když ho ale umocníme na druhou a vynásobíme 100, dostaneme <b>procento vysvětlené variability</b>:</p>
+  <div class="f">r² · 100 = kolik % rozdílů v y vysvětlují změny x</div>
+  <div class="box"><b>📝 Příklad:</b> Mezi nadmořskou výškou (x) a teplotou (y) vyšlo <b>r = −0,80</b>.<br>
+  Spočítáme <code>r² = (−0,80)² = <b>0,64 = 64 %</b></code>.<br>
+  <b>Co to znamená lidsky:</b> 64 % rozdílů teplot mezi stanicemi lze vysvětlit samotnou nadmořskou výškou. Zbylých 36 % způsobují jiné faktory (oslunění svahu, údolí vs. hřeben, vítr, náhoda).</div>
 </div>
-</div>
-
-<div class="card"><h4>Je korelace významná? (test)</h4>
-  <b>H₀: ρ = 0</b> (v populaci mezi veličinami vztah není) · <b>H₁: ρ ≠ 0</b>.
-  <div class="f">t = <span class="fr"><i>r</i><i>√(1 − r²)</i></span> · √(n − 2) &nbsp;&nbsp; ν = n − 2</div>
-  <div class="box"><b>📝 Příklad:</b> r = 0,80, n = 10: t = 0,8/0,6 · √8 ≈ 3,77; kritická hodnota t₀,₉₇₅;₈ = 2,306 → 3,77 &gt; 2,306 → <b>zamítáme H₀</b>, korelace je statisticky významná. V R: <code>cor.test(x, y)</code> → p-hodnota &lt; 0,05 → významná.</div>
-  <div class="box amber"><b>Vliv n:</b> při velkém n vyjde významně i malé r; při malém n nemusí vyjít významně ani vysoké r. Proto vždy i graf a r².</div>
 </div>
 
-<div class="card"><h4>Spearmanova korelace (pořadová)</h4>
-  Když data nejsou normální, vztah není lineární nebo jsou ordinální. Hodnoty nahradím pořadími a spočtu rozdíly pořadí D:
-  <div class="f">r<sub>s</sub> = 1 − <span class="fr"><i>6 · Σ Dᵢ²</i><i>n (n² − 1)</i></span></div>
-  Čte se stejně jako r (−1 až 1). V R: <code>cor.test(x, y, method="spearman")</code>.
-  <small><br>Další míry: <b>korelační poměr η</b> (nelineární vztah), <b>parciální korelace</b> (vztah x a y po vyloučení vlivu třetí proměnné z), <b>mnohonásobná korelace</b>.</small>
+<div class="card"><h4>Test významnosti korelace (t-test) – proč ho vůbec děláme?</h4>
+  <p><b>Problém:</b> Když změříme jen malý vzorek (třeba 6 stanic), může nám r = 0,70 vyjít i <b>čistou náhodou</b>, i když v přírodě žádný vztah není. Proto musíme otestovat, jestli je korelace skutečná (statisticky významná):</p>
+  <ul>
+    <li><b>H₀: ρ = 0</b> (v celé populaci mezi veličinami žádný vztah není – zjištěné r je jen náhoda).</li>
+    <li><b>H₁: ρ ≠ 0</b> (vztah existuje).</li>
+  </ul>
+  <div class="f">t = <span class="fr"><i>r</i><i>√(1 − r²)</i></span> · √(n − 2) &nbsp;&nbsp; df = n − 2</div>
+  <div class="box"><b>📝 Příklad:</b> Na <b>n = 10</b> stanicích vyšlo <b>r = 0,80</b> (α = 0,05).<br>
+  1. <code>t = 0,80 / √(1 − 0,64) · √(10 − 2) = (0,80 / 0,60) · √8 ≈ <b>3,77</b></code>; df = 10 − 2 = 8.<br>
+  2. Kritická hodnota z t-tabulek pro df = 8 a α = 0,05 je <code>t<sub>krit</sub> = 2,306</code>.<br>
+  3. Protože <code>3,77 &gt; 2,306</code> (a v R vychází p-hodnota = 0,0055 &lt; 0,05), <b>zamítáme H₀</b>.<br>
+  <b>Závěr:</b> zjištěná silná kladná korelace (r = 0,80) je statisticky významná a nevznikla náhodou.</div>
+  <div class="box amber"><b>Pozor na vliv počtu dat n:</b> u obrovského souboru (třeba n = 1 000) vyjde jako „statisticky významné“ i slaboučké r = 0,10 (r² = 1 % – v praxi bezvýznamné). Naopak u n = 5 nemusí vyjít významně ani r = 0,80. Proto vždy sledujeme <b>p-hodnotu, velikost r, r² i graf</b> dohromady.</div>
 </div>
 
-<div class="box"><b>Jak číst výstup <code>cor.test()</code>:</b> <code>t = …, df = n−2, p-value = …</code>; <code>cor</code> = r; interval spolehlivosti pro r (obsahuje 0 → vztah není významný). Odpověď: „H₀: ρ = 0, H₁: ρ ≠ 0, p-hodnota je menší než 0,05, zamítáme H₀, mezi veličinami existuje statisticky významná (kladná / záporná) závislost, r = …“</div>
+<div class="card"><h4>Spearmanova korelace (r<sub>s</sub>) – kdy a proč ji použít místo Pearsona?</h4>
+  <p><b>Kdy po ní sáhneme:</b> ① data <b>nejsou normální</b> nebo obsahují jeden velký <b>extrém</b> (odlehlou hodnotu, která by Pearsonovo r úplně zkreslila), ② data jsou jen <b>ordinální</b> (pořadí, známky 1–5, hvězdičky), nebo ③ vztah sice roste/klesá, ale je to <b>křivka</b> místo přímky.</p>
+  <div class="f">r<sub>s</sub> = 1 − <span class="fr"><i>6 · Σ Dᵢ²</i><i>n (n² − 1)</i></span> <small>Dᵢ = rozdíl pořadí téhož objektu v x a v y</small></div>
+  <div class="simple"><b>Jak funguje a proč:</b> místo přesných naměřených čísel seřadí všechny objekty od 1. do n-tého místa (zvlášť pro x, zvlášť pro y) a porovná jejich <b>pořadí</b>. Díky tomu extrémní hodnota (třeba jeden obří liják) výpočet nerozhodí.</div>
+  <div class="box"><b>📝 Příklad:</b> Posuzujeme 5 obcí podle <i>počtu obyvatel</i> (pořadí 1–5) a podle <i>hodnocení kvality MHD</i> (pořadí 1–5). Protože jde o pořadí (ordinální data), nemůžeme použít Pearsonovo r, ale spočítáme v R Spearmanovo r<sub>s</sub>: <code>cor.test(x, y, method="spearman")</code>. Hodnota se čte stejně jako r (od −1 do +1).</div>
+  <small>Další speciální míry: <b>korelační poměr η</b> (pro nelineární závislost), <b>parciální korelace</b> (vztah x a y po očištění od vlivu třetí proměnné z), <b>mnohonásobná korelace</b> (vztah jedné veličiny ke skupině dalších).</small>
+</div>
 
-<div class="card"><h4>📝 Příklad s výstupem z R</h4>
+<div class="box"><b>Jak číst výstup <code>cor.test()</code>:</b> <code>t = …, df = n−2, p-value = …</code>; <code>cor</code> = r; interval spolehlivosti pro r (obsahuje 0 → vztah není významný).</div>
+
+<div class="card"><h4>📝 Ukázka čtení výstupu z R</h4>
 <pre>	Pearson's product-moment correlation
 
 data:  a and b
@@ -1128,10 +1150,11 @@ sample estimates:
       cor 
 0.9892944</pre>
 <div class="interp">
-  <div>H₀</div><div>ρ = 0 (mezi veličinami není vztah)</div>
+  <div>Test</div><div>Pearsonův test významnosti korelace</div>
+  <div>H₀</div><div>ρ = 0 (mezi veličinami a a b není vztah)</div>
   <div>H₁</div><div>ρ ≠ 0 (vztah existuje)</div>
   <div>p-hodnota</div><div>3,04·10⁻⁶ je menší než 0,05 → <b>zamítáme H₀</b></div>
-  <div>Závěr</div><div>Existuje statisticky významná, <b>silná kladná</b> závislost (r ≈ 0,99). r² ≈ 0,98 → asi 98 % variability b je vysvětleno vztahem s a. df = 6 znamená n = 8 dvojic hodnot (df = n − 2).</div>
+  <div>Závěr</div><div>Mezi proměnnými existuje statisticky významná, <b>velmi silná kladná</b> závislost (r ≈ 0,99). Koeficient determinace r² ≈ 0,98 říká, že 98 % variability b je vysvětleno vztahem s a. (df = 6 znamená n = 8 dvojic hodnot, protože df = n − 2.)</div>
 </div>
 <small>Interval spolehlivosti pro r (0,94 až 1,00) <b>neobsahuje 0</b>, což je ve shodě se zamítnutím H₀.</small>
 </div>
@@ -1158,38 +1181,44 @@ sample estimates:
 
 <!-- ================= 9. REGRESE ================= -->
 <h2 class="chap" id="regrese" style="background:#4f46e5">9. Regresní analýza (kapitoly 10.1 – 10.4)</h2>
+
+<div class="box"><b>Co je regresní analýza, kdy a proč ji děláme?</b><br>
+Korelace nám řekla <i>„ano, teplota klesá s nadmořskou výškou“</i>, ale neumí odpovědět na otázku: <b>„Kolik stupňů bude ve výšce 800 m n. m.?“</b><br>
+<b>Regrese</b> hledá mezi dvěma veličinami <b>konkrétní matematický vzorec (přímku)</b>, kterým můžeme:<br>
+① <b>popsat, o kolik se změní y, když x vzroste o 1</b> (jak velký vliv x má), a ② <b>předpovídat neznámé hodnoty y</b> pro nové hodnoty x.<br>
+Na rozdíl od korelace zde záleží na směru: <b>x</b> je <i>nezávisle proměnná</i> (příčina / to, co známe) a <b>y</b> je <i>závisle proměnná</i> (následek / to, co chceme předpovědět).</div>
+
 <div class="grid">
-<div class="card"><h4>Regresní přímka</h4>
-  Hledám přímku, která nejlépe vystihuje závislost <b>y</b> (závisle proměnná) na <b>x</b> (nezávisle proměnná):
+<div class="card"><h4>Základní pojmy a rovnice přímky</h4>
   <div class="f">y′ = a + b · x</div>
   <ul>
-    <li><b>b</b> (směrnice, koeficient regrese): o kolik se změní y, když x vzroste o 1. b &gt; 0 = roste, b &lt; 0 = klesá.</li>
-    <li><b>a</b> (úsek, intercept): hodnota y pro x = 0.</li>
+    <li><b>y′</b> (čteme „y s čárkou“): <b>modelová (předpovězená) hodnota</b>, která leží přímo na přímce.</li>
+    <li><b>b (směrnice / regresní koeficient):</b> nejdůležitější číslo – říká, <b>o kolik se v průměru změní y, když x vzroste o 1</b>. Kladné b = přímka roste, záporné b = klesá.</li>
+    <li><b>a (úsek / intercept):</b> hodnota y′ v místě, kde je x = 0 (průsečík se svislou osou).</li>
+    <li><b>Reziduum (eᵢ = yᵢ − y′ᵢ):</b> <b>chyba modelu</b> v konkrétním bodě – svislá vzdálenost mezi tím, co jsme <i>skutečně naměřili</i> (yᵢ), a tím, co <i>předpovídá přímka</i> (y′ᵢ).</li>
   </ul>
-  <b>Metoda nejmenších čtverců:</b> přímka s <b>nejmenším součtem čtverců svislých odchylek</b> (reziduí) bodů od přímky.
-  <div class="f">b = <span class="fr"><i>Σ xᵢyᵢ − n·x̄·ȳ</i><i>Σ xᵢ² − n·x̄²</i></span> = <span class="fr"><i>s<sub>xy</sub></i><i>s<sub>x</sub>²</i></span> &nbsp;&nbsp; a = ȳ − b · x̄</div>
-  <div class="simple"><b>Jednoduše:</b> b = „kolik y připadá na 1 jednotku x“; přímka vždy prochází bodem (x̄, ȳ).</div>
+  <div class="simple"><b>Jak počítač najde tu nejlepší přímku? (Metoda nejmenších čtverců):</b><br>
+  Skrz mrak bodů by šlo nakreslit spoustu přímek. Počítač vybere tu jednu jedinou, u které je součet čtverců všech svislých odchylek (reziduí) <b>co nejmenší</b>. (Čtverce používáme stejně jako u rozptylu – aby se kladná a záporná rezidua nevyrušila na nulu.)</div>
+  <div class="f">b = <span class="fr"><i>Σ (xᵢ − x̄)(yᵢ − ȳ)</i><i>Σ (xᵢ − x̄)²</i></span> = <span class="fr"><i>s<sub>xy</sub></i><i>s<sub>x</sub>²</i></span> &nbsp;&nbsp;&nbsp; a = ȳ − b · x̄</div>
 </div>
 <div class="card"><div id="g_reg"></div>
-  <small>Svislé úsečky = <b>rezidua</b> eᵢ = yᵢ − y′ᵢ (skutečná minus modelová hodnota).</small></div>
+  <div class="simple"><b>Na obrázku:</b> modré tečky = skutečná měření, červená čára = regresní přímka (model), oranžové svislé úsečky = <b>rezidua</b> (o kolik se realita liší od přímky). Přímka vždy prochází středem dat (x̄, ȳ).</div></div>
 </div>
 
-<div class="card"><h4>📝 Počítaný příklad: x = 1, 2, 3, 4, 5; y = 2, 4, 5, 4, 6</h4>
-  x̄ = 3, ȳ = 4,2 · Σ(x−x̄)(y−ȳ) = 8,0 · Σ(x−x̄)² = 10 → <b>b = 0,8</b>; <b>a = 4,2 − 0,8·3 = 1,8</b> → <b>y′ = 1,8 + 0,8·x</b>.<br>
-  Předpověď pro x = 6: y′ = 1,8 + 4,8 = <b>6,6</b>.<br>
-  Rezidua: −0,6; 0,6; 0,8; −1,0; 0,2 (součet = 0). SS<sub>rez</sub> = 2,4; SS<sub>celk</sub> = 8,8 → <b>R² = 1 − 2,4/8,8 ≈ 0,727</b>; s<sub>e</sub> = √(2,4/3) ≈ <b>0,894</b>.
+<div class="card"><h4>📝 Konkrétní příklad krok za krokem: Dny přípravy (x) → Body z testu (y)</h4>
+  <p>Sledujeme <b>5 studentů</b>: kolik dní se učili (<code>x = 1, 2, 3, 4, 5</code>) a kolik bodů pak získali (<code>y = 2, 4, 5, 4, 6</code>).</p>
+  <ol>
+    <li><b>Spočítáme průměry:</b> <code>x̄ = 3 dny</code>, <code>ȳ = 4,2 bodu</code>.</li>
+    <li><b>Spočítáme směrnici b a úsek a:</b> <code>b = 8 / 10 = <b>0,8</b></code>, <code>a = 4,2 − 0,8 · 3 = <b>1,8</b></code>.</li>
+    <li><b>Rovnice modelu:</b> <code><b>y′ = 1,8 + 0,8 · x</b></code>.
+      <br><i>Jak to číst česky:</i> každý <b>1 den učení navíc</b> přidá v průměru <b>0,8 bodu</b>. Člověk, který se neučí vůbec (x = 0), má podle přímky v průměru 1,8 bodu.</li>
+    <li><b>Předpověď pro nového studenta (x = 6 dní):</b> <code>y′ = 1,8 + 0,8 · 6 = <b>6,6 bodu</b></code>.
+      <br><small>Pozor: předpověď je spolehlivá uvnitř rozsahu naměřených dat (<b>interpolace</b>). Daleko mimo data (<b>extrapolace</b>, třeba pro x = 50 dní) přestává platit!</small></li>
+    <li><b>Rezidua (chyby předpovědi):</b> pro x = 1 předpovídá přímka 2,6, skutečnost byla 2 → reziduum = <code>2 − 2,6 = −0,6</code>. Podobně u dalších: <code>+0,6; +0,8; −1,0; +0,2</code> (součet reziduí je vždy 0).</li>
+  </ol>
 </div>
 
-<div class="card"><h4>💡 Co výsledky znamenají a proč je počítáme</h4>
-<ul>
-  <li><b>Proč čtverce reziduí:</b> stejný důvod jako u rozptylu. Kladná a záporná rezidua by se vyrušila. Přímka s nejmenším součtem čtverců je ta „nejblíž všem bodům“.</li>
-  <li><b>Jak číst b:</b> v příkladu b = 0,8 → když x vzroste o 1, y v průměru vzroste o 0,8. a = 1,8 je hodnota y pro x = 0 (často jen matematický úsek bez praktického významu).</li>
-  <li><b>Jak číst R²:</b> 0,727 → model vysvětluje asi 73 % rozkolísanosti y, zbylých 27 % jsou jiné vlivy a náhoda (rezidua).</li>
-  <li><b>Proč df = n − 2:</b> z dat jsme odhadli dvě čísla (a a b), proto o dva stupně volnosti přicházíme.</li>
-  <li><b>K čemu je předpověď:</b> dosadím nové x do y′ = a + bx. Spolehlivá je jen uvnitř rozsahu naměřených x (interpolace); mimo něj (extrapolace) je riziková.</li>
-</ul></div>
-
-<h3>Čtení výstupu <code>summary(lm(y ~ x))</code></h3>
+<h3>Čtení výstupu <code>summary(lm(y ~ x))</code> v R</h3>
 <div class="grid">
 <pre>Call:
 lm(formula = y ~ x)
@@ -1209,59 +1238,30 @@ F-statistic:     8 on 1 and 3 DF,  p-value: 0.06628</pre>
 <div class="card">
 <table>
   <tr><th>Řádek výstupu</th><th>Co znamená</th></tr>
-  <tr><td><b>Estimate</b></td><td>(Intercept) = a, <b>x = b</b> (směrnice)</td></tr>
-  <tr><td><b>Pr(&gt;|t|)</b> u x</td><td>p-hodnota t-testu <b>H₀: b = 0</b> (x y neovlivňuje). Malá p → x má významný vliv</td></tr>
-  <tr><td><b>Residual standard error</b></td><td>s<sub>e</sub> – typická chyba předpovědi (čím <b>menší</b>, tím lepší model), df = n − 2</td></tr>
-  <tr><td><b>Multiple R-squared</b></td><td>R² – podíl vysvětlené variability (čím <b>vyšší</b>, tím lepší)</td></tr>
-  <tr><td><b>Adjusted R-squared</b></td><td>R² upravené o počet proměnných (pro srovnání modelů)</td></tr>
-  <tr><td><b>F-statistic, p-value</b></td><td>ANOVA test celého modelu: <b>H₀</b> = model nevysvětluje nic; p &lt; 0,05 → model je vhodný</td></tr>
+  <tr><td><b>Estimate</b></td><td><code>(Intercept)</code> = <b>a</b> (1,8), <code>x</code> = <b>b</b> (směrnice 0,8)</td></tr>
+  <tr><td><b>Pr(&gt;|t|)</b> u x</td><td>p-hodnota t-testu <b>H₀: b = 0</b> („x nemá na y žádný vliv“). Pokud p ≤ 0,05, x má významný vliv</td></tr>
+  <tr><td><b>Residual standard error</b></td><td><b>s<sub>e</sub></b> – typická chyba předpovědi v jednotkách y (čím <b>menší</b>, tím lepší model). <code>df = n − 2</code> (odhadli jsme 2 čísla: a, b)</td></tr>
+  <tr><td><b>Multiple R-squared</b></td><td><b>R²</b> – kolik % variability y model vysvětlil (0,727 = 73 %). Čím <b>vyšší</b>, tím lepší</td></tr>
+  <tr><td><b>Adjusted R-squared</b></td><td>R² upravené o počet proměnných (používá se při porovnávání více různých modelů)</td></tr>
+  <tr><td><b>F-statistic, p-value</b></td><td>ANOVA test celého modelu: <b>H₀</b> = model nevysvětluje nic; p ≤ 0,05 → model je statisticky významný</td></tr>
 </table>
 </div>
 </div>
-<div class="box amber"><b>Pozn. k příkladu:</b> R² vyšlo vysoké (0,73), ale p-hodnota = 0,066 &gt; 0,05, takže model <b>není statisticky významný</b>. Důvod: máme jen n = 5 bodů. To je ukázka, proč nestačí dívat se jen na R², ale i na p-hodnotu a počet dat.</div>
+<div class="box amber"><b>Poučení z našeho příkladu:</b> R² vyšlo docela vysoké (73 %), ale protože máme jen <b>n = 5</b> studentů, vyšla p-hodnota = <b>0,066 &gt; 0,05</b> → model <b>není statisticky významný</b> (nemůžeme vyloučit náhodu). Proto se nikdy nedíváme jen na R², ale vždy i na p-hodnotu.</div>
 
-<h3>Jak poznat, že je model vhodný?</h3>
+<h3>Jak poznat, jestli je regresní model opravdu vhodný? (3 kontroly)</h3>
 <div class="grid">
-  <div class="card"><b>① Rezidua</b> musí být náhodná a nezávislá, normální s nulovým průměrem a stálým rozptylem (v grafu reziduí nesmí být žádný vzor).</div>
-  <div class="card"><b>② Směrodatná chyba odhadu s<sub>e</sub></b> = √(Σ(yᵢ − y′ᵢ)² / (n − 2)) – čím menší, tím lepší.</div>
-  <div class="card"><b>③ R²</b> = vysvětlená variabilita / celková variabilita – čím vyšší, tím lepší (ale samo o sobě nestačí).</div>
+  <div class="card"><b>① Analýza reziduí</b><br>Chyby modelu eᵢ musí být <b>náhodné, nezávislé, s normálním rozdělením</b> (průměr 0) a stálým rozptylem. Pokud v grafu reziduí vidíme oblouk nebo trychtýř, přímka se pro tato data nehodí.</div>
+  <div class="card"><b>② Směrodatná chyba odhadu (s<sub>e</sub>)</b><br><code>s<sub>e</sub> = √(Σ(yᵢ − y′ᵢ)² / (n − 2))</code>. Říká, o kolik se předpověď typicky splete (v našem příkladu o ±0,89 bodu). Čím <b>menší</b>, tím přesnější model.</div>
+  <div class="card"><b>③ Koeficient determinace (R²)</b><br><code>R² = vysvětlená variabilita / celková variabilita</code> (0 až 1). Čím <b>blíž 1</b>, tím víc dat model vysvětlil (ale samo o sobě bez kontroly reziduí a p-hodnoty nestačí).</div>
 </div>
 <div class="grid">
-<div class="card"><h4>Další typy modelů</h4>
-  Lineární není jediná možnost: <b>exponenciální</b>, <b>logaritmická</b>, <b>polynomická</b> (parabola…): v R např. <code>lm(y ~ poly(x, 2))</code>. Vybírám podle grafu, reziduí, s<sub>e</sub> a R².</div>
-<div class="card"><h4>Vícerozměrná regrese (10.4)</h4>
-  y závisí na více proměnných: <b>y′ = a + b₁x₁ + b₂x₂ + …</b> (pro dvě proměnné rovina). V R <code>lm(y ~ x1 + x2)</code>. Pro srovnání, která proměnná má větší vliv, se používají <b>standardizované regresní koeficienty</b> (jednotky se vyruší).</div>
+<div class="card"><h4>10.3 Nelineární regrese</h4>
+  Ne vždy je vztah přímka – někdy data tvoří oblouk (např. křivka růstu nebo srážky). Pak používáme <b>exponenciální, logaritmický</b> nebo <b>polynomický</b> model (parabola: v R <code>lm(y ~ poly(x, 2))</code>). Vhodný model vybíráme podle grafu, reziduí, nejmenšího s<sub>e</sub> a nejvyššího R².</div>
+<div class="card"><h4>10.4 Vícerozměrná regrese</h4>
+  Když na y působí více příčin najednou – např. teplota vzduchu (y) závisí na <b>nadmořské výšce (x₁)</b> i <b>zeměpisné šířce (x₂)</b>: <b>y′ = a + b₁x₁ + b₂x₂ + …</b> (pro 2 proměnné regresní rovina). V R: <code>lm(y ~ x1 + x2)</code>. Protože x₁ a x₂ mají různé jednotky (metry vs. stupně), pro porovnání, která má větší vliv, používáme <b>standardizované regresní koeficienty</b>.</div>
 </div>
-<div class="box"><b>Korelace × regrese:</b> korelace = „jak silně spolu souvisí“ (symetrické, x a y lze zaměnit). Regrese = „jaký je vzorec“ (x vysvětluje y, nelze zaměnit). R² v jednoduché regresi = r².</div>
-
-<!-- ================= TAHÁK ================= -->
-<h2 class="chap" id="tahak" style="background:#334155">📌 Tahák: nejdůležitější pravidla na jedné stránce</h2>
-<div class="grid">
-<div class="card"><h4>Rozhodnutí</h4>
-  <ul>
-    <li><b>p ≤ 0,05 → zamítám H₀</b></li>
-    <li><b>p &gt; 0,05 → nezamítám H₀</b></li>
-    <li>Shapiro, F-test: chci p &gt; 0,05 (předpoklad splněn)</li>
-    <li>t-test, korelace, regrese: p &lt; 0,05 = nalezen rozdíl / vztah</li>
-  </ul></div>
-<div class="card"><h4>Který t-test?</h4>
-  <ul>
-    <li>F-test p &gt; 0,05 → <b>pro shodné rozptyly</b></li>
-    <li>F-test p ≤ 0,05 → <b>pro neshodné (Welch)</b></li>
-    <li>před × po → <b>párový</b></li>
-    <li>nenormální data → <b>Mann–Whitney / Wilcoxon</b></li>
-  </ul></div>
-<div class="card"><h4>Vzorce k zapamatování</h4>
-  <ul>
-    <li>x̄ = Σx / n, s² = Σ(x−x̄)² / (n−1)</li>
-    <li>z = (x − μ) / σ</li>
-    <li>Binom.: μ = np, σ = √(npq)</li>
-    <li>Poisson: μ = σ² = λ</li>
-    <li>CI: x̄ ± (z nebo t) · s/√n</li>
-    <li>r ∈ ⟨−1; 1⟩, r² = % vysvětleno</li>
-    <li>y′ = a + bx, a = ȳ − b·x̄</li>
-  </ul></div>
-</div>
+<div class="box"><b>Shrnutí: Korelace × Regrese</b> – <b>Korelace</b> = „jak silně spolu souvisí“ (symetrické, x a y lze prohodit). <b>Regrese</b> = „jaký je vzorec pro výpočet y z x“ (x vysvětluje y, prohodit nejdou). V jednoduché regresi platí <code>R² = r²</code>.</div>
 
 <!-- ================= BONUS ================= -->
 <hr class="bonusline">
@@ -1559,10 +1559,10 @@ const T=(x,y,s,anchor='middle',size=12,fill='#334155',w='normal')=>`<text x="${x
 /* ---- korelace ---- */
 (function(){
   const r=rng(7);let b='';
-  [['r ≈ +0,9 (přímá)',1,0.35],['r ≈ 0 (žádná)',0,1],['r ≈ −0,9 (nepřímá)',-1,0.35]].forEach(([t,s,noise],i)=>{
+  [['r ≈ +0,9 (přímá: víc x → víc y)',1,0.35],['r ≈ 0 (žádný vztah)',0,1],['r ≈ −0,9 (nepřímá: víc x → míň y)',-1,0.35]].forEach(([t,s,noise],i)=>{
     const ox=i*190;b+=`<rect x="${ox+10}" y="28" width="170" height="130" fill="#fff" stroke="#cbd5e1"/>`;
     for(let k=0;k<26;k++){const x=r(),y=s===0?r():Math.min(1,Math.max(0,(s>0?x:1-x)+(r()-0.5)*noise));b+=`<circle cx="${(ox+18+x*154).toFixed(1)}" cy="${(150-y*114).toFixed(1)}" r="3" fill="#2563eb"/>`;}
-    b+=T(ox+95,18,t,'middle',11.5,'#0f172a','bold');});
+    b+=T(ox+95,18,t,'middle',10.5,'#0f172a','bold');});
   put('g_corr',570,170,b);
 })();
 
