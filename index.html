@@ -772,104 +772,108 @@ Kdybychom stejným postupem udělali 100 různých výběrů a z každého spoč
 <!-- ================= 7. TESTOVÁNÍ ================= -->
 <h2 class="chap" id="testovani" style="background:#dc2626">7. Testování statistických hypotéz</h2>
 
-<h3>7.1 Princip – 6 kroků</h3>
-<div class="card">
-<ol>
-  <li><b>Formuluji H₀ a H₁.</b>
-    <ul>
-      <li><b>H₀ (nulová hypotéza)</b> = „nic se neděje“: rozdíl neexistuje, závislost neexistuje, data jsou normální, rozptyly jsou shodné.</li>
-      <li><b>H₁ (alternativní hypotéza)</b> = „něco se děje“: rozdíl / závislost existuje. Je to to, co chci prokázat.</li>
-    </ul>
-  </li>
-  <li><b>Zvolím hladinu významnosti α</b> (obvykle <b>0,05</b>).</li>
-  <li><b>Vyberu vhodný test</b> (strom níže).</li>
-  <li><b>Spočítám testovací kritérium</b> (R to udělá za mě).</li>
-  <li><b>Rozhodnu:</b> p-hodnota ≤ α → <b>zamítám H₀</b> (rozdíl je statisticky významný); p-hodnota &gt; α → <b>nezamítám H₀</b> (nemám dost důkazů o rozdílu). Totéž lze rozhodnout porovnáním <b>testovacího kritéria s kritickou hodnotou</b> z tabulek (pro α a stupně volnosti): leží-li kritérium v kritickém oboru (např. |t| je větší než kritická hodnota), zamítám H₀.</li>
-  <li><b>Formuluji závěr slovy</b> (v kontextu zadání).</li>
-</ol>
-<div class="box amber"><b>Dvoustranný × jednostranný:</b> <b>H₁: μ ≠ μ₀</b> (dvoustranný, „liší se“), <b>H₁: μ &gt; μ₀</b> (pravostranný), <b>H₁: μ &lt; μ₀</b> (levostranný). Dvoustranný test používáme, když nás zajímá jakýkoli rozdíl.</div>
+<div class="box"><b>K čemu je testování hypotéz a proč ho děláme?</b><br>
+Představ si, že změříš průměrnou teplotu na dvou stanicích: na jedné vyjde 10,1 °C a na druhé 9,1 °C. Je ten rozdíl 1 °C <b>skutečný</b> (stanice jsou opravdu v jiném klimatu), nebo vznikl jen <b>obyčejnou náhodou</b> tím, jaké roky jsme zrovna vybrali? Testování hypotéz objektivně zváží důkazy v datech a rozhodne, zda můžeme rozdíl považovat za <b>statisticky významný</b>.</div>
+
+<div class="card"><h4>Základní pojmy podle počtu skupin (než začneme)</h4>
+<table>
+  <tr><th>Typ testu</th><th>Co porovnávám</th><th>Příklad</th></tr>
+  <tr><td><b>Jednovýběrový</b></td><td><b>1 skupinu</b> s pevným číslem / normou</td><td>Liší se průměrná váha balíčku od deklarovaných 50 g?</td></tr>
+  <tr><td><b>Dvouvýběrový (nezávislý)</b></td><td><b>2 různé, nezávislé skupiny</b></td><td>Mají studenti ze skupiny A lepší průměr než ze skupiny B?</td></tr>
+  <tr><td><b>Párový (závislý)</b></td><td><b>tutéž skupinu měřenou dvakrát</b> (před × po)</td><td>Změnil se počet živočichů nad a pod výpustí na týchž 10 tocích?</td></tr>
+</table>
 </div>
 
-<div class="card"><h4>💡 Proč se to dělá takhle? Přirovnání k soudu</h4>
-H₀ je „obviněný je nevinný“ a platí, dokud se neprokáže opak. Zamítneme ji jen tehdy, když jsou data (důkazy) tak silná, že by takový výsledek při platnosti H₀ byl velmi nepravděpodobný. Když důkazy nestačí, obviněný je „osvobozen pro nedostatek důkazů“. To ale neznamená, že je prokázána jeho nevina, a proto říkáme <b>nezamítáme H₀</b>, ne „H₀ platí“.<br>
-Hladina α = jak velké riziko omylu (odsoudit nevinného) jsme ochotni snést, obvykle 5 %.
-</div>
-<div class="card"><h4>📝 Celý test krok za krokem (jednovýběrový t-test)</h4>
-Výrobce tvrdí, že balíček váží v průměru 50 g. Zvážíme n = 9 balíčků: x̄ = 52 g, s = 6 g. Liší se skutečný průměr od 50 g? (α = 0,05)
+<h3>7.1 Princip – 6 kroků a rozhodování podle kritické hodnoty</h3>
+<div class="card">
 <ol>
-  <li>H₀: μ = 50 g · H₁: μ ≠ 50 g</li>
-  <li>α = 0,05</li>
-  <li>Test: jednovýběrový t-test (σ neznáme, malý výběr)</li>
-  <li>t = (x̄ − μ₀) / (s/√n) = (52 − 50) / (6/√9) = 2 / 2 = <b>1,0</b>; df = n − 1 = 8</li>
-  <li>Kritická hodnota t₀,₉₇₅;₈ = 2,306. |t| = 1,0 &lt; 2,306 → <b>nezamítáme H₀</b> (stejně vychází p-hodnota ≈ 0,35 &gt; 0,05).</li>
-  <li>Závěr: naměřených 52 g se od deklarovaných 50 g statisticky významně neliší.</li>
+  <li><b>Formuluji nulovou (H₀) a alternativní (H₁) hypotézu.</b>
+    <ul>
+      <li><b>H₀</b> = „nic se neděje“: rozdíl neexistuje, data jsou normální, rozptyly jsou shodné.</li>
+      <li><b>H₁</b> = „něco se děje“: rozdíl / závislost existuje (to, co chceme prokázat).</li>
+    </ul>
+  </li>
+  <li><b>Zvolím hladinu významnosti α</b> (obvykle <b>0,05</b> = 5 % maximální riziko, že uděláme chybu I. druhu).</li>
+  <li><b>Vyberu vhodný test</b> (viz vývojový diagram níže).</li>
+  <li><b>Spočítám hodnotu testovacího kritéria</b> (např. <code>t</code>, <code>F</code>, <code>χ²</code> – v praxi za nás spočítá R).</li>
+  <li><b>Rozhodnu dvěma rovnocennými způsoby:</b>
+    <ul>
+      <li><b>A) Pomocí p-hodnoty (v R a Excelu):</b> <code>p ≤ α</code> → <b>zamítám H₀</b>; <code>p &gt; α</code> → <b>nezamítám H₀</b>.</li>
+      <li><b>B) Pomocí kritické hodnoty (z tabulek pro α a stupně volnosti):</b> kritická hodnota tvoří hranici červeného <b>kritického oboru</b> („zakázaného území“ na okrajích křivky). Spadne-li vypočtené kritérium za tuto hranici (např. <code>|t| &gt; t<sub>krit</sub></code>), jsme v zakázaném území → <b>zamítám H₀</b>. Je-li menší (v zelené oblasti uprostřed) → <b>nezamítám H₀</b>.</li>
+    </ul>
+  </li>
+  <li><b>Formuluji závěr slovy</b> v kontextu zadání.</li>
 </ol>
-<div class="simple"><b>Co to znamená:</b> jmenovatel s/√n = 2 g je „jak moc se průměr běžně kolísá náhodou“. t říká, o kolik takových kolísání se průměr liší od 50. Hodnota t = 1 je málo, kolem 2 a výš už je to podezřelé.</div>
+
+<h4>Dvoustranný × jednostranný test</h4>
+<table>
+  <tr><th>Typ testu</th><th>Zápis H₀ a H₁</th><th>Kdy použít</th><th>Kde je oblast zamítnutí (α = 0,05)</th></tr>
+  <tr><td><b>Dvoustranný</b></td><td>H₀: μ = μ₀<br>H₁: <b>μ ≠ μ₀</b></td><td>zajímá mě <b>jakýkoli rozdíl</b> (větší i menší), nejčastější</td><td>na <b>obou</b> koncích křivky (po α/2 = 2,5 % vlevo i vpravo)</td></tr>
+  <tr><td><b>Jednostranný pravostranný</b></td><td>H₀: μ ≤ μ₀<br>H₁: <b>μ &gt; μ₀</b></td><td>testuji, zda je hodnota <b>výrazně větší</b> (např. překročení limitu)</td><td>jen v <b>pravém</b> ocase (celých 5 %)</td></tr>
+  <tr><td><b>Jednostranný levostranný</b></td><td>H₀: μ ≥ μ₀<br>H₁: <b>μ &lt; μ₀</b></td><td>testuji, zda je hodnota <b>výrazně menší</b></td><td>jen v <b>levém</b> ocase (celých 5 %)</td></tr>
+</table>
+</div>
+
+<div class="card"><h4>💡 Přirovnání k soudu (princip testování hypotéz)</h4>
+<p>Statistický test funguje úplně stejně jako trestní soud:</p>
+<table>
+  <tr><th>Pojem ze statistiky</th><th>Co to znamená u soudu</th></tr>
+  <tr><td><b>H₀ (nulová hypotéza)</b></td><td><b>„Obžalovaný je nevinný“</b> (nekradl). Platí na začátku, dokud se neprokáže opak.</td></tr>
+  <tr><td><b>H₁ (alternativní hypotéza)</b></td><td><b>„Obžalovaný je vinný“</b> (ukradl to).</td></tr>
+  <tr><td><b>Data / testovací statistika</b></td><td>Předložené důkazy (stopy, svědci, kamerový záznam).</td></tr>
+  <tr><td><b>p-hodnota</b></td><td>Pravděpodobnost, že by se tyhle důkazy sešly <b>čistou náhodou, kdyby byl nevinný</b>.</td></tr>
+  <tr><td><b>Zamítáme H₀ (p ≤ 0,05)</b></td><td>Důkazy jsou tak silné, že náhoda je skoro vyloučená → <b>odsoudíme ho</b>.</td></tr>
+  <tr><td><b>Nezamítáme H₀ (p &gt; 0,05)</b></td><td>Důkazy nestačí → <b>osvobozen pro nedostatek důkazů</b>. (Neznamená to, že jsme dokázali jeho nevinu – jen nemáme dost důkazů proti!)</td></tr>
+</table>
+</div>
+
+<div class="card"><h4>📝 Celý test krok za krokem (jednovýběrový t-test)</h4>
+Výrobce tvrdí, že balíček váží v průměru 50 g. Zvážíme <b>1 vzorek</b> o n = 9 balíčcích: x̄ = 52 g, s = 6 g. Liší se skutečný průměr od 50 g? (α = 0,05)
+<ol>
+  <li><b>H₀:</b> μ = 50 g · <b>H₁:</b> μ ≠ 50 g (dvoustranný test – ptáme se jen „liší se?“).</li>
+  <li><b>α = 0,05</b>.</li>
+  <li><b>Test:</b> jednovýběrový t-test (porovnáváme 1 skupinu s normou 50 g, σ populace neznáme, malý výběr).</li>
+  <li><b>Výpočet:</b> <code>t = (x̄ − μ₀) / (s/√n) = (52 − 50) / (6/√9) = 2 / 2 = <b>1,0</b></code>; stupně volnosti df = n − 1 = 8.</li>
+  <li><b>Rozhodnutí:</b>
+    <br>– <i>kritická hodnota</i> z t-tabulek pro α = 0,05 (oboustranně α/2 = 0,025) a df = 8 je <code>t<sub>krit</sub> = 2,306</code>. Protože <code>|1,0| &lt; 2,306</code>, nespadli jsme do kritického oboru → <b>nezamítáme H₀</b>.
+    <br>– <i>p-hodnota</i> z R vychází <code>p = 0,347 &gt; 0,05</code> → stejný závěr: <b>nezamítáme H₀</b>.</li>
+  <li><b>Závěr:</b> naměřených 52 g se od deklarovaných 50 g statisticky významně neliší (rozdíl 2 g mohl vzniknout běžnou náhodou).</li>
+</ol>
 </div>
 
 <h3 id="phodnota">7.2 p-hodnota – co to je a jak ji najít</h3>
 <div class="grid">
 <div class="card">
-  <b>Lidsky:</b> p-hodnota je pravděpodobnost, že bychom naměřili takový (nebo ještě extrémnější) výsledek, <b>kdyby H₀ platila</b>. Když je tahle pravděpodobnost moc malá, nevěříme H₀ a zamítneme ji.
+  <b>Lidsky na příkladu soudu:</b> Představ si, že u obžalovaného se našla ukradená věc, svědek ho viděl na místě a má vzácnou jizvu přesně jako pachatel. <b>p-hodnota</b> je odpověď na otázku: <i>„Jaká je pravděpodobnost, že by se tohle všechno sešlo čistou náhodou, kdyby ten člověk byl nevinný (platila H₀)?“</i>
   <ul>
-    <li><b>p ≤ 0,05</b> → zamítám H₀ (statisticky významné)</li>
-    <li><b>p &gt; 0,05</b> → nezamítám H₀ (nevýznamné)</li>
+    <li><b>p ≤ 0,05</b> (např. p = 0,002 = šance 2 z 1000) → taková náhoda je extrémně nepravděpodobná → <b>zamítám H₀</b> (máme důkaz).</li>
+    <li><b>p &gt; 0,05</b> (např. p = 0,40 = šance 40 %) → podobné důkazy by se náhodou mohly stát docela snadno → <b>nezamítám H₀</b> (nedostatek důkazů).</li>
   </ul>
   <b>Kde ji najdu:</b> v R výstupu na řádku <code>p-value = …</code>. V Excelu u t-testu a F-testu řádek <code>P(T&lt;=t) (2)</code> (oboustranná) nebo <code>(1)</code> (jednostranná).<br>
   V textové interpretaci píšeme <b>„p-hodnota“</b> a stačí napsat, jestli je větší, nebo menší než 0,05.
   <div class="box red"><b>Pozor na obrácení u testů předpokladů:</b> u Shapiro–Wilka a F-testu <b>chceme p &gt; 0,05</b> (data jsou normální, rozptyly jsou shodné = „vše OK“). U t-testu naopak <b>p &lt; 0,05</b> znamená, že jsme rozdíl našli.</div>
-  <div class="box">Nezamítnutí H₀ ≠ důkaz, že platí. Jen „nemáme důkaz proti“.</div>
 </div>
 <div class="card"><div id="g_p"></div><div id="g_rej"></div></div>
 </div>
 
-<h3>7.3 Chyby rozhodování</h3>
+<h3>7.3 Chyby rozhodování (na stejném příkladu soudu)</h3>
 <table>
-  <tr><th></th><th>H₀ ve skutečnosti platí</th><th>H₀ ve skutečnosti neplatí</th></tr>
-  <tr><td><b>Zamítnu H₀</b></td><td style="background:#fee2e2"><b>Chyba I. druhu</b> – „falešný poplach“ (vidím rozdíl, který tam není). Pravděpodobnost = α.</td><td style="background:#dcfce7">✔ správně</td></tr>
-  <tr><td><b>Nezamítnu H₀</b></td><td style="background:#dcfce7">✔ správně</td><td style="background:#fee2e2"><b>Chyba II. druhu</b> – „falešné uklidnění“ (nevidím rozdíl, který tam je).</td></tr>
+  <tr><th></th><th>H₀ platí (obžalovaný je NEVINNÝ)</th><th>H₀ neplatí (obžalovaný je VINNÝ)</th></tr>
+  <tr><td><b>Zamítnu H₀ (odsoudím ho)</b></td><td style="background:#fee2e2"><b>Chyba I. druhu</b> – <b>odsoudíme nevinného!</b> („vidíme vinu, která tam není“). Pravděpodobnost omezujeme volbou α.</td><td style="background:#dcfce7">✔ správně (viník potrestán)</td></tr>
+  <tr><td><b>Nezamítnu H₀ (osvobodím ho)</b></td><td style="background:#dcfce7">✔ správně (nevinný osvobozen)</td><td style="background:#fee2e2"><b>Chyba II. druhu</b> – <b>propustíme skutečného viníka!</b> („přehlédneme vinu, která tam je“).</td></tr>
 </table>
-<small>Snížím-li α (třeba z 0,05 na 0,01), klesne riziko chyby I. druhu, ale roste riziko chyby II. druhu.</small>
-<div class="simple"><b>Přirovnání:</b> požární hlásič. Chyba I. druhu = hlásič spustí poplach, i když nehoří. Chyba II. druhu = hoří, ale hlásič mlčí. Citlivější hlásič (vyšší α) dělá víc falešných poplachů, méně citlivý požár snáz přehlédne.</div>
+<div class="simple"><b>Vztah obou chyb:</b> když jsme u soudu přísnější a snížíme α (třeba z 0,05 na 0,01), klesne riziko, že odsoudíme nevinného (<b>chyba I. druhu klesá</b>), ale zároveň snáz pustíme na svobodu skutečného zloděje pro nedostatek důkazů (<b>chyba II. druhu roste</b>).</div>
 
-<h3>7.4 Který test vybrat? (rozhodovací strom)</h3>
+<h3>7.4 Jak vybrat správný test? (rozhodovací diagram)</h3>
 <div class="card">
-<ul class="tree">
-  <li><span class="q">① Chci porovnat 2 skupiny (průměry / mediány)</span>
-    <ul>
-      <li><span class="q">Jsou data v obou skupinách normální? (<b>Shapiro–Wilk</b>, p &gt; 0,05?)</span>
-        <ul>
-          <li><span class="a">ANO, p &gt; 0,05 → PARAMETRICKÝ test</span>
-            <ul>
-              <li><span class="q">Jsou skupiny nezávislé (různé objekty), nebo párové (před × po na stejných objektech)?</span>
-                <ul>
-                  <li><span class="a">NEZÁVISLÉ</span> <span class="q">Mají shodné rozptyly? (<b>F-test</b>)</span>
-                    <ul>
-                      <li><span class="a">p &gt; 0,05 → rozptyly shodné</span> <span class="r">dvouvýběrový t-test pro shodné rozptyly</span> <code>t.test(x, y, var.equal=TRUE)</code></li>
-                      <li><span class="a">p ≤ 0,05 → rozptyly neshodné</span> <span class="r">t-test pro neshodné rozptyly (Welchův)</span> <code>t.test(x, y, var.equal=FALSE)</code></li>
-                    </ul>
-                  </li>
-                  <li><span class="a">PÁROVÉ</span> <span class="r">párový t-test</span> <code>t.test(x, y, paired=TRUE)</code></li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-          <li><span class="a">NE, p ≤ 0,05 → NEPARAMETRICKÝ test</span>
-            <ul>
-              <li><span class="a">nezávislé skupiny</span> <span class="r">Mann–Whitney U-test</span> <code>wilcox.test(x, y)</code></li>
-              <li><span class="a">párová data (před a po)</span> <span class="r">Wilcoxonův párový test</span> <code>wilcox.test(x, y, paired=TRUE)</code> (příp. znaménkový)</li>
-            </ul>
-          </li>
-        </ul>
-      </li>
-    </ul>
-  </li>
-  <li><span class="q">② Chci ověřit normalitu</span> <span class="r">Shapiro–Wilk</span> <code>shapiro.test(x)</code> (příp. χ², Kolmogorov–Smirnov, Lilliefors, Q–Q graf)</li>
-  <li><span class="q">③ Chci ověřit shodu rozptylů</span> <span class="r">F-test</span> <code>var.test(x, y)</code></li>
-  <li><span class="q">④ Chci zjistit souvislost dvou číselných veličin</span> <span class="r">test významnosti korelace</span> <code>cor.test(x, y)</code> → kap. <a class="ref" href="#korelace">8</a></li>
-  <li><span class="q">⑤ Chci zjistit souvislost dvou kategorií</span> <span class="r">χ² test nezávislosti</span> → <a class="ref" href="#bonus">bonus 10.5</a></li>
-</ul>
-<div class="box"><b>Parametrické × neparametrické:</b> parametrické testují parametry (průměr, rozptyl) a <b>vyžadují normalitu</b> a metrická data; mají větší sílu. Neparametrické nic o rozdělení nepředpokládají, fungují s pořadím (ordinální data, nenormální data), ale mají menší sílu. <b>Nezávislé × párové:</b> nezávislé = dvě různé skupiny; párové = totéž měřeno dvakrát (před a po) nebo stejné objekty.</div>
+<div id="g_flow"></div>
+<div class="grid">
+  <div class="box"><b>Parametrický test (t-test, F-test):</b> testuje parametry (průměr, rozptyl), vyžaduje metrická data a <b>normální rozdělení</b>. Má větší sílu.<br>
+  <i>Příklad:</i> porovnáváme průměrné roční teploty (°C) na dvou stanicích – data jsou metrická a prošla Shapiro–Wilkovým testem (p &gt; 0,05) → použijeme <b>t-test</b>.</div>
+  <div class="box amber"><b>Neparametrický test (Mann–Whitney, Wilcoxon):</b> nic o rozdělení nepředpokládá, počítá jen s pořadím hodnot.<br>
+  <i>Příklad:</i> porovnáváme hodnocení kvality ovzduší (škála 1–5) nebo denní srážky, které jsou silně šikmé a Shapiro–Wilk vyšel p &lt; 0,05 → použijeme <b>Mann–Whitney U-test</b>.</div>
+</div>
+<small>Pozn.: pro souvislost dvou číselných veličin použijeme korelaci (<code>cor.test</code>, <a class="ref" href="#korelace">kap. 8</a>), pro souvislost kategorií χ² test nezávislosti (<a class="ref" href="#bonus">bonus 10.5</a>).</small>
 </div>
 
 <h3>7.5 Přehled testů, které byste měli znát</h3>
@@ -1477,6 +1481,57 @@ const T=(x,y,s,anchor='middle',size=12,fill='#334155',w='normal')=>`<text x="${x
   [[2,'#16a34a'],[5,'#d97706'],[10,'#7c3aed']].forEach(([k,c])=>{b+=curve(c2(k),0.05,20,X,Y,0.1,c);});
   b+=`<line x1="300" y1="150" x2="540" y2="150" stroke="#334155"/>`+T(420,20,'χ² (ν = 2, 5, 10)','middle',12,'#0f172a','bold')+T(420,172,'zelená ν=2, oranžová ν=5, fialová ν=10','middle',9.5);
   put('g_tchi',560,182,b);
+})();
+
+/* ---- rozhodovací diagram testů (kosočtverce) ---- */
+(function(){
+  const D=(cx,cy,w,h,t1,t2)=>{
+    const hw=w/2,hh=h/2;
+    return `<polygon points="${cx},${cy-hh} ${cx+hw},${cy} ${cx},${cy+hh} ${cx-hw},${cy}" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>`+
+      T(cx,t2?cy-3:cy+4,t1,'middle',10.5,'#0f172a','bold')+(t2?T(cx,cy+11,t2,'middle',9.5,'#334155'):'');
+  };
+  const B=(x,y,w,h,t1,t2,bg='#dcfce7',bd='#16a34a')=>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${bg}" stroke="${bd}" stroke-width="2"/>`+
+    T(x+w/2,t2?y+h/2-2:y+h/2+4,t1,'middle',10.5,'#0f172a','bold')+(t2?T(x+w/2,y+h/2+12,t2,'middle',9.5,'#334155'):'');
+  const L=(x1,y1,x2,y2,lbl,lx,ly,col='#334155')=>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>`+
+    (lbl?T(lx,ly,lbl,'middle',9.5,col,'bold'):'');
+  const P=(pts,lbl,lx,ly,col='#334155')=>
+    `<polyline points="${pts}" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>`+
+    (lbl?T(lx,ly,lbl,'middle',9.5,col,'bold'):'');
+
+  let b=`<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#64748b"/></marker></defs>`;
+  // Start
+  b+=B(220,10,200,32,'Mám data (průměry / rozptyly)',null,'#f1f5f9','#475569');
+  b+=L(320,42,320,62);
+  // 1. Kosočtverec: Normalita
+  b+=D(320,92,210,58,'Jsou data normální?','(Shapiro–Wilk test)');
+  // Levá větev: NE (neparametrické)
+  b+=P('215,92 115,92 115,127','NE (p ≤ 0,05)',165,84,'#dc2626');
+  b+=D(115,155,155,54,'Párová, nebo','nezávislá?');
+  b+=L(70,182,70,222,'nezávislá',42,205,'#dc2626');
+  b+=B(5,224,132,44,'Mann–Whitney U','wilcox.test(x, y)','#fee2e2','#dc2626');
+  b+=L(160,182,195,222,'párová',196,205,'#dc2626');
+  b+=B(145,224,132,44,'Wilcoxon párový','wilcox.test(paired=T)','#fee2e2','#dc2626');
+  // Pravá větev: ANO (parametrické)
+  b+=P('425,92 520,92 520,121','ANO (p > 0,05)',472,84,'#16a34a');
+  b+=D(520,152,180,58,'Kolik skupin','a jakých?');
+  // 1 skupina
+  b+=P('430,152 350,152 350,174','1 vs. norma',388,144,'#2563eb');
+  b+=B(285,176,130,42,'Jednovýběrový t','(u n > 30 Z-test)');
+  // 2 párové
+  b+=P('610,152 645,152 645,174','párové',634,144,'#2563eb');
+  b+=B(582,176,126,42,'Párový t-test','t.test(paired=TRUE)');
+  // 2 nezávislé -> F-test
+  b+=L(520,181,520,218,'2 nezávislé',556,202,'#2563eb');
+  b+=D(520,250,190,60,'F-test shody rozptylů','var.test(x, y)');
+  b+=P('425,250 365,250 365,294','p > 0,05 (shodné)',390,242,'#16a34a');
+  b+=B(280,296,170,46,'t-test pro shodné rozptyly','t.test(x, y, var.equal=T)');
+  b+=P('615,250 645,250 645,294','p ≤ 0,05',634,242,'#dc2626');
+  b+=B(555,296,170,46,'Welchův t-test (neshodné)','t.test(x, y, var.equal=F)','#fef3c7','#d97706');
+
+  const el=$('g_flow');
+  if(el) el.innerHTML=`<svg class="plot wide" viewBox="0 0 735 355" role="img">${b}</svg>`;
 })();
 
 /* ---- p-hodnota osa ---- */
