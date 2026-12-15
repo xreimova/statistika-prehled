@@ -167,14 +167,14 @@ details.more>summary{background:#e0f2fe;color:#075985}
     <ul class="tree">
       <li><span class="q">Znak je…</span>
         <ul>
-          <li><span class="a">kvalitativní (slovní)</span> alternativní (2 varianty: ano/ne) nebo množný (víc variant)</li>
+          <li><span class="a">kvalitativní (slovní)</span> <b>alternativní</b> (jen 2 varianty: zaměstnaný/nezaměstnaný, ano/ne) nebo <b>množný</b> (3+ variant: kategorie land use, typ dopravy)</li>
           <li><span class="a">kvantitativní (číselný)</span> <b>diskrétní</b> nebo <b>spojitý</b></li>
         </ul>
       </li>
     </ul>
     <table>
-      <tr><th>Diskrétní data</th><th>Spojitá data</th></tr>
-      <tr><td><b>Počty</b> – jen oddělené hodnoty (obvykle celá čísla: 0, 1, 2…; mezi 2 a 3 nic není).<br><small>Př.: počet bouřek za měsíc, počet dětí, počet aut.</small></td><td><b>Měření</b> – libovolná hodnota na plynulé ose (včetně desetinných čísel).<br><small>Př.: teplota 12,37 °C, délka řeky, srážky v mm.</small></td></tr>
+      <tr><th>Diskrétní data</th><th>Spojitá data (včetně indexů a měr!)</th></tr>
+      <tr><td><b>Počty a oddělené kategorie</b> – mezi dvěma sousedními hodnotami nic není.<br><small>Př.: počet suchých měsíců, četnost srážkových období, věkové kategorie, tahání karet, počet dětí.</small></td><td><b>Měření a podíly (indexy, míry)</b> – libovolná desetinná hodnota v intervalu.<br><small>Př.: teplota vzduchu, průtok, rychlost větru, vlhkost, <b>průměrný věk</b>, <b>hrubá míra úmrtnosti</b>, <b>index stáří</b> (počet seniorů 65+ na 100 dětí 0–14 let → může vyjít např. 124,73).</small></td></tr>
     </table>
   </div>
 </div>
@@ -249,6 +249,17 @@ details.more>summary{background:#e0f2fe;color:#075985}
 </table>
 <div class="simple"><b>Jak tabulku číst:</b> 10 studentů (50 %) dostalo dvojku. Kumulovaná četnost N₂ = 14 (70 %) hned říká, že 14 z 20 studentů mělo známku <b>2 nebo lepší</b>.</div>
 
+<h4>📊 Jaké grafy se hodí k četnostem?</h4>
+<div id="g_freq_charts"></div>
+<table>
+  <tr><th>Typ dat a četností</th><th>Vhodný graf</th><th>Kdy a proč ho použít</th></tr>
+  <tr><td><b>Kategorická / diskrétní data</b><br>(absolutní <b>nᵢ</b> i relativní <b>fᵢ</b>)</td><td><b>Sloupcový / pruhový graf</b></td><td>Nejpřehlednější – mezi sloupci jsou <b>mezery</b> (kategorie jsou oddělené). Výška sloupce = četnost nᵢ nebo fᵢ.</td></tr>
+  <tr><td><b>Relativní četnosti (fᵢ)</b><br>u 2–5 kategorií</td><td><b>Výsečový (koláčový) graf</b></td><td>Ukazuje podíly na celku (součet = 100 %). <b>Nehodí se</b> pro absolutní četnosti bez celku ani pro moc kategorií.</td></tr>
+  <tr><td><b>Spojitá / intervalová data</b><br>(četnosti <b>nᵢ, fᵢ</b> v přihrádkách)</td><td><b>Histogram</b> nebo <b>polygon četností</b></td><td>V histogramu se sloupce <b>dotýkají bez mezer</b> (data na sebe navazují). <b>Polygon četností</b> je lomená čára spojující středy horních hran sloupců.</td></tr>
+  <tr><td><b>Kumulované četnosti (Nᵢ, Fᵢ)</b><br>(postupné součty)</td><td><b>Křivka kumulovaných četností</b><br>(součtová čára / ogiva)</td><td>Vždy <b>neklesající</b> (stoupá až ke 100 % nebo n). Skvěle se z ní odečítá <b>medián (50 %)</b> a kvartily (25 %, 75 %).</td></tr>
+</table>
+<div class="box"><b>⚠️ Pozor na jednotky četností:</b> <b>absolutní</b> i <b>kumulovaná absolutní</b> četnost se vždy vyjadřuje <b>v počtu případů</b> (nikdy ne v Kč ani v °C!). <b>Relativní</b> i <b>kumulovaná relativní</b> četnost se vyjadřuje <b>v procentech (%)</b> nebo <b>desetinným číslem</b> (0 až 1).</div>
+
 <h4>💡 Co je počet intervalů (Sturgesovo pravidlo) a k čemu se vůbec používá?</h4>
 <p>Když máš spojitá data (třeba 100 denních teplot: <i>11,2 °C; 11,7 °C; 12,1 °C…</i>), skoro každé číslo je tam jen jednou – tabulka četností ani histogram by nedávaly smysl. Proto data rozdělíš do <b>přihrádek (intervalů)</b>, třeba 10–12 °C, 12–14 °C… Kdyby přihrádek bylo moc málo (třeba 2), nepoznáš tvar dat; kdyby jich bylo moc (třeba 50), většina bude prázdná. <b>Sturgesovo pravidlo</b> jen doporučí rozumný počet přihrádek pro histogram:</p>
 <div class="f">m = 1 + 3,3 · log₁₀(n) <small>např. n = 100 → 1 + 3,3·2 ≈ 8 intervalů (v praxi se bere zhruba 5 až 20)</small></div>
@@ -296,6 +307,11 @@ details.more>summary{background:#e0f2fe;color:#075985}
     <tr><td><b>Percentily</b></td><td>na <b>100</b> setin</td><td>x̃<sub>1</sub>, x̃<sub>2</sub>, …, x̃<sub>99</sub></td><td>po 1 % (např. „90. percentil“ = 90 % hodnot je pod ním)</td></tr>
   </table>
   <div class="simple"><b>Jak si to zapamatovat:</b> <b>kvantil</b> = jakákoli <i>kvantita (%)</i>; <b>kvartil</b> = <i>kvarta / čtvrtina</i> (4 díly). Medián je zároveň 2. kvartil i 50. percentil.</div>
+</div>
+
+<div class="card"><h4>Modus (x̂) – nejčetnější hodnota</h4>
+  <p><b>Co to je:</b> hodnota znaku, která se v souboru vyskytuje <b>nejčastěji</b> (u intervalových dat interval s nejvyšší četností / vrchol histogramu).</p>
+  <div class="simple"><b>Vhodnost použití:</b> <b>jediná</b> charakteristika úrovně, kterou můžeme určit i pro <b>nominální data</b> (např. nejčastější typ půdy nebo převládající druh stromu). Pozor: soubor může mít i více modů (<i>bimodální</i> rozdělení – dva vrcholy) nebo žádný (když se každá hodnota vyskytuje stejněkrát).</div>
 </div>
 
 <div class="card"><h4>💡 Proč existují dva středy? Příklad s odlehlou hodnotou</h4>
@@ -372,22 +388,28 @@ Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
     <li><b>Směrodatná odchylka:</b> odmocním výběrový rozptyl → <code>s = √2,5 ≈ <b>1,58 °C</b></code> (teploty se typicky liší od průměru asi o 1,6 °C).</li>
     <li><b>Variační koeficient:</b> <code>v = (1,58 / 6) · 100 ≈ <b>26,3 %</b></code>.</li>
   </ol>
+  <div class="box"><b>⚠️ Jednotky charakteristik (častý chyták!):</b>
+    <b>Rozptyl (s²)</b> = <b>kvadrát jednotky</b> (např. °C², kvadrát hPa) · <b>Směrodatná odchylka (s)</b> = <b>původní jednotka</b> (°C, hPa) · <b>Variační koeficient (v)</b> = <b>v %</b> (relativní míra proměnlivosti!) · <b>Šikmost (α) a špičatost (ε)</b> = <b>bezrozměrná veličina</b> (nemají jednotku).<br>
+    <small><i>Tip:</i> <b>Variační rozpětí (R)</b> je jediná z běžných měr variability, která <b>NENÍ</b> založena na všech hodnotách souboru (bere jen min a max).</small>
+  </div>
 </div>
 
 <h3>2.4 Míry tvaru rozdělení – šikmost a špičatost</h3>
 <div class="grid">
 <div class="card"><h4>Šikmost – koeficient asymetrie (α)</h4>
   <div class="f">α = <span class="fr"><i>Σ (xᵢ − x̄)³</i><i>n · s³</i></span></div>
-  <p><b>Co mi říká o datech:</b> jestli jsou hodnoty rozložené souměrně kolem středu, nebo jestli na jedné straně „trčí“ dlouhý ocas odlehlých hodnot.</p>
+  <p><b>Co mi říká o datech:</b> jestli jsou hodnoty rozložené souměrně kolem středu, nebo jestli je vrchol posunutý k jedné straně a na druhé „trčí“ dlouhý ocas.</p>
+  <div class="box amber"><b>⚠️ POZOR na směry „doleva / doprava“ v naší výuce (MUNI):</b><br>
+  Směr sešikmení se v českých přednáškách pojmenovává podle toho, <b>kam je posunutý VRCHOL (hrb)</b> křivky (nikoli ocas)!
   <ul>
-    <li><b>α = 0 (souměrné):</b> levá i pravá půlka jsou zrcadlově stejné → <code>průměr = medián = modus</code>.</li>
-    <li><b>α &gt; 0 (kladná, pravý ocas):</b> většina hodnot je nízká, ale občas se objeví velké extrémy doprava (např. srážky – většinou málo, občas liják; nebo příjmy). Extrémy „táhnou“ průměr doprava → <code>modus &lt; medián &lt; průměr</code>.</li>
-    <li><b>α &lt; 0 (záporná, levý ocas):</b> většina hodnot je vysoká, ale pár extrémů je nízko vlevo (např. lehký test – skoro všichni mají přes 80 bodů, pár lidí 10). Extrémy táhnou průměr doleva → <code>průměr &lt; medián &lt; modus</code>.</li>
+    <li><b>α = 0 (nesymetrické není = souměrné):</b> <code>průměr = medián = modus</code>.</li>
+    <li><b>Sešikmeno DOLEVA (α &gt; 0, vrchol vlevo, ocas vpravo):</b> např. srážky, lognormální rozdělení. Extrémy vpravo táhnou průměr doprava → <code>modus &lt; medián &lt; průměr</code>.</li>
+    <li><b>Sešikmeno DOPRAVA (α &lt; 0, vrchol vpravo, ocas vlevo):</b> např. lehký test. Extrémy vlevo táhnou průměr doleva → <code>průměr &lt; medián &lt; modus</code>.</li>
   </ul>
-  <div class="simple"><b>🧠 Jak si to zapamatovat i za půl roku:</b> dívej se na <b>OCAS</b> (kam ukazuje špička chvostu na číselné ose)!<br>
-  • Ocas míří doprava do <b>plusu (+)</b> → <b>α &gt; 0</b> (a průměr jde za ocasem úplně doprava).<br>
-  • Ocas míří doleva do <b>minusu (−)</b> → <b>α &lt; 0</b> (a průměr jde za ocasem úplně doleva).<br>
-  <small>*(Pozor na češtinu v některých materiálech: někde se podle polohy vrcholu říká „zešikmené doleva“ pro α &gt; 0. Vždycky se řiď směrem ocasu a znaménkem α!)*</small></div>
+  </div>
+  <div class="simple"><b>🧠 Jak si to zapamatovat na první pohled:</b><br>
+  • <b>Vrchol vlevo</b> = <b>sešikmeno doleva</b> (ocas jde doprava do +, proto <b>α &gt; 0</b>; pořadí zleva: <i>modus – medián – průměr</i>).<br>
+  • <b>Vrchol vpravo</b> = <b>sešikmeno doprava</b> (ocas jde doleva do −, proto <b>α &lt; 0</b>; pořadí zleva: <i>průměr – medián – modus</i>).</div>
 </div>
 <div class="card"><h4>Špičatost – koeficient špičatosti / exces (ε)</h4>
   <div class="f">ε = <span class="fr"><i>Σ (xᵢ − x̄)⁴</i><i>n · s⁴</i></span> − 3</div>
@@ -408,71 +430,108 @@ Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
 
 <!-- ================= 3. EDA ================= -->
 <h2 class="chap" id="eda" style="background:#0891b2">3. Průzkumová analýza dat (EDA) a grafy</h2>
-<div class="box"><b>EDA = Exploratory Data Analysis</b> (průzkumová / explorační analýza dat) – tedy <b>podívat se na data očima dřív, než pustíš testy</b> („garbage in, garbage out“). Probíhá ve <b>3 krocích</b>:<br>
-<b>Krok 1:</b> Zkoumání zvláštností dat (chyby, extrémy, boxplot) → <b>Krok 2:</b> Ověření předpokladů (hlavně normalita – histogram, Q–Q graf) → <b>Krok 3:</b> Transformace a standardizace, když data nesplňují předpoklady.</div>
+<div class="box"><b>EDA = Exploratory Data Analysis</b> (průzkumová / explorační analýza dat) – tedy <b>podívat se na data očima dřív, než pustíš testy</b> („garbage in, garbage out“).<br>
+<b>Co EDA zahrnuje:</b> ① <b>logickou kontrolu dat</b> (překlepy, chyby), ② <b>posouzení přítomnosti odlehlých hodnot</b> (boxplot), ③ <b>výpočet charakteristik úrovně</b> (a variability), ④ <b>grafické znázornění jevů</b> (histogram, boxplot, Q–Q graf). <i>(Naopak předpověď budoucích hodnot, intervaly spolehlivosti ani testování hypotéz do EDA nepatří – to je až induktivní statistika!)</i></div>
 
-<h3>3.1 Základní typy grafů – kdy který použít</h3>
+<h3>3.1 Základní typy grafů, ideografické prostředky a statistická tabulka</h3>
 <div class="card">
 <div id="g_charts"></div>
 <table>
   <tr><th>Graf</th><th>Pro jaká data</th><th>Kdy a proč ho použít</th></tr>
-  <tr><td><b>Histogram</b></td><td>1 <b>spojitá</b> proměnná rozdělená do intervalů</td><td>Ukáže <b>tvar rozdělení</b> (zvon, šikmost), shluky, mezery i extrémy. Sloupce se dotýkají, protože na ose x na sebe intervaly plynule navazují.</td></tr>
-  <tr><td><b>Sloupkový graf</b></td><td>1 <b>kategoriální</b> nebo diskrétní proměnná</td><td>Porovnání počtů/hodnot mezi oddělenými kategoriemi (kraje, typy půdy). Sloupce mají mezi sebou mezery.</td></tr>
+  <tr><td><b>Histogram</b></td><td>1 <b>spojitá</b> proměnná rozdělená do intervalů</td><td>Ukáže <b>tvar rozdělení</b> (zvon, šikmost), shluky, mezery i extrémy. Sloupce se dotýkají bez mezer.</td></tr>
+  <tr><td><b>Sloupkový graf</b></td><td>1 <b>kategoriální</b> nebo diskrétní proměnná</td><td>Porovnání počtů/hodnot mezi oddělenými kategoriemi (kraje, měsíce). Sloupce mají mezi sebou mezery.</td></tr>
+  <tr><td><b>Výsečový (koláčový)</b></td><td><b>Relativní četnosti</b> (2–5 kategorií = 100 %)</td><td>Ukazuje podíl částí na celku (např. struktura vzdělání nebo využití půdy).</td></tr>
   <tr><td><b>Spojnicový graf</b></td><td>změna v <b>čase</b> (časová řada)</td><td>Sledování trendu a vývoje (např. průměrná teplota po měsících/letech).</td></tr>
-  <tr><td><b>Bodový graf (scatter)</b></td><td><b>2 číselné</b> proměnné</td><td>Zjištění, jestli mezi x a y existuje vztah (korelace, regrese) a jaký má tvar.</td></tr>
+  <tr><td><b>Bodový graf (scatter)</b></td><td><b>2 číselné</b> proměnné (x a y)</td><td>Zjištění, jestli mezi x a y existuje vztah (korelace, regrese) a jaký má tvar.</td></tr>
+  <tr><td><b>Ternární graf</b></td><td><b>3 složky</b>, jejichž součet je vždy <b>100 %</b></td><td>Trojúhelníkový graf (ose %A, %B, %C) – v geografii typicky složení půdy (písek / prach / jíl) nebo struktura ekonomiky.</td></tr>
 </table>
-<small>Další grafy v geografii: <b>polygon četností</b> (čára spojující středy intervalů), <b>součtová čára</b> (kumulativní křivka pro odečítání kvantilů), strom života (věková pyramida), klimadiagram, větrná růžice, ternární graf, kartogram × kartodiagram.</small>
+<div class="simple"><b>💡 Co jsou ideografické prostředky?</b> Obrázkové symboly / piktogramy (ikona stromu, domečku, panáčka, značky v grafech či mapách). Mají význam <b>KVALITATIVNÍ</b> (vyjadřují druh/povahu jevu a usnadňují orientaci), <b>nikoli kvantitativní</b> (nečtou se z nich přesná čísla).</div>
+
+<h4>📋 Co musí obsahovat správná statistická tabulka (kompletní ukázka)</h4>
+<div style="border:2px dashed #94a3b8;border-radius:10px;padding:12px 14px;background:#f8fafc;margin:8px 0">
+  <div style="font-weight:700;color:#0f172a;margin-bottom:6px">
+    <span style="background:#dbeafe;padding:1px 5px;border-radius:4px">① Tab. 1</span>
+    <span style="background:#dcfce7;padding:1px 5px;border-radius:4px">② Průměrné měsíční teploty vzduchu v Brně</span>
+    <span style="background:#fef3c7;padding:1px 5px;border-radius:4px">③ v letech 2021–2023</span>
+    <span style="background:#fce7f3;padding:1px 5px;border-radius:4px">④ [°C]</span>
+  </div>
+  <table style="margin:6px 0">
+    <tr><th>Stanice / rok</th><th>Leden [°C]</th><th>Červenec [°C]</th><th>Roční průměr [°C]</th></tr>
+    <tr><td>Brno-Tuřany (2021)</td><td>−0,8</td><td>21,1</td><td>9,6</td></tr>
+    <tr><td>Brno-Tuřany (2022)</td><td>0,9</td><td>20,6</td><td>10,4</td></tr>
+    <tr><td>Brno-Tuřany (2023)</td><td>2,1</td><td>21,8</td><td>10,9</td></tr>
+  </table>
+  <div style="font-size:12.5px;color:#475569">
+    <span style="background:#ede9fe;padding:1px 5px;border-radius:4px">⑤ Poznámka: průměry spočteny z termínových měření v 7, 14 a 21 h.</span>
+    &nbsp;<span style="background:#e0f2fe;padding:1px 5px;border-radius:4px">⑥ Zdroj dat: ČHMÚ (2024).</span>
+  </div>
+</div>
+<small><b>Povinné náležitosti tabulky:</b> ① <b>označení tabulky</b> (např. „Tab. 1“), ② <b>výstižný a úplný název</b> (ne osekaný!), ③ <b>časové a prostorové určení</b> (rok/období, území), ④ <b>jednotky měření</b>, <b>přesné číselné údaje</b>, ⑤ <b>poznámky nebo vysvětlivky</b> (k metodice), ⑥ <b>zdroj dat</b>. <i>(Barevné pozadí ani zvýraznění náležitostí není!)</i></small>
 </div>
 
-<h3>Krok 1 EDA: Zkoumání zvláštností dat – krabičkový graf (boxplot)</h3>
+<h3>Krok 1 EDA: Krabičkový graf (boxplot) – přesné značení A–H</h3>
 <div class="card">
-  <p>Nejprve kontrolujeme, jestli v datech nejsou překlepy, chybějící hodnoty, šikmost nebo extrémy. Hlavním nástrojem je <b>krabičkový graf (boxplot, „graf pěti čísel“)</b>, který na jednom obrázku ukáže úroveň, variabilitu, šikmost i odlehlé hodnoty – a skvěle porovnává více skupin vedle sebe.</p>
+  <p>Hlavním nástrojem pro rychlý přehled o úrovni, variabilitě, šikmosti i extrémech je <b>krabičkový graf (boxplot)</b>. Pozor na přesný rozdíl mezi <b>A, G a F</b> (častý chyták v testech!):</p>
   <div id="g_box"></div>
-  <ul>
-    <li><b>Krabice (modrá):</b> sahá od Q₁ (25 %) po Q₃ (75 %), obsahuje prostředních 50 % dat. Její <b>šířka</b> je <a class="ref" href="#iqr">IQR (mezikvartilové rozpětí)</a> – čím širší krabice, tím větší variabilita.</li>
-    <li><b>Červená čára uvnitř:</b> <b>medián</b> (prostředek dat). Je-li uprostřed krabice, data jsou souměrná.</li>
-    <li><b>Svorky („fousky“):</b> ukazují <b>minimum a maximum běžných dat</b> (nejnižší a nejvyšší hodnotu, která ještě není odlehlá). Maximální dosah svorek je <code>Q₁ − 1,5·IQR</code> a <code>Q₃ + 1,5·IQR</code>.</li>
-    <li><b>Kolečka za svorkami:</b> <b>odlehlé hodnoty (outliers)</b> – skutečné absolutní minimum a maximum souboru, které už leží za hranicí 1,5·IQR a zaslouží kontrolu (chyba měření, nebo reálný extrém?).</li>
-  </ul>
-  <div class="simple"><b>Jak číst na první pohled:</b> medián uprostřed krabice + stejně dlouhé svorky = souměrná data. Medián posunutý doleva + dlouhá pravá svorka = pravostranně zešikmená data (např. srážky).</div>
+  <table>
+    <tr><th>Písmeno</th><th>Přesný název v testech</th><th>Jak si to nesplést</th></tr>
+    <tr><td><b>F</b></td><td><b>Maximální hodnota v datech (extrém)</b></td><td>Úplně <b>nejvyšší tečka</b> nahoře – absolutní maximum celého souboru!</td></tr>
+    <tr><td><b>G</b></td><td><b>Odlehlé hodnoty (outliers)</b></td><td>Skupina teček za horním fousem (nad Q₃ + 1,5·IQR), které jsou „mimo běžná data“.</td></tr>
+    <tr><td><b>A</b></td><td><b>Horní fous (neextrémní maximum)</b></td><td>Nejvyšší <i>běžná</i> hodnota, která ještě není odlehlá (max. dosah Q₃ + 1,5·IQR).</td></tr>
+    <tr><td><b>B</b></td><td><b>Horní kvartil (Q₃)</b></td><td>Horní hrana krabice (75 % dat je pod ní, 25 % nad ní).</td></tr>
+    <tr><td><b>C</b></td><td><b>Medián (Q₂)</b></td><td>Čára uvnitř krabice (50 % dat pod ní, 50 % nad ní).</td></tr>
+    <tr><td><b>D</b></td><td><b>Dolní kvartil (Q₁)</b></td><td>Dolní hrana krabice (25 % dat je pod ní, 75 % nad ní). <b>Rozdíl B − D = <a class="ref" href="#iqr">mezikvartilové rozpětí (IQR)</a>!</b></td></tr>
+    <tr><td><b>E</b></td><td><b>Dolní fous (neextrémní minimum)</b></td><td>Nejnižší <i>běžná</i> hodnota (min. dosah Q₁ − 1,5·IQR).</td></tr>
+    <tr><td><b>H</b></td><td><b>Minimální hodnota v datech (extrém)</b></td><td>Úplně <b>nejnižší tečka</b> dole – absolutní minimum celého souboru!</td></tr>
+  </table>
+  <div class="simple"><b>🧠 Jak si nesplést F, G a A:</b> jdi od krabice <b>nahoru</b>: <b>A</b> = konec čáry (běžné max) → <b>G</b> = tečky nad čárou (odlehlé hodnoty) → <b>F</b> = úplně poslední strop (<b>F</b>iniš = absolutní maximum!). Totéž dole: <b>E</b> = konec čáry → <b>H</b> = absolutní minimum.</div>
 </div>
 
-<h3>Krok 2 EDA: Ověření předpokladů (normalita) – Histogram a Q–Q graf</h3>
+<h3>Krok 2 EDA: Interpretace histogramu a ověření normality (Q–Q graf)</h3>
 <div class="card">
-  <p>Většina klasických testů (t-test, F-test, Pearsonova korelace) vyžaduje, aby data měla přibližně <b>normální rozdělení</b>. Než pustíme test (např. Shapiro–Wilk), podíváme se na data graficky:</p>
+  <p><b>Jak správně interpretovat histogram (co z něj vyčteš na první pohled):</b></p>
+  <ol>
+    <li><b>Poloha středu (vrcholu):</b> kolem jakých hodnot se data nejvíc soustředí (modus / typická hodnota).</li>
+    <li><b>Šířka (variabilita):</b> jsou sloupce namačkané úzce u sebe (malá variabilita), nebo roztažené do šířky (velká variabilita)?</li>
+    <li><b>Symetrie vs. šikmost:</b> je kopec souměrný (zvon), nebo je vrchol posunutý doleva/doprava s dlouhým ocasem?</li>
+    <li><b>Počet vrcholů:</b> 1 vrchol (<i>unimodální</i> – jednolitý soubor) vs. 2 vrcholy (<i>bimodální</i> – v datech jsou pravděpodobně smíchané 2 různé skupiny, např. léto a zima!).</li>
+    <li><b>Mezery a odlehlé hodnoty:</b> osamělý sloupec daleko od ostatních upozorňuje na extrém nebo chybu měření.</li>
+  </ol>
+  <p><b>Q–Q graf (Quantile–Quantile plot)</b> pak ukáže, jestli můžeme data považovat za <b>normální</b> (což vyžadují parametrické testy jako t-test či F-test):</p>
   <ul>
-    <li><b>Histogram:</b> díváme se, jestli sloupce připomínají symetrický zvon bez děr a bez dvou oddělených vrcholů.</li>
-    <li><b>Q–Q graf (Quantile–Quantile plot = kvantil–kvantilový graf):</b> konkrétní diagnostický graf, který porovnává naše data s ideálním normálním rozdělením.
-      <ul>
-        <li><b>Červená přímka</b> = ideální předpoklad (tak by data vypadala, kdyby byla přesně normální).</li>
-        <li><b>Modré body</b> = naše skutečná naměřená data (seřazená od nejmenšího po největší, vynesená proti teoretickým kvantilům normálního rozdělení).</li>
-        <li><b>Jak se rozhodnout:</b> body leží blízko červené přímky → <b>data jsou normální</b>. Body se od přímky ohýbají do oblouku nebo do tvaru „S“ → <b>data nejsou normální</b> (jsou šikmá nebo mají extrémní konce).</li>
-      </ul>
-    </li>
+    <li><b>Červená přímka</b> = ideální předpoklad normálního rozdělení; <b>modré body</b> = naše naměřená data.</li>
+    <li><b>Rozhodnutí:</b> body drží blízko přímky → <b>data jsou normální</b>. Body se ohýbají do oblouku nebo tvaru „S“ → <b>data nejsou normální</b>.</li>
   </ul>
   <div id="g_qq"></div>
 </div>
 
-<h3>Krok 3 EDA: Transformace a standardizace dat</h3>
+<h3>Krok 3 EDA: Transformace vs. Standardizace dat (konec guláše!)</h3>
 <div class="card">
-  <h4>Transformace – když data nesplňují předpoklad normálního rozdělení</h4>
-  <p>Pokud v Kroku 2 zjistíme, že data <b>nejsou normální</b> (např. jsou silně zešikmená doprava – typicky srážky, průtoky nebo příjmy) a chceme přesto použít parametrický test, můžeme všechna čísla přepočítat matematickou funkcí, tzv. <b>transformací</b>.</p>
-  <div class="simple"><b>Jednoduše na příkladu logaritmu <code>ln(x)</code>:</b> logaritmus „stlačí“ velká čísla mnohem víc než malá (např. rozdíl mezi 10 a 100 je po zlogaritmování stejný jako mezi 1 a 10). Tím se dlouhý pravý ocas zkrátí a z šikmého kopce se stane symetrický zvon, na který už můžeme pustit parametrické testy.</div>
-  <div id="g_trans"></div>
-  <small>Další možnosti: odmocnina <code>√x</code> (mírnější zešikmení), nebo <b>pořadová transformace</b> (místo transformace rovnou přejdeme na neparametrický test).</small>
+  <div class="box amber"><b>⚡ Rozdíl jednou provždy:</b><br>
+  • <b>TRANSFORMACE</b> (<code>ln(x)</code>, <code>√x</code>) = <b>MĚNÍ TVAR</b> rozdělení! Děláš ji, když data <b>NEJSOU normální</b> (jsou šikmá) a chceš je narovnat do symetrického zvonu.<br>
+  • <b>STANDARDIZACE</b> (<code>z = (x − x̄) / s</code>) = <b>NEMĚNÍ TVAR</b> rozdělení! Jen posune průměr na <b>0</b> a směrodatnou odchylku na <b>1</b> (změní měřítko/jednotky).<br>
+  <b>Kdy tedy děláš co?</b><br>
+  1) Chceš jen <b>porovnat dvě veličiny v různých jednotkách</b> (např. teplotu v °C a srážky v mm)? → Můžeš <b>standardizovat kdykoli</b>, i když data normální nejsou!<br>
+  2) Chceš <b>počítat pravděpodobnosti z tabulek normálního rozdělení</b> (nebo použít parametrický test)? → Data musí být <b>normální</b>: pokud nejsou, nejdřív je <b>transformuješ</b> (narovnáš), a až jsou normální (přirozeně nebo po transformaci), můžeš je pro tabulky <b>standardizovat</b> na N(0, 1).</div>
 
-  <h4>Standardizace dat (z-skóre)</h4>
-  <p>Není od šikmosti (tvar křivky nemění!), ale slouží k <b>převedení různých veličin na stejnou stupnici</b> (průměr = 0, směrodatná odchylka = 1):</p>
-  <div class="f">z = <span class="fr"><i>x − x̄</i><i>s</i></span></div>
-  <div class="simple"><b>Jednoduše:</b> „o kolik směrodatných odchylek je hodnota nad nebo pod průměrem.“</div>
-  <div class="box"><b>📝 Příklad:</b> Anna získala 80 bodů v testu s průměrem 70 a s = 10 → z = (80 − 70)/10 = <b>1</b>. Bára získala 60 bodů v jiném testu s průměrem 45 a s = 5 → z = (60 − 45)/5 = <b>3</b>. Bára je ve své skupině relativně lepší (3 směrodatné odchylky nad průměrem proti 1), i když má méně bodů.</div>
+  <h4>1. Transformace – narovnání šikmých dat</h4>
+  <div class="simple"><b>Příklad logaritmu <code>ln(x)</code>:</b> logaritmus „stlačí“ velká čísla víc než malá (rozdíl mezi 10 a 100 je stejný jako mezi 1 a 10). Tím zkrátí dlouhý ocas a z šikmého kopce udělá zvon.</div>
+  <div id="g_trans"></div>
+
+  <h4>2. Standardizace dat (normovaná náhodná proměnná / z-skóre)</h4>
+  <p>Výsledná <b>standardizovaná řada</b> má vždy <b>aritmetický průměr = 0</b> a <b>směrodatnou odchylku = 1</b>:</p>
+  <div class="f">z = <span class="fr"><i>x − x̄</i><i>s</i></span> <small>(říká, o kolik směrodatných odchylek je hodnota nad + nebo pod − průměrem)</small></div>
+  <div class="box"><b>📝 Příklady (jako z testu):</b><br>
+  • Dlouhodobá průměrná letní teplota je <b>17 °C</b>, směrodatná odchylka <b>1 °C</b>. V roce 2002 byla teplota <b>19 °C</b> → <code>z = (19 − 17) / 1 = <b>+2</b></code>.<br>
+  • Dlouhodobý průměr srážek je <b>90 mm</b>, s = <b>30 mm</b>. V roce 2010 spadlo <b>120 mm</b> → <code>z = (120 − 90) / 30 = <b>+1</b></code>.<br>
+  • Roční teplota má průměr <b>10 °C</b>, s = <b>1 °C</b>. V roce 2024 bylo <b>9 °C</b> → <code>z = (9 − 10) / 1 = <b>−1</b></code>.</div>
 </div>
 
 <!-- ================= 4. PRAVDĚPODOBNOST ================= -->
 <h2 class="chap" id="pravd" style="background:#7c3aed">4. Pravděpodobnost</h2>
 <div class="grid">
 <div class="card"><h4>Co je pravděpodobnost a dva způsoby výpočtu</h4>
-  Číslo mezi <b>0</b> (nemožný jev, 0 %) a <b>1</b> (jistý jev, 100 %).
+  Číslo mezi <b>0</b> (nemožný jev, 0 %) a <b>1</b> (jistý jev, 100 %). <b>Vyjadřujeme ji v procentech (%) nebo v desetinách</b> (např. 0,25 = 25 %).
   <div class="f">1) a priori (teoretická, bez pokusů): P(A) = <span class="fr"><i>m</i><i>n</i></span> <small>m = příznivé, n = všechny možnosti</small></div>
   <div class="simple"><b>Kdy použít:</b> když všechny výsledky předem známe a mají stejnou šanci (kostka, mince, karty).<br>
   <b>📝 Příklad:</b> kostka, sudé číslo: m = 3 (2, 4, 6), n = 6 → P = 3/6 = <b>0,5 (50 %)</b>.</div>
@@ -505,16 +564,26 @@ Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
   • <code>P(X ≤ 12)</code> = šance, že naměříme <b>12 nebo méně</b>.<br>
   • <code>P(X &gt; 12)</code> = šance, že naměříme <b>víc než 12</b> (= <code>1 − P(X ≤ 12)</code>).</div>
 </div>
-<div class="card"><h4>Rozdělení pravděpodobnosti = „mapa všech možností“</h4>
-  <p>Říká, jaké hodnoty může náhodná veličina nabývat a jakou mají jednotlivé hodnoty (nebo intervaly) pravděpodobnost. Zadává se třemi způsoby:</p>
-  <ul>
-    <li><b>Frekvenční funkce:</b>
-      <br>– u <i>diskrétní</i> veličiny (sloupky): říká přímo šanci jedné hodnoty <code>P(X = x)</code>.
-      <br>– u <i>spojité</i> veličiny (plynulá křivka <i>hustoty f(x)</i>): u jednoho přesného čísla (třeba přesně 12,0000… °C) je pravděpodobnost nula – pravděpodobnost se určuje vždy jako <b>plocha pod křivkou</b> nad určitým intervalem (celková plocha = 1 = 100 %).</li>
-    <li><b>Distribuční funkce <code>F(x) = P(X ≤ x)</code>:</b> „kumulovaná“ pravděpodobnost zleva – jaká je šance, že hodnota bude <b>x nebo menší</b> (od 0 % na levém kraji roste ke 100 % vpravo).</li>
-    <li><b>Parametry rozdělení:</b> čísla, která určují přesný tvar a polohu křivky (např. u normálního rozdělení μ a σ, u Poissonova λ).</li>
-  </ul>
+<div class="card"><h4>Teoretická rozdělení – k čemu slouží a čím je charakterizujeme</h4>
+  <div class="box green"><b>Cíl teoretických rozdělení:</b> <b>nahradit výběrové soubory základními soubory</b> (matematickým modelem celé populace) a pro ně odvozovat potřebné charakteristiky a pravděpodobnosti.</div>
+  <p><b>Každé teoretické rozdělení charakterizujeme přesně 3 věcmi:</b></p>
+  <ol>
+    <li><b>Průběhem frekvenční funkce</b> (malé <code>f(x)</code> / <code>P(X = x)</code>) – ukazuje, kde jsou hodnoty nejčastější.</li>
+    <li><b>Průběhem distribuční funkce</b> (velké <code>F(x) = P(X ≤ x)</code>) – kumulativně sčítá pravděpodobnost zleva od 0 do 1.</li>
+    <li><b>Parametry rozdělení</b> – čísla určující polohu a tvar (např. μ a σ u normálního, λ u Poissonova, ν u t a χ²).</li>
+  </ol>
 </div>
+</div>
+
+<div class="card"><h4>📊 4 varianty: Frekvenční f(x) vs. Distribuční F(x) pro diskrétní a spojité veličiny</h4>
+  <div id="g_dist4"></div>
+  <table>
+    <tr><th></th><th>Frekvenční funkce <code>f(x)</code> (kde je vrchol)</th><th>Distribuční funkce <code>F(x) = P(X ≤ x)</code> (součet zleva)</th></tr>
+    <tr><td><b>Diskrétní veličina</b><br><small>(počty: 0, 1, 2…)</small></td><td><b>Sloupečky / body</b> – výška přímo říká šanci konkrétní hodnoty <code>P(X = x)</code>.</td><td><b>Schodovitá funkce</b> – skáče po schodech od 0 až k 1.</td></tr>
+    <tr><td><b>Spojitá veličina</b><br><small>(měření: teplota…)</small></td><td><b>Plynulá křivka hustoty (zvon)</b> – pravděpodobnost = <b>plocha pod křivkou</b> nad intervalem (v jednom bodě = 0).</td><td><b>Plynulé „esíčko“ (S-křivka)</b> – plynule roste od 0 do 1.</td></tr>
+  </table>
+  <div class="simple"><b>🧠 Jak v grafu poznat NORMOVANÉ normální rozdělení N(0, 1) od obecného normálního N(μ, σ)?</b><br>
+  Koukni na <b>osu X</b>! Normované N(0, 1) má vrchol (u <code>f(x)</code>) nebo střed esíčka <code>F(0) = 0,5</code> přesně v <b>nule (0)</b> a rozsah zhruba <b>−3 až +3</b>. Obecné normální má na ose X jiné hodnoty (třeba −20 až +15 nebo 5 až 15).</div>
 </div>
 
 <details class="gretl"><summary>🟣 MENDELU: kombinatorika</summary>
@@ -537,32 +606,19 @@ Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
 <!-- ================= 5. ROZDĚLENÍ ================= -->
 <h2 class="chap" id="rozdeleni" style="background:#e11d48">5. Teoretická rozdělení</h2>
 
-<h3>Které rozdělení kdy?</h3>
+<h3>Přehledná mapa kapitoly 5: 3 čisté police (kam co patří!)</h3>
 <div class="card">
-<ul class="tree">
-  <li><span class="q">Jaká veličina to je?</span>
-    <ul>
-      <li><span class="a">DISKRÉTNÍ (počty)</span> <span class="q">Co počítám?</span>
-        <ul>
-          <li><span class="a">kolikrát se povedl pokus, který má jen 2 výsledky (ano/ne), n opakování</span> <span class="r">BINOMICKÉ</span></li>
-          <li><span class="a">kolik vzácných událostí za čas / na ploše (průměr λ)</span> <span class="r">POISSONOVO</span></li>
-        </ul>
-      </li>
-      <li><span class="a">SPOJITÁ (měřená)</span> <span class="q">Jaký má tvar?</span>
-        <ul>
-          <li><span class="a">symetrický zvon, opakovaná měření, součty</span> <span class="r">NORMÁLNÍ</span></li>
-          <li><span class="a">jen kladné hodnoty, pravostranně zešikmené (srážky, průtoky, koncentrace)</span> <span class="r">LOGNORMÁLNÍ / GAMA</span></li>
-          <li><span class="a">maxima a minima (nejvyšší roční teplota, povodeň)</span> <span class="r">EXTRÉMNÍ: Gumbel, Weibull, GEV</span></li>
-        </ul>
-      </li>
-      <li><span class="a">Rozdělení „pro testování“ (pomocná)</span>
-        <ul>
-          <li><span class="r">t</span> průměr, když neznám σ · <span class="r">χ²</span> rozptyl, shoda, kontingence · <span class="r">F</span> poměr dvou rozptylů, ANOVA, regrese</li>
-        </ul>
-      </li>
-    </ul>
-  </li>
-</ul>
+<p>Aby se ti rozdělení nikdy nepletla dohromady, rozděl si je v hlavě na <b>3 oddělené police</b> — první dvě popisují <b>samotná data v přírodě</b>, třetí jsou <b>pomocné tabulky pro testy a odhady</b> (kap. 6–9):</p>
+<table>
+  <tr><th>Police (skupina)</th><th>Rozdělení</th><th>Typ hodnot a tvar</th><th>Parametry</th><th>K čemu slouží</th></tr>
+  <tr style="background:#f0fdf4"><td rowspan="2"><b>1. DISKRÉTNÍ</b><br><small>modely pro reálné počty</small></td><td><b>Binomické</b></td><td>celá čísla 0…n (2 možnosti: ANO/NE)</td><td><b>n, p</b></td><td>počet úspěchů v <i>n</i> pokusech (děti, povodně, kostka)</td></tr>
+  <tr style="background:#f0fdf4"><td><b>Poissonovo</b></td><td>celá čísla 0, 1, 2… (bez horního limitu n)</td><td><b>λ</b> (průměr)</td><td>počet <b>vzácných jevů</b> za čas / na ploše (bouřky, nehody)</td></tr>
+  <tr style="background:#eff6ff"><td rowspan="2"><b>2. SPOJITÉ</b><br><small>modely pro reálná měření</small></td><td><b>Normální N(μ, σ)</b><br><small>+ normované N(0, 1)</small></td><td><b>symetrický zvon</b>, kladné i záporné hodnoty (průměr = medián = modus)</td><td><b>μ, σ</b></td><td>základ statistiky – teploty, výšky, chyby měření; N(0,1) pro výpočet P z tabulek</td></tr>
+  <tr style="background:#eff6ff"><td><b>Lognormální</b><br><small>(+ Gama, extrémní)</small></td><td><b>asymetrické</b>, <b>jen kladné</b> hodnoty, vrchol vlevo (v MUNI <i>sešikmeno doleva</i>)</td><td>μ, σ (pro ln x)</td><td>srážky, průtoky, koncentrace, příjmy (po zlogaritmování jsou normální)</td></tr>
+  <tr style="background:#fef2f2"><td rowspan="3"><b>3. POMOCNÁ (TESTOVACÍ)</b><br><small>spojitá rozdělení pro odhady a testy v kap. 6–9 (nepopisují přímo teplotu!)</small></td><td><b>Studentovo (t)</b></td><td><b>symetrické</b>, <b>kladné i záporné</b> hodnoty (širší ocasy než N(0,1))</td><td><b>ν</b> (stupně volnosti)</td><td>testy a odhady <b>průměru</b>, když neznáme σ populace (t-testy, korelace, regrese)</td></tr>
+  <tr style="background:#fef2f2"><td><b>Chí-kvadrát (χ²)</b></td><td><b>asymetrické</b>, <b>jen kladné</b> hodnoty</td><td><b>ν</b> (stupně volnosti)</td><td>odhad <b>rozptylu</b>, testy dobré shody, kontingenční tabulka</td></tr>
+  <tr style="background:#fef2f2"><td><b>Fisher–Snedecorovo (F)</b></td><td><b>asymetrické</b>, <b>jen kladné</b> hodnoty</td><td><b>ν₁, ν₂</b> (2 stupně volnosti!)</td><td>porovnání <b>dvou rozptylů</b> (F-test), ANOVA, test vhodnosti regrese</td></tr>
+</table>
 </div>
 
 <h3>5.1 Binomické rozdělení</h3>
@@ -642,24 +698,22 @@ Platy v malé firmě (v tis. Kč): 4, 5, 6, 7 a <b>100</b> (majitel).<br>
   V R není potřeba ani převádět na z: <code>pnorm(12, mean=10, sd=2)</code>.</div>
 </div>
 
-<h3>5.4 Rozdělení pro testování – kdy vybrat které?</h3>
+<h3>5.4 Pomocná (testovací) rozdělení – grafy a vlastnosti (t, χ², F + lognormální)</h3>
 <div class="card">
-<p>Tato rozdělení nepopisují samotná naměřená data v přírodě, ale chování <b>testových statistik</b> při výpočtech odhadů a hypotéz. Které vybereme, závisí na tom, <b>co testujeme</b> a <b>jak velký máme vzorek / zda známe σ populace</b>:</p>
-<table>
-  <tr><th>Rozdělení</th><th>Kdy ho vybrat a od čeho závisí</th><th>Tvar a vlastnosti</th><th>Typické použití</th></tr>
-  <tr><td><b>Normální (Z)</b></td><td>testuji nebo odhaduji <b>průměr</b> a buď <b>znám σ populace</b>, nebo mám <b>velký vzorek (n &gt; 30)</b></td><td>symetrický zvon kolem 0, nemá stupně volnosti</td><td>Z-test, interval spolehlivosti při n &gt; 30</td></tr>
-  <tr><td><b>Studentovo (t)</b></td><td>testuji nebo odhaduji <b>průměr</b>, <b>neznám σ populace</b> (odhaduji ho pomocí s) a mám <b>malý vzorek (n &lt; 30)</b></td><td>symetrické kolem 0, má <b>těžší ocasy</b> (širší okraje kvůli nejistotě z malého vzorku). Parametr = <b>ν = n − 1</b>. Pro ν &gt; 30 splývá s N(0,1).</td><td>t-testy (jedno-, dvouvýběrový, párový), CI pro n &lt; 30, korelace, regrese</td></tr>
-  <tr><td><b>Chí-kvadrát (χ²)</b></td><td>testuji <b>rozptyl</b> (1 souboru) nebo porovnávám <b>četnosti</b> (kategorie)</td><td>jen <b>kladné</b> hodnoty (od 0), pravostranně zešikmené. Parametr = stupně volnosti <b>ν</b>. S velkým ν se blíží normálnímu.</td><td>interval spolehlivosti pro rozptyl σ², test dobré shody, test nezávislosti v kontingenční tabulce</td></tr>
-  <tr><td><b>Fisherovo–Snedecorovo (F)</b></td><td>porovnávám <b>dva rozptyly</b> (jejich poměr)</td><td>jen <b>kladné</b> hodnoty (F &gt; 0), pravostranně zešikmené. Má <b>dva</b> parametry stupňů volnosti: <b>ν₁, ν₂</b>.</td><td><b>F-test</b> shody rozptylů (před t-testem), ANOVA, test celkové vhodnosti regresního modelu</td></tr>
-</table>
-</div>
+<p>Tyto 3 rozdělení (<b>t, χ², F</b>) nepopisují samotnou teplotu ani srážky, ale <b>vypočtené testové statistiky</b> v kapitolách 6–9 (viz Police 3 výše). Které z nich se použije, závisí na tom, <b>co testuješ</b> (průměr vs. 1 rozptyl vs. 2 rozptyly):</p>
+<ul>
+  <li><b>Studentovo (t):</b> pro <b>průměr</b>, když neznáš σ populace (odhaduješ ho pomocí <i>s</i>). <b>Symetrické</b> kolem 0, nabývá <b>kladných i záporných</b> hodnot, parametr <b>ν</b> (pro n &gt; 30 splývá s N(0,1)).</li>
+  <li><b>Chí-kvadrát (χ²):</b> pro <b>rozptyl</b> a <b>četnosti</b> (test dobré shody, kontingence). <b>Asymetrické</b>, nabývá <b>jen kladných</b> hodnot, parametr <b>ν</b>.</li>
+  <li><b>Fisher–Snedecorovo (F):</b> pro <b>poměr dvou rozptylů</b> (F-test, ANOVA, vhodnost regrese). <b>Asymetrické</b>, nabývá <b>jen kladných</b> hodnot, má <b>2 parametry: ν₁ a ν₂</b>.</li>
+</ul>
 <div id="g_tchi"></div>
+</div>
 
 <h3>5.5 Další rozdělení využívaná v geografii</h3>
 <table>
   <tr><th>Rozdělení</th><th>Poznávací znak</th><th>Příklady</th></tr>
-  <tr><td><b>Lognormální</b></td><td>kladné hodnoty; logaritmus dat je normální; výrazně pravostranné zešikmení</td><td>stáří obyvatel, koncentrace stopových prvků</td></tr>
-  <tr><td><b>Gama</b></td><td>kladné, nesymetrické</td><td>úhrny srážek, průtoky, délky období sucha</td></tr>
+  <tr><td><b>Lognormální</b></td><td><b>asymetrické</b>, nabývá <b>jen kladných</b> hodnot, vrchol vlevo (v MUNI <i>sešikmeno doleva</i>!); logaritmus dat je normální</td><td>srážky, koncentrace stopových prvků, příjmy</td></tr>
+  <tr><td><b>Gama</b></td><td>kladné, asymetrické</td><td>úhrny srážek, průtoky, délky období sucha</td></tr>
   <tr><td><b>Extrémních hodnot</b> (Gumbel, Weibull, GEV)</td><td>modelují maxima / minima</td><td>roční maxima srážek, N-leté povodně (doba opakování)</td></tr>
 </table>
 
@@ -888,6 +942,23 @@ Výrobce tvrdí, že balíček váží v průměru 50 g. Zvážíme <b>1 vzorek<
   <tr><td><b>Test korelace</b></td><td>existuje vztah dvou veličin?</td><td>ρ = 0 (žádný vztah)</td><td><code>cor.test()</code></td></tr>
   <tr><td><b>Z-test</b></td><td>průměr vs. známé μ₀ (n &gt; 30)</td><td>μ = μ₀</td><td>–</td></tr>
 </table>
+
+<div class="grid">
+  <div class="card"><h4>Princip neparametrických testů: Mann–Whitney U vs. Wilcoxon párový</h4>
+    <p>Místo původních hodnot (které mohou být silně šikmé nebo obsahovat extrémy) pracují tyto testy s jejich <b>pořadím (ranks)</b>:</p>
+    <ul>
+      <li><b>Mann–Whitney U test (2 nezávislé skupiny):</b> sloučí obě skupiny dohromady, seřadí všechna měření od nejmenšího po největší (1 až N) a spočítá součet pořadí pro každou skupinu. Pokud má jedna skupina systematicky nižší pořadí než druhá (U je malé), liší se.</li>
+      <li><b>Wilcoxonův párový test (2 závislé skupiny – před/po):</b> spočítá rozdíly v každém páru, seřadí jejich <i>absolutní velikosti</i> a porovná součet pořadí u kladných vs. záporných rozdílů.</li>
+    </ul>
+  </div>
+  <div class="card"><h4>Princip testů normality a testů dobré shody</h4>
+    <ul>
+      <li><b>Shapiro–Wilkův test (normalita):</b> porovnává seřazené hodnoty vzorku s tím, jak by měly být rozložené v ideálním normálním rozdělení (velmi citlivý pro menší a střední soubory).</li>
+      <li><b>Kolmogorov–Smirnov / Lillieforsův test:</b> porovnávají kumulativní rozdělení našich dat s teoretickou křivkou – sledují <b>největší svislou mezeru</b> mezi nimi (K–S při známých parametrech, Lilliefors když parametry odhadujeme z dat).</li>
+      <li><b>χ² test dobré shody:</b> rozdělí data do přihrádek a porovnává skutečné (empirické) četnosti s očekávanými (teoretickými) četnostmi.</li>
+    </ul>
+  </div>
+</div>
 
 <details class="more"><summary>Vzorce testovacích kritérií (jen pro představu; v praxi je spočítá R)</summary>
 <div class="f">F = <span class="fr"><i>s₁²</i><i>s₂²</i></span> <small>(větší rozptyl vždy do čitatele; ν₁ = n₁−1, ν₂ = n₂−1)</small></div>
@@ -1133,7 +1204,7 @@ Máme <b>dvě číselné veličiny</b> naměřené na stejných objektech (třeb
   <div class="f">r<sub>s</sub> = 1 − <span class="fr"><i>6 · Σ Dᵢ²</i><i>n (n² − 1)</i></span> <small>Dᵢ = rozdíl pořadí téhož objektu v x a v y</small></div>
   <div class="simple"><b>Jak funguje a proč:</b> místo přesných naměřených čísel seřadí všechny objekty od 1. do n-tého místa (zvlášť pro x, zvlášť pro y) a porovná jejich <b>pořadí</b>. Díky tomu extrémní hodnota (třeba jeden obří liják) výpočet nerozhodí.</div>
   <div class="box"><b>📝 Příklad:</b> Posuzujeme 5 obcí podle <i>počtu obyvatel</i> (pořadí 1–5) a podle <i>hodnocení kvality MHD</i> (pořadí 1–5). Protože jde o pořadí (ordinální data), nemůžeme použít Pearsonovo r, ale spočítáme v R Spearmanovo r<sub>s</sub>: <code>cor.test(x, y, method="spearman")</code>. Hodnota se čte stejně jako r (od −1 do +1).</div>
-  <small>Další speciální míry: <b>korelační poměr η</b> (pro nelineární závislost), <b>parciální korelace</b> (vztah x a y po očištění od vlivu třetí proměnné z), <b>mnohonásobná korelace</b> (vztah jedné veličiny ke skupině dalších).</small>
+  <small>Další speciální míry: <b>Kendallovo tau (τ)</b> (také pořadový koeficient pro monotónní vztahy nebo malé soubory s vázanými pořadími), <b>korelační poměr η</b> (pro nelineární závislost), <b>parciální korelace</b> (vztah x a y po očištění od vlivu třetí proměnné z), <b>mnohonásobná korelace</b> (vztah jedné veličiny ke skupině dalších).</small>
 </div>
 
 <div class="box"><b>Jak číst výstup <code>cor.test()</code>:</b> <code>t = …, df = n−2, p-value = …</code>; <code>cor</code> = r; interval spolehlivosti pro r (obsahuje 0 → vztah není významný).</div>
@@ -1202,7 +1273,15 @@ Na rozdíl od korelace zde záleží na směru: <b>x</b> je <i>nezávisle promě
   <div class="f">b = <span class="fr"><i>Σ (xᵢ − x̄)(yᵢ − ȳ)</i><i>Σ (xᵢ − x̄)²</i></span> = <span class="fr"><i>s<sub>xy</sub></i><i>s<sub>x</sub>²</i></span> &nbsp;&nbsp;&nbsp; a = ȳ − b · x̄</div>
 </div>
 <div class="card"><div id="g_reg"></div>
-  <div class="simple"><b>Na obrázku:</b> modré tečky = skutečná měření, červená čára = regresní přímka (model), oranžové svislé úsečky = <b>rezidua</b> (o kolik se realita liší od přímky). Přímka vždy prochází středem dat (x̄, ȳ).</div></div>
+  <div class="simple"><b>Na obrázku:</b> modré tečky = skutečná měření, červená čára = regresní přímka (model), oranžové svislé úsečky = <b>rezidua</b>, světle červený pruh = <b>95% pás spolehlivosti</b> přímky (nejužší uprostřed v těžišti <code>(x̄, ȳ)</code>).</div></div>
+</div>
+
+<div class="card"><h4>Intervaly a pásy spolehlivosti v regresi (bez vzorců)</h4>
+  <ul>
+    <li><b>Interval spolehlivosti pro parametry (a, b):</b> říká, v jakém rozmezí leží s 95% spolehlivostí skutečná směrnice <i>b</i> (nebo úsek <i>a</i>) v celé populaci. Pokud interval pro směrnici <i>b</i> <b>neobsahuje 0</b>, má x statisticky významný vliv na y.</li>
+    <li><b>Pás spolehlivosti (confidence band) kolem přímky:</b> ukazuje, kde s 95% jistotou leží <b>skutečná regresní přímka (průměrné y′)</b>. Má tvar přesýpacích hodin – je <b>nejužší uprostřed</b> kolem průměrů <code>(x̄, ȳ)</code> a <b>rozšiřuje se ke krajům</b>, protože na okrajích máme méně dat a nejistota sklonu <i>b</i> se tam nejvíc projeví.</li>
+    <li><b>Predikční pás:</b> širší pás kolem přímky, který říká, v jakém rozmezí bude s 95% pravděpodobností ležet <b>jedno konkrétní nové měření</b>.</li>
+  </ul>
 </div>
 
 <div class="card"><h4>📝 Konkrétní příklad krok za krokem: Dny přípravy (x) → Body z testu (y)</h4>
@@ -1358,28 +1437,55 @@ const T=(x,y,s,anchor='middle',size=12,fill='#334155',w='normal')=>`<text x="${x
   put('g_var',570,160,b);
 })();
 
+/* ---- 4 grafy četností (kap. 2.1) ---- */
+(function(){
+  let b='';
+  // 1) Sloupcový
+  b+=T(70,15,'Sloupcový (nᵢ, fᵢ)','middle',10.5,'#0f172a','bold');
+  [[32,'1'],[68,'2'],[46,'3']].forEach(([h,l],i)=>{const x=26+i*32;b+=`<rect x="${x}" y="${102-h}" width="20" height="${h}" fill="#34d399" stroke="#065f46"/>`+T(x+10,115,l,'middle',9.5);});
+  b+=`<line x1="16" y1="102" x2="124" y2="102" stroke="#334155"/>`;
+  // 2) Výsečový
+  b+=T(210,15,'Výsečový (jen fᵢ %)','middle',10.5,'#0f172a','bold');
+  const cx=210,cy=68,r=34;
+  b+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#60a5fa" stroke="#fff" stroke-width="1.5"/>`;
+  b+=`<path d="M${cx},${cy} L${cx},${cy-r} A${r},${r} 0 0,1 ${cx+r},${cy} Z" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>`;
+  b+=`<path d="M${cx},${cy} L${cx+r},${cy} A${r},${r} 0 0,1 ${cx-18},${cy+29} Z" fill="#34d399" stroke="#fff" stroke-width="1.5"/>`;
+  b+=T(210,115,'součet = 100 %','middle',9.5,'#64748b');
+  // 3) Histogram + polygon
+  b+=T(360,15,'Histogram + polygon','middle',10.5,'#0f172a','bold');
+  const hh=[20,52,72,44,18];let poly='';
+  hh.forEach((h,i)=>{const x=305+i*22;b+=`<rect x="${x}" y="${102-h}" width="22" height="${h}" fill="#bfdbfe" stroke="#1e40af"/>`;poly+=(i?'L':'M')+(x+11)+','+(102-h);});
+  b+=`<path d="${poly}" fill="none" stroke="#dc2626" stroke-width="2.2"/><line x1="298" y1="102" x2="422" y2="102" stroke="#334155"/>`+T(360,115,'červeně = polygon','middle',9.5,'#dc2626');
+  // 4) Ogiva (kumulované)
+  b+=T(515,15,'Součtová čára (Nᵢ, Fᵢ)','middle',10.5,'#0f172a','bold');
+  b+=`<line x1="455" y1="102" x2="575" y2="102" stroke="#334155"/><line x1="455" y1="26" x2="455" y2="102" stroke="#334155"/>`;
+  b+=`<path d="M458,100 L482,88 L508,52 L536,34 L568,28" fill="none" stroke="#7c3aed" stroke-width="2.5"/>`;
+  b+=`<line x1="455" y1="64" x2="500" y2="64" stroke="#94a3b8" stroke-dasharray="3"/>`+T(452,67,'50%','end',8.5,'#64748b')+T(515,115,'stoupá ke 100 %','middle',9.5,'#64748b');
+  put('g_freq_charts',590,124,b);
+})();
+
 /* ---- šikmost ---- */
 (function(){
   let b='';const pw=190;
   // symetrické
   let X=x=>15+(x+4)/8*(pw-30),Y=y=>145-y*260;
   b+=curve(npdf,-4,4,X,Y,0.1,'#2563eb');b+=`<line x1="15" y1="145" x2="${pw-15}" y2="145" stroke="#94a3b8"/>`;
-  b+=T(pw/2,16,'α = 0 (souměrné)','middle',12,'#0f172a','bold');
+  b+=T(pw/2,16,'α = 0 (nesymetrické není)','middle',11,'#0f172a','bold');
   b+=`<line x1="${X(0)}" y1="145" x2="${X(0)}" y2="38" stroke="#16a34a" stroke-dasharray="4"/>`+T(pw/2,162,'průměr = medián = modus','middle',9.5);
-  // pravostranné (ocas doprava do +)
+  // sešikmeno doleva (vrchol vlevo, α > 0)
   const g=x=>x<=0?0:x*x*Math.exp(-x)/2;
   let ox=pw;X=x=>ox+15+x/9*(pw-30);Y=y=>145-y*320;
   b+=curve(g,0,9,X,Y,0.05,'#2563eb');b+=`<line x1="${ox+15}" y1="145" x2="${ox+pw-15}" y2="145" stroke="#94a3b8"/>`;
-  b+=T(ox+pw/2,16,'α &gt; 0 (ocas do + doprava)','middle',11.5,'#0f172a','bold');
+  b+=T(ox+pw/2,16,'sešikmeno DOLEVA (α &gt; 0)','middle',11,'#0f172a','bold');
   [[2,'#dc2626'],[2.67,'#d97706'],[3.2,'#16a34a']].forEach(([v,c])=>{b+=`<line x1="${X(v)}" y1="145" x2="${X(v)}" y2="42" stroke="${c}" stroke-dasharray="4" stroke-width="1.6"/>`;});
-  b+=T(ox+pw-45,128,'ocas → +','middle',10,'#2563eb','bold');
+  b+=T(ox+pw-45,128,'vrchol vlevo','middle',9.5,'#2563eb','bold');
   b+=T(ox+pw/2,162,'modus &lt; medián &lt; průměr','middle',9.5);
-  // levostranné (ocas doleva do −)
+  // sešikmeno doprava (vrchol vpravo, α < 0)
   ox=2*pw;X=x=>ox+15+(9-x)/9*(pw-30);
   b+=curve(g,0,9,X,Y,0.05,'#2563eb');b+=`<line x1="${ox+15}" y1="145" x2="${ox+pw-15}" y2="145" stroke="#94a3b8"/>`;
-  b+=T(ox+pw/2,16,'α &lt; 0 (ocas do − doleva)','middle',11.5,'#0f172a','bold');
+  b+=T(ox+pw/2,16,'sešikmeno DOPRAVA (α &lt; 0)','middle',11,'#0f172a','bold');
   [[2,'#dc2626'],[2.67,'#d97706'],[3.2,'#16a34a']].forEach(([v,c])=>{b+=`<line x1="${X(v)}" y1="145" x2="${X(v)}" y2="42" stroke="${c}" stroke-dasharray="4" stroke-width="1.6"/>`;});
-  b+=T(ox+45,128,'− ← ocas','middle',10,'#2563eb','bold');
+  b+=T(ox+50,128,'vrchol vpravo','middle',9.5,'#2563eb','bold');
   b+=T(ox+pw/2,162,'průměr &lt; medián &lt; modus','middle',9.5);
   b+=T(285,182,'červená = modus (vrchol) · oranžová = medián (střed) · zelená = průměr (tažený ocasem)','middle',10,'#475569','bold');
   put('g_skew',3*pw,192,b);
@@ -1396,46 +1502,71 @@ const T=(x,y,s,anchor='middle',size=12,fill='#334155',w='normal')=>`<text x="${x
   put('g_kurt',560,185,b);
 })();
 
-/* ---- 4 základní typy grafů ---- */
+/* ---- 6 základních typů grafů (včetně výsečového a ternárního) ---- */
 (function(){
   let b='';
-  // 1) Histogram
-  b+=T(75,16,'Histogram (spojitá)','middle',11,'#0f172a','bold');
-  [18,44,72,56,28,12].forEach((h,i)=>{b+=`<rect x="${15+i*20}" y="${110-h}" width="20" height="${h}" fill="#60a5fa" stroke="#1e3a8a"/>`;});
-  b+=`<line x1="12" y1="110" x2="140" y2="110" stroke="#334155"/>`+T(75,124,'sloupce se dotýkají','middle',9.5,'#64748b');
-  // 2) Sloupkový
-  b+=T(225,16,'Sloupkový (kategorie)','middle',11,'#0f172a','bold');
-  [[40,'A'],[74,'B'],[52,'C'],[28,'D']].forEach(([h,l],i)=>{const x=165+i*30;b+=`<rect x="${x}" y="${110-h}" width="20" height="${h}" fill="#34d399" stroke="#065f46"/>`+T(x+10,124,l,'middle',9.5);});
-  b+=`<line x1="160" y1="110" x2="290" y2="110" stroke="#334155"/>`;
-  // 3) Spojnicový
-  b+=T(375,16,'Spojnicový (čas)','middle',11,'#0f172a','bold');
-  const ly=[88,76,82,58,64,42];let lp='';
-  ly.forEach((y,i)=>{const x=320+i*22;lp+=(i?'L':'M')+x+','+y;b+=`<circle cx="${x}" cy="${y}" r="3" fill="#d97706"/>`;});
-  b+=`<path d="${lp}" fill="none" stroke="#d97706" stroke-width="2"/><line x1="312" y1="110" x2="440" y2="110" stroke="#334155"/>`+T(375,124,'vývoj v čase','middle',9.5,'#64748b');
-  // 4) Bodový (scatter)
-  b+=T(525,16,'Bodový (2 proměnné)','middle',11,'#0f172a','bold');
-  [[10,12],[22,26],[34,30],[46,48],[58,46],[70,62],[82,70],[95,78]].forEach(([x,y])=>{b+=`<circle cx="${470+x}" cy="${106-y}" r="3.2" fill="#7c3aed"/>`;});
-  b+=`<line x1="465" y1="110" x2="580" y2="110" stroke="#334155"/><line x1="465" y1="28" x2="465" y2="110" stroke="#334155"/>`+T(525,124,'vztah x a y','middle',9.5,'#64748b');
-  put('g_charts',595,134,b);
+  // Řada 1: Histogram, Sloupkový, Výsečový
+  b+=T(95,16,'Histogram (spojitá)','middle',11,'#0f172a','bold');
+  [18,44,72,56,28,12].forEach((h,i)=>{b+=`<rect x="${35+i*20}" y="${108-h}" width="20" height="${h}" fill="#60a5fa" stroke="#1e3a8a"/>`;});
+  b+=`<line x1="28" y1="108" x2="162" y2="108" stroke="#334155"/>`+T(95,122,'sloupce bez mezer','middle',9.5,'#64748b');
+
+  b+=T(290,16,'Sloupkový (kategorie)','middle',11,'#0f172a','bold');
+  [[40,'A'],[74,'B'],[52,'C'],[28,'D']].forEach(([h,l],i)=>{const x=230+i*30;b+=`<rect x="${x}" y="${108-h}" width="20" height="${h}" fill="#34d399" stroke="#065f46"/>`+T(x+10,122,l,'middle',9.5);});
+  b+=`<line x1="222" y1="108" x2="356" y2="108" stroke="#334155"/>`;
+
+  b+=T(485,16,'Výsečový (podíly %)','middle',11,'#0f172a','bold');
+  b+=`<circle cx="485" cy="68" r="36" fill="#60a5fa" stroke="#fff" stroke-width="1.5"/>`;
+  b+=`<path d="M485,68 L485,32 A36,36 0 0,1 521,68 Z" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>`;
+  b+=`<path d="M485,68 L521,68 A36,36 0 0,1 464,97 Z" fill="#34d399" stroke="#fff" stroke-width="1.5"/>`;
+  b+=T(485,122,'součet = 100 %','middle',9.5,'#64748b');
+
+  // Řada 2: Spojnicový, Bodový, Ternární
+  b+=T(95,152,'Spojnicový (čas)','middle',11,'#0f172a','bold');
+  const ly=[222,210,216,190,196,174];let lp='';
+  ly.forEach((y,i)=>{const x=38+i*22;lp+=(i?'L':'M')+x+','+y;b+=`<circle cx="${x}" cy="${y}" r="3" fill="#d97706"/>`;});
+  b+=`<path d="${lp}" fill="none" stroke="#d97706" stroke-width="2"/><line x1="28" y1="240" x2="162" y2="240" stroke="#334155"/>`+T(95,254,'vývoj v čase','middle',9.5,'#64748b');
+
+  b+=T(290,152,'Bodový (2 proměnné)','middle',11,'#0f172a','bold');
+  [[10,12],[22,26],[34,30],[46,48],[58,46],[70,62],[82,70],[95,78]].forEach(([x,y])=>{b+=`<circle cx="${238+x}" cy="${236-y}" r="3.2" fill="#7c3aed"/>`;});
+  b+=`<line x1="230" y1="240" x2="352" y2="240" stroke="#334155"/><line x1="230" y1="164" x2="230" y2="240" stroke="#334155"/>`+T(290,254,'vztah x a y','middle',9.5,'#64748b');
+
+  b+=T(485,152,'Ternární (3 složky = 100 %)','middle',11,'#0f172a','bold');
+  b+=`<polygon points="485,166 442,238 528,238" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>`;
+  b+=`<circle cx="476" cy="214" r="3.8" fill="#dc2626"/>`;
+  b+=`<line x1="476" y1="214" x2="514" y2="214" stroke="#2563eb" stroke-width="1.2"/>`;
+  b+=`<line x1="476" y1="214" x2="462" y2="238" stroke="#2563eb" stroke-width="1.2"/>`;
+  b+=`<line x1="476" y1="214" x2="466" y2="198" stroke="#2563eb" stroke-width="1.2"/>`;
+  b+=T(485,163,'A','middle',9.5,'#0f172a','bold')+T(435,244,'C','end',9.5,'#0f172a','bold')+T(535,244,'B','start',9.5,'#0f172a','bold')+T(485,254,'%A + %B + %C = 100 %','middle',9,'#64748b');
+  put('g_charts',590,264,b);
 })();
 
-/* ---- boxplot ---- */
+/* ---- boxplot (svislý s přesným značením A–H ze zkoušek) ---- */
 (function(){
-  const X=v=>40+v*5;let b='';const y=92;
-  b+=`<line x1="${X(0)}" y1="158" x2="${X(100)}" y2="158" stroke="#334155"/>`;
-  [0,20,40,60,80,100].forEach(v=>b+=T(X(v),174,v,'middle',11));
-  b+=`<line x1="${X(15)}" y1="${y}" x2="${X(40)}" y2="${y}" stroke="#0f172a" stroke-width="2.2"/><line x1="${X(60)}" y1="${y}" x2="${X(88)}" y2="${y}" stroke="#0f172a" stroke-width="2.2"/>`;
-  b+=`<line x1="${X(15)}" y1="${y-12}" x2="${X(15)}" y2="${y+12}" stroke="#16a34a" stroke-width="3"/><line x1="${X(88)}" y1="${y-12}" x2="${X(88)}" y2="${y+12}" stroke="#16a34a" stroke-width="3"/>`;
-  b+=`<rect x="${X(40)}" y="${y-22}" width="${X(60)-X(40)}" height="44" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2"/>`;
-  b+=`<line x1="${X(51)}" y1="${y-22}" x2="${X(51)}" y2="${y+22}" stroke="#dc2626" stroke-width="3.5"/>`;
-  b+=`<circle cx="${X(3)}" cy="${y}" r="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/><circle cx="${X(97)}" cy="${y}" r="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>`;
-  b+=T(X(40),50,'Q₁ (25 %)','middle',11)+T(X(51),34,'medián (50 %)','middle',11,'#dc2626','bold')+T(X(60),50,'Q₃ (75 %)','middle',11);
-  b+=T(X(50),144,'šířka krabice = IQR = Q₃ − Q₁ (50 % dat)','middle',11,'#1e3a8a','bold');
-  b+=T(X(15),66,'MIN','middle',11,'#166534','bold')+T(X(15),122,'levá svorka (min. v mezích)','middle',9.5,'#166534');
-  b+=T(X(88),66,'MAX','middle',11,'#166534','bold')+T(X(88),122,'pravá svorka (max. v mezích)','middle',9.5,'#166534');
-  b+=T(X(3),66,'odlehlá','middle',10,'#b91c1c','bold')+T(X(3),112,'(abs. min)','middle',9,'#b91c1c');
-  b+=T(X(97),66,'odlehlá','middle',10,'#b91c1c','bold')+T(X(97),112,'(abs. max)','middle',9,'#b91c1c');
-  put('g_box',580,184,b);
+  let b='';const cx=120;
+  // svislá osa
+  b+=`<line x1="55" y1="20" x2="55" y2="244" stroke="#94a3b8"/>`;
+  // F (abs. max)
+  b+=`<circle cx="${cx}" cy="24" r="4" fill="#dc2626"/>`+T(152,28,'F = Maximální hodnota v datech (extrém)','start',11,'#b91c1c','bold');
+  // G (odlehlé hodnoty)
+  b+=`<circle cx="${cx}" cy="44" r="3.5" fill="#dc2626"/><circle cx="${cx}" cy="54" r="3.5" fill="#dc2626"/><circle cx="${cx}" cy="62" r="3.5" fill="#dc2626"/>`;
+  b+=`<path d="M132,42 L140,42 L140,64 L132,64" fill="none" stroke="#dc2626" stroke-width="1.5"/>`+T(152,56,'G = Odlehlé hodnoty (outliers)','start',11,'#dc2626','bold');
+  // A (horní fous)
+  b+=`<line x1="${cx-14}" y1="82" x2="${cx+14}" y2="82" stroke="#dc2626" stroke-width="2.5"/><line x1="${cx}" y1="82" x2="${cx}" y2="112" stroke="#dc2626" stroke-width="2"/>`;
+  b+=T(152,86,'A = Horní fous (max. běžných dat, ≤ Q₃ + 1,5·IQR)','start',11,'#0f172a','bold');
+  // Krabice B-C-D
+  b+=`<rect x="${cx-24}" y="112" width="48" height="62" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>`;
+  b+=`<line x1="${cx-24}" y1="146" x2="${cx+24}" y2="146" stroke="#b91c1c" stroke-width="3.2"/>`;
+  b+=T(152,116,'B = Horní kvartil (Q₃, 75 %)','start',11,'#1e3a8a','bold');
+  b+=T(152,149,'C = Medián (Q₂, 50 %)','start',11,'#b91c1c','bold');
+  b+=T(152,177,'D = Dolní kvartil (Q₁, 25 %)   [B − D = IQR]','start',11,'#1e3a8a','bold');
+  // E (dolní fous)
+  b+=`<line x1="${cx}" y1="174" x2="${cx}" y2="212" stroke="#dc2626" stroke-width="2"/><line x1="${cx-14}" y1="212" x2="${cx+14}" y2="212" stroke="#dc2626" stroke-width="2.5"/>`;
+  b+=T(152,216,'E = Dolní fous (min. běžných dat, ≥ Q₁ − 1,5·IQR)','start',11,'#0f172a','bold');
+  // H (abs. min)
+  b+=`<circle cx="${cx}" cy="236" r="4" fill="#dc2626"/>`+T(152,240,'H = Minimální hodnota v datech (extrém)','start',11,'#b91c1c','bold');
+  // Šipka IQR vlevo
+  b+=`<line x1="76" y1="112" x2="76" y2="174" stroke="#2563eb" stroke-width="2"/>`+T(70,146,'IQR','end',10.5,'#2563eb','bold');
+  put('g_box',540,254,b);
 })();
 
 /* ---- Q-Q graf ---- */
@@ -1467,20 +1598,56 @@ const T=(x,y,s,anchor='middle',size=12,fill='#334155',w='normal')=>`<text x="${x
   put('g_trans',540,162,b);
 })();
 
-/* ---- t a chí-kvadrát ---- */
+/* ---- 4 varianty: Frekvenční vs. Distribuční (diskrétní vs. spojité) ---- */
 (function(){
   let b='';
-  // t vs N
+  // 1) Diskrétní frekvenční
+  b+=T(72,15,'Diskrétní: frekvenční','middle',10.5,'#0f172a','bold');
+  [18,42,64,40,16].forEach((h,i)=>{const x=24+i*22;b+=`<line x1="${x}" y1="100" x2="${x}" y2="${100-h}" stroke="#2563eb" stroke-width="3"/><circle cx="${x}" cy="${100-h}" r="3.5" fill="#2563eb"/>`;});
+  b+=`<line x1="14" y1="100" x2="132" y2="100" stroke="#334155"/>`+T(72,115,'P(X = x) sloupky','middle',9,'#64748b');
+  // 2) Diskrétní distribuční (schody)
+  b+=T(215,15,'Diskrétní: distribuční','middle',10.5,'#0f172a','bold');
+  b+=`<line x1="158" y1="100" x2="274" y2="100" stroke="#334155"/><line x1="158" y1="28" x2="158" y2="100" stroke="#334155"/>`;
+  [[162,96],[184,82],[206,56],[228,38],[250,30]].forEach(([x,y],i)=>{b+=`<line x1="${x}" y1="${y}" x2="${x+20}" y2="${y}" stroke="#7c3aed" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="2.8" fill="#7c3aed"/>`;});
+  b+=T(215,115,'F(x) schody 0 → 1','middle',9,'#64748b');
+  // 3) Spojitá frekvenční (zvon)
+  b+=T(362,15,'Spojitá: frekvenční f(x)','middle',10.5,'#0f172a','bold');
+  let X=x=>302+(x+3.5)/7*120,Y=y=>100-y*170;
+  b+=curve(npdf,-3.5,3.5,X,Y,0.1,'#dc2626',2.2)+`<line x1="300" y1="100" x2="424" y2="100" stroke="#334155"/>`;
+  b+=T(362,115,'zvon (plocha = 1)','middle',9,'#64748b');
+  // 4) Spojitá distribuční (esíčko)
+  b+=T(512,15,'Spojitá: distribuční F(x)','middle',10.5,'#0f172a','bold');
+  const sig=x=>1/(1+Math.exp(-1.7*x));
+  X=x=>452+(x+3.5)/7*120;Y=y=>100-y*70;
+  b+=curve(sig,-3.5,3.5,X,Y,0.1,'#16a34a',2.4)+`<line x1="450" y1="100" x2="574" y2="100" stroke="#334155"/><line x1="450" y1="28" x2="450" y2="100" stroke="#334155"/>`;
+  b+=T(446,34,'1','end',8.5,'#64748b')+T(512,115,'esíčko S-křivka 0 → 1','middle',9,'#64748b');
+  put('g_dist4',590,124,b);
+})();
+
+/* ---- t, chí-kvadrát, F a lognormální ---- */
+(function(){
+  let b='';
+  // 1) t vs N
   const tp=x=>0.3676*Math.pow(1+x*x/3,-2);
-  let X=x=>30+(x+4)/8*210,Y=y=>150-y*300;
-  b+=curve(npdf,-4,4,X,Y,0.05,'#2563eb')+curve(tp,-4,4,X,Y,0.05,'#dc2626');
-  b+=`<line x1="30" y1="150" x2="240" y2="150" stroke="#334155"/>`+T(135,20,'t (ν = 3) × N(0,1)','middle',12,'#0f172a','bold')+T(135,172,'červená = t (těžší ocasy), modrá = normální','middle',9.5);
-  // chi2
+  let X=x=>20+(x+4)/8*240,Y=y=>118-y*220;
+  b+=curve(npdf,-4,4,X,Y,0.06,'#2563eb')+curve(tp,-4,4,X,Y,0.06,'#dc2626');
+  b+=`<line x1="20" y1="118" x2="260" y2="118" stroke="#334155"/>`+T(140,16,'Studentovo t (červená) × N(0,1)','middle',11,'#0f172a','bold')+T(140,132,'symetrické, kladné i záporné (těžší ocasy)','middle',9,'#64748b');
+  // 2) chi2
   const c2=(k)=>x=>{if(x<=0)return 0;const g={2:1,5:1.3293,10:24};return Math.pow(x,k/2-1)*Math.exp(-x/2)/(Math.pow(2,k/2)*g[k]);};
-  X=x=>300+x/20*240;Y=y=>150-y*220;
-  [[2,'#16a34a'],[5,'#d97706'],[10,'#7c3aed']].forEach(([k,c])=>{b+=curve(c2(k),0.05,20,X,Y,0.1,c);});
-  b+=`<line x1="300" y1="150" x2="540" y2="150" stroke="#334155"/>`+T(420,20,'χ² (ν = 2, 5, 10)','middle',12,'#0f172a','bold')+T(420,172,'zelená ν=2, oranžová ν=5, fialová ν=10','middle',9.5);
-  put('g_tchi',560,182,b);
+  X=x=>305+x/18*245;Y=y=>118-y*185;
+  [[2,'#16a34a'],[5,'#d97706'],[10,'#7c3aed']].forEach(([k,c])=>{b+=curve(c2(k),0.05,18,X,Y,0.12,c);});
+  b+=`<line x1="305" y1="118" x2="550" y2="118" stroke="#334155"/>`+T(428,16,'Chí-kvadrát χ² (ν = 2, 5, 10)','middle',11,'#0f172a','bold')+T(428,132,'asymetrické, jen kladné hodnoty','middle',9,'#64748b');
+  // 3) Fisherovo F
+  const fpdf=x=>x<=0?0:2.2*Math.pow(x,1.5)/Math.pow(1+1.2*x,4);
+  X=x=>20+x/5*240;Y=y=>258-y*160;
+  b+=curve(fpdf,0.02,5,X,Y,0.04,'#ea580c',2.3)+`<line x1="20" y1="258" x2="260" y2="258" stroke="#334155"/>`;
+  b+=T(140,156,'Fisher–Snedecorovo F (ν₁, ν₂)','middle',11,'#0f172a','bold')+T(140,272,'asymetrické, jen kladné hodnoty (F > 0)','middle',9,'#64748b');
+  // 4) Lognormální
+  const lnpdf=x=>x<=0.02?0:Math.exp(-Math.pow(Math.log(x),2)/0.7)/(x*1.5);
+  X=x=>305+x/5*245;Y=y=>258-y*115;
+  b+=curve(lnpdf,0.04,5,X,Y,0.04,'#0891b2',2.3)+`<line x1="305" y1="258" x2="550" y2="258" stroke="#334155"/>`;
+  b+=T(428,156,'Lognormální rozdělení','middle',11,'#0f172a','bold')+T(428,272,'asymetrické, jen kladné, vrchol vlevo (sešikmeno doleva)','middle',9,'#64748b');
+  put('g_tchi',570,282,b);
 })();
 
 /* ---- rozhodovací diagram testů (kosočtverce) ---- */
@@ -1570,12 +1737,15 @@ const T=(x,y,s,anchor='middle',size=12,fill='#334155',w='normal')=>`<text x="${x
 (function(){
   const xs=[1,2,3,4,5],ys=[2,4,5,4,6];const X=x=>40+x/6.5*420,Y=y=>170-y/7*150;let b='';
   b+=`<line x1="40" y1="170" x2="470" y2="170" stroke="#334155"/><line x1="40" y1="20" x2="40" y2="170" stroke="#334155"/>`;
+  let bandTop=[],bandBot=[];
+  for(let x=0;x<=6;x+=0.25){const yh=1.8+0.8*x,w=0.55+0.22*Math.pow(x-3,2)/2.5;bandTop.push(`${X(x).toFixed(1)},${Y(yh+w).toFixed(1)}`);bandBot.unshift(`${X(x).toFixed(1)},${Y(yh-w).toFixed(1)}`);}
+  b+=`<polygon points="${bandTop.concat(bandBot).join(' ')}" fill="#fecaca" fill-opacity="0.45"/>`;
   for(let i=0;i<=6;i++)b+=T(X(i),185,i,'middle',10);
   for(let i=0;i<=7;i+=1)b+=T(30,Y(i)+4,i,'end',10);
   b+=`<line x1="${X(0)}" y1="${Y(1.8)}" x2="${X(6)}" y2="${Y(6.6)}" stroke="#dc2626" stroke-width="2.5"/>`;
   xs.forEach((x,i)=>{const yh=1.8+0.8*x;b+=`<line x1="${X(x)}" y1="${Y(ys[i])}" x2="${X(x)}" y2="${Y(yh)}" stroke="#f59e0b" stroke-width="2"/><circle cx="${X(x)}" cy="${Y(ys[i])}" r="5" fill="#2563eb"/>`;});
   b+=T(380,40,'y′ = 1,8 + 0,8·x','middle',13,'#dc2626','bold');
-  b+=T(260,14,'Regresní přímka a rezidua','middle',12,'#0f172a','bold');
+  b+=T(260,14,'Regresní přímka, rezidua a pás spolehlivosti','middle',12,'#0f172a','bold');
   put('g_reg',500,196,b);
 })();
 
