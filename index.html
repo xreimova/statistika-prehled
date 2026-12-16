@@ -1970,7 +1970,7 @@ document.querySelectorAll('.a').forEach(el=>{const t=el.textContent.trim();if(/^
   }
 
   const QUESTIONS = [
-    { id:'k1_1', cat:'1', tag:'Kap. 1 · Typy znaků', q:'Doplň přesný typ statistického znaku (alternativní / množný / diskrétní / spojitý):',
+    { id:'k1_1', cat:'1', tag:'Kap. 1 · Typy znaků', q:'Urči přesný typ statistického znaku u těchto proměnných:',
       blanks:[
         { label:'Zaměstnanost (zaměstnaný / nezaměstnaný):', accept:['alternativni','alternativni znak'], canonical:'alternativní' },
         { label:'Kategorie land use (les, pole, voda, zástavba):', accept:['mnozny','mnozny znak'], canonical:'množný' },
@@ -1980,7 +1980,7 @@ document.querySelectorAll('.a').forEach(el=>{const t=el.textContent.trim();if(/^
       hint:'Kvalitativní = alternativní (2 možnosti) nebo množný (3+); kvantitativní = diskrétní (počty) nebo spojitý (měření i indexy/podíly).',
       exp:'Zaměstnanost má jen 2 varianty (alternativní), land use víc kategorií (množný), počet měsíců jsou celá čísla (diskrétní), průtok i index stáří nabývají libovolných desetinných hodnot (spojitý).'
     },
-    { id:'k1_2', cat:'1', tag:'Kap. 1 · Škály měření', q:'Urči přesnou škálu měření (nominální / ordinální / intervalová / poměrová):',
+    { id:'k1_2', cat:'1', tag:'Kap. 1 · Škály měření', q:'Urči přesnou škálu měření pro následující geografické znaky:',
       blanks:[
         { label:'Kategorie pozemních komunikací / barva očí:', accept:['nominalni'], canonical:'nominální' },
         { label:'Třída bonity půdy (1–5) / Beaufortova stupnice:', accept:['ordinalni'], canonical:'ordinální' },
@@ -2033,7 +2033,7 @@ document.querySelectorAll('.a').forEach(el=>{const t=el.textContent.trim();if(/^
       hint:'Bez mezer = histogram; s mezerami = sloupcový; 100 % celek = výsečový; kumulované = součtová čára / ogiva.',
       exp:'Histogram (spojitá data bez mezer), sloupcový (kategorie s mezerami), výsečový (relativní podíly), součtová čára/ogiva (kumulované četnosti).'
     },
-    { id:'k2_3', cat:'2', tag:'Kap. 2 · Míry úrovně (polohy)', q:'Kterou charakteristiku úrovně (modus / medián / aritmetický průměr / vážený průměr / geometrický průměr) zvolíš?',
+    { id:'k2_3', cat:'2', tag:'Kap. 2 · Míry úrovně (polohy)', q:'Kterou charakteristiku úrovně (polohy) zvolíš v těchto situacích?',
       blanks:[
         { label:'Jediná použitelná pro nominální data (nejčetnější hodnota):', accept:['modus'], canonical:'modus' },
         { label:'Data s extrémní odlehlou hodnotou nebo ordinální data:', accept:['median'], canonical:'medián' },
@@ -2062,7 +2062,7 @@ document.querySelectorAll('.a').forEach(el=>{const t=el.textContent.trim();if(/^
       hint:'Rozptyl na druhou, směrodatná odchylka původní, variační koeficient v %, tvary bez jednotky.',
       exp:'Rozptyl = kvadrát jednotky, směrodatná odchylka = původní jednotka, variační koeficient = %, šikmost a špičatost = bezrozměrné.'
     },
-    { id:'k2_6', cat:'2', tag:'Kap. 2 · Variabilita', q:'Která ze 4 běžných měr variability (variační rozpětí, rozptyl, směrodatná odchylka, variační koeficient) NENÍ založena na všech hodnotách souboru?',
+    { id:'k2_6', cat:'2', tag:'Kap. 2 · Variabilita', q:'Která z běžných měr variability NENÍ založena na všech hodnotách souboru?',
       blanks:[{ label:'Název míry:', accept:['variacni rozpeti','r','rozpeti'], canonical:'variační rozpětí (R)' }],
       hint:'Bere jen nejvyšší minus nejnižší hodnotu.',
       exp:'Variační rozpětí R = max − min využívá jen dvě krajní hodnoty, ostatní hodnoty uvnitř ignoruje.'
@@ -2175,7 +2175,7 @@ document.querySelectorAll('.a').forEach(el=>{const t=el.textContent.trim();if(/^
       hint:'68,3 % (±1σ), 95 % (±1,96σ), 95,5 % (±2σ), 99,7 % (±3σ).',
       exp:'Pravidlo 3σ: ±1σ = 68,3 %, ±1,96σ = 95 %, ±2σ = 95,5 %, ±3σ = 99,7 %.'
     },
-    { id:'k5_2', cat:'45', tag:'Kap. 5 · Police 1 (diskrétní rozdělení)', q:'Které diskrétní rozdělení (binomické / Poissonovo) a jaký má parametr?',
+    { id:'k5_2', cat:'45', tag:'Kap. 5 · Diskrétní rozdělení', q:'Urči správné diskrétní teoretické rozdělení a jeho parametr:',
       blanks:[
         { label:'Pokus má jen 2 výsledky (ANO/NE), známe pevný počet n:', accept:['binomicke','binomicke rozdeleni'], canonical:'binomické rozdělení' },
         { label:'Počet vzácných jevů za čas / na ploše (bouřky za rok):', accept:['poissonovo','poissonovo rozdeleni','poisson'], canonical:'Poissonovo rozdělení' },
@@ -2184,7 +2184,7 @@ document.querySelectorAll('.a').forEach(el=>{const t=el.textContent.trim();if(/^
       hint:'2 možnosti + známé n = binomické; vzácné jevy za čas = Poissonovo s parametrem λ.',
       exp:'Binomické (2 výsledky, parametry n, p); Poissonovo (vzácné jevy za čas/plochu, parametr λ).'
     },
-    { id:'k5_3', cat:'45', tag:'Kap. 5 · Police 3 (pomocná rozdělení)', q:'Přiřaď správné pomocné (testovací) rozdělení (Studentovo t / Chí-kvadrát / Fisherovo F):',
+    { id:'k5_3', cat:'45', tag:'Kap. 5 · Pomocná rozdělení', q:'Přiřaď správné pomocné (testovací) teoretické rozdělení:',
       blanks:[
         { label:'Symetrické, kladné i záporné hodnoty, parametr ν (testy průměru):', accept:['t','studentovo','studentovo t','t rozdeleni','t-rozdeleni'], canonical:'Studentovo (t) rozdělení' },
         { label:'Asymetrické, jen kladné hodnoty, 1 parametr ν (rozptyl, dobrá shoda):', accept:['chi-kvadrat','chi kvadrát','chi2','chi kvadrat','chí-kvadrát','chí kvadrát','x2'], canonical:'Chí-kvadrát (χ²) rozdělení' },
@@ -2326,16 +2326,27 @@ document.querySelectorAll('.a').forEach(el=>{const t=el.textContent.trim();if(/^
     }
   ];
 
-  let currentCat = 'ALL', currentList = [...QUESTIONS];
+  const FIXED_ORDER = new Set(['k1_3','k2_7','k3_3','k4_1','k4_2']);
+  function shuffleArr(a){
+    for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    return a;
+  }
+  function mixList(list){
+    shuffleArr(list);
+    list.forEach(q=>{ if(!FIXED_ORDER.has(q.id) && q.blanks.length>1) shuffleArr(q.blanks); });
+    return list;
+  }
+
+  let currentCat = 'ALL', currentList = mixList([...QUESTIONS]);
   const state = {};
   function updateRetryTab(){
     $('qt_retryTab').textContent = `🔁 K opakování (${retrySet.size})`;
     document.querySelector('#qt_filters [data-cat="ALL"]').textContent = `Vše (${QUESTIONS.length})`;
   }
   function getFiltered(cat){
-    if(cat==='ALL') return [...QUESTIONS];
-    if(cat==='RETRY') return QUESTIONS.filter(q=>retrySet.has(q.id));
-    return QUESTIONS.filter(q=>q.cat===cat);
+    if(cat==='ALL') return mixList([...QUESTIONS]);
+    if(cat==='RETRY') return mixList(QUESTIONS.filter(q=>retrySet.has(q.id)));
+    return mixList(QUESTIONS.filter(q=>q.cat===cat));
   }
   function updateScore(){
     let done=0, ok=0;
@@ -2357,12 +2368,13 @@ document.querySelectorAll('.a').forEach(el=>{const t=el.textContent.trim();if(/^
     box.innerHTML = currentList.map((q, idx)=>{
       const st = state[q.id] || {}, starred = retrySet.has(q.id);
       const cls = st.checked ? (st.ok ? 'ok' : 'bad') : '';
+      const tagTxt = st.checked ? `#${idx+1} · ${q.tag}` : `Otázka #${idx+1}`;
       const blanksHtml = q.blanks.map((bl, bi)=>{
         const val = (st.inputs && st.inputs[bi]) ? st.inputs[bi].replace(/"/g,'&quot;') : '';
         const inCls = st.checked ? (st.blankOk?.[bi] ? 'in-ok' : 'in-bad') : '';
         return `<div class="qt-row"><label for="qin_${q.id}_${bi}">${bl.label}</label><input id="qin_${q.id}_${bi}" class="${inCls}" type="text" value="${val}" placeholder="Napiš odpověď…" autocomplete="off" data-qid="${q.id}"></div>`;
       }).join('');
-      return `<div class="qt-card ${cls}"><div class="qt-head"><span class="qt-tag">#${idx+1} · ${q.tag}</span><button type="button" class="qt-star ${starred?'on':''}" data-act="star" data-id="${q.id}">${starred?'⭐ K opakování':'☆ Označit k opakování'}</button></div><div class="qt-q">${q.q}</div>${q.svg?`<div class="qt-svg">${q.svg}</div>`:''}<div class="qt-blanks">${blanksHtml}</div><div class="qt-actions"><button type="button" class="qt-btn qt-btn-p" data-act="check" data-id="${q.id}">✔ Zkontrolovat</button><button type="button" class="qt-btn qt-btn-g" data-act="hint" data-id="${q.id}">💡 Nápověda</button><button type="button" class="qt-btn qt-btn-g" data-act="reveal" data-id="${q.id}">👁 Ukázat řešení</button>${st.checked && !st.ok ? `<button type="button" class="qt-btn qt-btn-ok" data-act="selfok" data-id="${q.id}">✓ Uznat si (jiná formulace)</button>` : ''}</div><div class="qt-hint" id="qhint_${q.id}">${q.hint}</div><div class="qt-fb ${st.checked?(st.ok?'ok':'bad'):''}" style="${st.checked?'display:block':''}">${st.checked?buildFb(q,st):''}</div></div>`;
+      return `<div class="qt-card ${cls}"><div class="qt-head"><span class="qt-tag">${tagTxt}</span><button type="button" class="qt-star ${starred?'on':''}" data-act="star" data-id="${q.id}">${starred?'⭐ K opakování':'☆ Označit k opakování'}</button></div><div class="qt-q">${q.q}</div>${q.svg?`<div class="qt-svg">${q.svg}</div>`:''}<div class="qt-blanks">${blanksHtml}</div><div class="qt-actions"><button type="button" class="qt-btn qt-btn-p" data-act="check" data-id="${q.id}">✔ Zkontrolovat</button><button type="button" class="qt-btn qt-btn-g" data-act="hint" data-id="${q.id}">💡 Nápověda</button><button type="button" class="qt-btn qt-btn-g" data-act="reveal" data-id="${q.id}">👁 Ukázat řešení</button>${st.checked && !st.ok ? `<button type="button" class="qt-btn qt-btn-ok" data-act="selfok" data-id="${q.id}">✓ Uznat si (jiná formulace)</button>` : ''}</div><div class="qt-hint" id="qhint_${q.id}">${q.hint}</div><div class="qt-fb ${st.checked?(st.ok?'ok':'bad'):''}" style="${st.checked?'display:block':''}">${st.checked?buildFb(q,st):''}</div></div>`;
     }).join('');
     updateScore();
   }
@@ -2396,7 +2408,7 @@ document.querySelectorAll('.a').forEach(el=>{const t=el.textContent.trim();if(/^
   document.querySelectorAll('#qt_filters .qt-pill').forEach(b=>b.addEventListener('click',()=>selectCat(b.dataset.cat)));
   $('qt_checkAll').addEventListener('click',()=>{ currentList.forEach(q=>checkOne(q.id,true)); render(); });
   $('qt_startRetry').addEventListener('click',()=>{ retrySet.forEach(id=>delete state[id]); selectCat('RETRY'); });
-  $('qt_shuffle').addEventListener('click',()=>{ for(let i=currentList.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [currentList[i],currentList[j]]=[currentList[j],currentList[i]]; } render(); });
+  $('qt_shuffle').addEventListener('click',()=>{ currentList.forEach(q=>delete state[q.id]); mixList(currentList); render(); });
   $('qt_reset').addEventListener('click',()=>{ currentList.forEach(q=>delete state[q.id]); render(); });
   updateRetryTab(); render();
 })();
