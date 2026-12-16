@@ -74,6 +74,52 @@ details.more>summary{background:#e0f2fe;color:#075985}
 .widget input,.widget select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:15px}
 .widget .out{margin-top:10px;padding:10px 14px;border-radius:8px;background:#f1f5f9;font-weight:600}
 .top{position:fixed;right:16px;bottom:16px;background:var(--blue);color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:13px;box-shadow:0 2px 6px #0004}
+/* ---- přepínač karet Přehled / Testík ---- */
+.main-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.main-tab{border:2px solid var(--line);background:#f1f5f9;color:var(--ink);padding:10px 18px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:.15s}
+.main-tab:hover{background:#e2e8f0}
+.main-tab.active{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 2px 8px rgba(37,99,235,.22)}
+.main-tab.quiz-tab.active{background:linear-gradient(120deg,#2563eb,#0d9488);border-color:#0d9488}
+#toc a.toc-quiz{background:#ecfdf5;color:#065f46;font-weight:700;border:1px solid #a7f3d0;margin-top:8px}
+#toc a.toc-quiz:hover{background:#d1fae5}
+/* ---- styly vypisovacího testíku (.qt-*) ---- */
+.qt-toolbar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:12px}
+.qt-pill{border:1px solid var(--line);background:#f1f5f9;color:var(--ink);padding:5px 11px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600}
+.qt-pill:hover{background:#e2e8f0}
+.qt-pill.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.qt-pill.err{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.qt-pill.err.active{background:var(--red);color:#fff;border-color:var(--red)}
+.qt-stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.qt-bar-bg{flex:1;min-width:160px;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.qt-bar-fill{height:100%;background:linear-gradient(90deg,#16a34a,#2563eb);width:0%;transition:.3s}
+.qt-btn{border:none;border-radius:8px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}
+.qt-btn-p{background:var(--blue);color:#fff}.qt-btn-p:hover{background:#1d4ed8}
+.qt-btn-a{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}.qt-btn-a:hover{background:#fde68a}
+.qt-btn-g{background:#f1f5f9;color:#334155;border:1px solid var(--line)}.qt-btn-g:hover{background:#e2e8f0}
+.qt-btn-ok{background:#dcfce7;color:#166534;border:1px solid #86efac}.qt-btn-ok:hover{background:#bbf7d0}
+.qt-card{background:var(--card);border:1.5px solid var(--line);border-radius:13px;padding:16px 18px;margin-bottom:13px}
+.qt-card.ok{border-color:#86efac;background:#f0fdf4}
+.qt-card.bad{border-color:#fca5a5;background:#fef2f2}
+.qt-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.qt-tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eff6ff;color:#1d4ed8;text-transform:uppercase}
+.qt-star{background:none;border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:12.5px;cursor:pointer;color:#64748b}
+.qt-star.on{background:#fef3c7;border-color:#f59e0b;color:#92400e;font-weight:700}
+.qt-q{font-size:15.5px;font-weight:600;margin:4px 0 10px}
+.qt-svg{margin:8px 0 12px;text-align:center}
+.qt-svg svg{max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+.qt-blanks{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.qt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qt-row label{min-width:220px;font-size:13.5px;color:#475569;font-weight:600}
+.qt-row input{flex:1;min-width:210px;padding:8px 11px;border:1.5px solid #cbd5e1;border-radius:8px;font:14.5px "Segoe UI",Arial,sans-serif;outline:none;background:#fff}
+.qt-row input:focus{border-color:var(--blue)}
+.qt-row input.in-ok{border-color:var(--green);background:#f0fdf4}
+.qt-row input.in-bad{border-color:var(--red);background:#fff}
+.qt-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.qt-hint{margin-top:8px;padding:8px 12px;background:#fffbeb;border-left:4px solid var(--amber);border-radius:6px;font-size:13.5px;color:#78350f;display:none}
+.qt-fb{margin-top:9px;padding:10px 12px;border-radius:8px;font-size:13.5px;display:none}
+.qt-fb.ok{background:#dcfce7;color:#14532d;border-left:4px solid var(--green)}
+.qt-fb.bad{background:#fee2e2;color:#7f1d1d;border-left:4px solid var(--red)}
+.qt-empty{text-align:center;padding:36px 20px;background:var(--card);border:1px dashed #cbd5e1;border-radius:14px;color:#475569}
 </style>
 </head>
 <body>
@@ -92,11 +138,19 @@ details.more>summary{background:#e0f2fe;color:#075985}
   <a href="#korelace">8. Korelace</a>
   <a href="#regrese">9. Regrese (10.1–10.4)</a>
   <a href="#bonus" class="bonus">⭐ BONUS: 10.5 a dál</a>
+  <a href="#testik" class="toc-quiz" id="tocQuizLink">✍️ Vypisovací testík</a>
 </nav>
 
 <main>
 <h1>Statistika 1 – přehled látky</h1>
 <p class="sub">Podle přednášek MUNI (Statistické metody a zpracování dat 1, 2026). Stručně, v blocích a rozhodovacích stromech. Fialové roletky <b>🟣 MENDELU</b> obsahují rozšiřující látku (včetně postupů v programu Gretl).</p>
+
+<div class="main-tabs">
+  <button type="button" class="main-tab active" id="tabPrehled">📖 Přehled látky (kap. 0–10)</button>
+  <button type="button" class="main-tab quiz-tab" id="tabTest">✍️ Vypisovací testík (39 karet / 122 pojmů)</button>
+</div>
+
+<div id="view_prehled">
 
 <!-- ================= 0. ÚVOD ================= -->
 <h2 class="chap" id="uvod">0. Úvod a mapa učiva</h2>
@@ -1438,6 +1492,35 @@ F-statistic:     8 on 1 and 3 DF,  p-value: 0.06628</pre>
 </div>
 
 <p class="sub" style="margin-top:40px">Přehled vytvořen podle přednášek Statistika 1 (MUNI, 2026) a doplněn o rozšíření pro MENDELU (Gretl). Pro přípravu, ne jako oficiální materiál.</p>
+</div><!-- /view_prehled -->
+
+<!-- ================= KARTA: VYPISOVACÍ TESTÍK ================= -->
+<div id="view_test" style="display:none">
+  <h2 class="chap" id="testik" style="background:linear-gradient(120deg,#1e3a8a,#2563eb,#0d9488);margin-top:0">✍️ Vypisovací testík – kompletní procvičení (kap. 1–10)</h2>
+  <p class="sub" style="margin-bottom:12px">Podle bodů od profesorky a odpovědníků. Vše si píšeš sama z hlavy (bez diakritiky i s drobnými obměnami). Každá chyba nebo otázka označená ⭐ se uloží do <b>🔁 K opakování</b>.</p>
+  <div class="qt-toolbar" id="qt_filters">
+    <button type="button" class="qt-pill active" data-cat="ALL">Vše (39)</button>
+    <button type="button" class="qt-pill" data-cat="1">Kap. 1 Pojmy &amp; škály</button>
+    <button type="button" class="qt-pill" data-cat="2">Kap. 2 Popisná</button>
+    <button type="button" class="qt-pill" data-cat="3">Kap. 3 EDA &amp; grafy</button>
+    <button type="button" class="qt-pill" data-cat="45">Kap. 4–5 Rozdělení</button>
+    <button type="button" class="qt-pill" data-cat="6">Kap. 6 Odhady</button>
+    <button type="button" class="qt-pill" data-cat="78">Kap. 7–8 Hypotézy &amp; testy</button>
+    <button type="button" class="qt-pill" data-cat="910">Kap. 9–10 Korelace &amp; regrese</button>
+    <button type="button" class="qt-pill err" data-cat="RETRY" id="qt_retryTab">🔁 K opakování (0)</button>
+  </div>
+  <div class="qt-stats">
+    <div style="font-weight:700;font-size:14px" id="qt_scoreTxt">Zodpovězeno: 0 / 0 · Správně: 0</div>
+    <div class="qt-bar-bg"><div class="qt-bar-fill" id="qt_barFill"></div></div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap">
+      <button type="button" class="qt-btn qt-btn-p" id="qt_checkAll">✔ Zkontrolovat vše</button>
+      <button type="button" class="qt-btn qt-btn-a" id="qt_startRetry">🔁 Opakovat jen chybné / ⭐</button>
+      <button type="button" class="qt-btn qt-btn-g" id="qt_shuffle">🔀 Zamíchat</button>
+      <button type="button" class="qt-btn qt-btn-g" id="qt_reset">↺ Vymazat odpovědi</button>
+    </div>
+  </div>
+  <div id="qt_quiz"></div>
+</div><!-- /view_test -->
 </main>
 <a class="top" href="#uvod">↑ nahoru</a>
 
@@ -1834,10 +1917,489 @@ function wRefresh(){
 ['w_test','w_p','w_a'].forEach(id=>$(id).addEventListener('input',wRefresh));wRefresh();
 /* obarvení větví ANO / NE ve stromech */
 document.querySelectorAll('.a').forEach(el=>{const t=el.textContent.trim();if(/^ANO\b/.test(t))el.classList.add('y');else if(/^NE\b/.test(t))el.classList.add('n');});
-/* postranní panel s obsahem */
-(function(){const b=document.body,btn=$('navbtn');if(window.innerWidth<1000)b.classList.add('navhidden');
- btn.addEventListener('click',()=>b.classList.toggle('navhidden'));
- document.querySelectorAll('#toc a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<1000)b.classList.add('navhidden');}));})();
+/* postranní panel s obsahem + přepínání karet Přehled / Testík */
+(function(){
+  const b=document.body,btn=$('navbtn'),vp=$('view_prehled'),vt=$('view_test'),tp=$('tabPrehled'),tt=$('tabTest');
+  function showTab(mode){
+    const isTest = mode === 'test';
+    vp.style.display = isTest ? 'none' : 'block';
+    vt.style.display = isTest ? 'block' : 'none';
+    tp.classList.toggle('active', !isTest);
+    tt.classList.toggle('active', isTest);
+    if(isTest) window.scrollTo({top:0,behavior:'smooth'});
+  }
+  tp.addEventListener('click',()=>showTab('prehled'));
+  tt.addEventListener('click',()=>showTab('test'));
+  if(window.innerWidth<1000)b.classList.add('navhidden');
+  btn.addEventListener('click',()=>b.classList.toggle('navhidden'));
+  document.querySelectorAll('#toc a').forEach(a=>a.addEventListener('click',e=>{
+    if(a.id==='tocQuizLink'){ e.preventDefault(); showTab('test'); }
+    else { showTab('prehled'); }
+    if(window.innerWidth<1000)b.classList.add('navhidden');
+  }));
+})();
+
+/* ---- VYPISOVACÍ TESTÍK (kap. 1–10) ---- */
+(function(){
+  const STORAGE_KEY = 'stat1_retry_ids_v1';
+  let retrySet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+  function saveRetry(){ localStorage.setItem(STORAGE_KEY, JSON.stringify([...retrySet])); updateRetryTab(); }
+  function qnorm(s){
+    return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/,/g,'.').replace(/[–—−]/g,'-').replace(/\s+/g,' ').trim();
+  }
+  function matchAnswer(userRaw, acceptList){
+    const u = qnorm(userRaw); if(!u) return false;
+    return acceptList.some(a => {
+      const t = qnorm(a); if(u === t) return true;
+      const nu = parseFloat(u.replace('%','').trim()), nt = parseFloat(t.replace('%','').trim());
+      if(!isNaN(nu)&&!isNaN(nt)&&/^[+-]?\d+(\.\d+)?\s*%?$/.test(u)&&/^[+-]?\d+(\.\d+)?\s*%?$/.test(t)) return Math.abs(nu-nt)<1e-6;
+      return false;
+    });
+  }
+  function svgBox(){
+    return `<svg viewBox="0 0 380 220" width="360"><circle cx="90" cy="20" r="4" fill="#dc2626"/><text x="118" y="24" font-size="13" font-weight="bold" fill="#b91c1c">F</text><circle cx="90" cy="38" r="3.5" fill="#dc2626"/><circle cx="90" cy="48" r="3.5" fill="#dc2626"/><circle cx="90" cy="56" r="3.5" fill="#dc2626"/><path d="M102,36 L110,36 L110,58 L102,58" fill="none" stroke="#dc2626" stroke-width="1.5"/><text x="118" y="51" font-size="13" font-weight="bold" fill="#dc2626">G</text><line x1="76" y1="74" x2="104" y2="74" stroke="#dc2626" stroke-width="2.5"/><line x1="90" y1="74" x2="90" y2="100" stroke="#dc2626" stroke-width="2"/><text x="118" y="78" font-size="13" font-weight="bold">A</text><rect x="68" y="100" width="44" height="58" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><line x1="68" y1="132" x2="112" y2="132" stroke="#b91c1c" stroke-width="3"/><text x="118" y="104" font-size="13" font-weight="bold" fill="#1e3a8a">B</text><text x="118" y="136" font-size="13" font-weight="bold" fill="#b91c1c">C</text><text x="118" y="162" font-size="13" font-weight="bold" fill="#1e3a8a">D</text><line x1="90" y1="158" x2="90" y2="188" stroke="#dc2626" stroke-width="2"/><line x1="76" y1="188" x2="104" y2="188" stroke="#dc2626" stroke-width="2.5"/><text x="118" y="192" font-size="13" font-weight="bold">E</text><circle cx="90" cy="208" r="4" fill="#dc2626"/><text x="118" y="212" font-size="13" font-weight="bold" fill="#b91c1c">H</text><text x="175" y="110" font-size="12" fill="#475569">Krabice = B až D</text><text x="175" y="130" font-size="12" fill="#475569">Fousky = A a E</text><text x="175" y="150" font-size="12" fill="#475569">Tečky za fousky = G, F, H</text></svg>`;
+  }
+  function svgSkewRight(){
+    return `<svg viewBox="0 0 320 120" width="290"><line x1="20" y1="100" x2="300" y2="100" stroke="#334155"/><path d="M25,98 Q140,95 190,62 Q235,16 255,22 Q278,34 292,98" fill="none" stroke="#2563eb" stroke-width="2.5"/><line x1="195" y1="100" x2="195" y2="58" stroke="#16a34a" stroke-dasharray="3"/><line x1="226" y1="100" x2="226" y2="30" stroke="#d97706" stroke-dasharray="3"/><line x1="250" y1="100" x2="250" y2="21" stroke="#dc2626" stroke-dasharray="3"/><text x="195" y="114" text-anchor="middle" font-size="11" font-weight="bold">X1</text><text x="226" y="114" text-anchor="middle" font-size="11" font-weight="bold">X2</text><text x="250" y="114" text-anchor="middle" font-size="11" font-weight="bold">X3</text></svg>`;
+  }
+  function svgDistFunc(){
+    return `<svg viewBox="0 0 320 125" width="290"><line x1="40" y1="100" x2="295" y2="100" stroke="#334155"/><line x1="40" y1="18" x2="40" y2="100" stroke="#334155"/><text x="32" y="24" text-anchor="end" font-size="10">1</text><text x="32" y="62" text-anchor="end" font-size="10">0,5</text><text x="32" y="102" text-anchor="end" font-size="10">0</text><text x="165" y="115" text-anchor="middle" font-size="10">0</text><text x="80" y="115" text-anchor="middle" font-size="10">−3</text><text x="250" y="115" text-anchor="middle" font-size="10">+3</text><path d="M50,99 C110,99 135,88 165,59 C195,30 220,20 285,20" fill="none" stroke="#dc2626" stroke-width="2.6"/><text x="18" y="60" font-size="11" font-weight="bold" fill="#0f172a">F(x)</text></svg>`;
+  }
+  function svgTernary(){
+    return `<svg viewBox="0 0 220 145" width="200"><polygon points="110,16 40,126 180,126" fill="#f8fafc" stroke="#334155" stroke-width="2"/><circle cx="96" cy="88" r="4.5" fill="#dc2626"/><line x1="96" y1="88" x2="156" y2="88" stroke="#2563eb" stroke-width="1.4"/><line x1="96" y1="88" x2="72" y2="126" stroke="#2563eb" stroke-width="1.4"/><line x1="96" y1="88" x2="79" y2="62" stroke="#2563eb" stroke-width="1.4"/><text x="110" y="12" text-anchor="middle" font-size="11" font-weight="bold">%A</text><text x="30" y="132" text-anchor="end" font-size="11" font-weight="bold">%C</text><text x="190" y="132" text-anchor="start" font-size="11" font-weight="bold">%B</text></svg>`;
+  }
+
+  const QUESTIONS = [
+    { id:'k1_1', cat:'1', tag:'Kap. 1 · Typy znaků', q:'Doplň přesný typ statistického znaku (alternativní / množný / diskrétní / spojitý):',
+      blanks:[
+        { label:'Zaměstnanost (zaměstnaný / nezaměstnaný):', accept:['alternativni','alternativni znak'], canonical:'alternativní' },
+        { label:'Kategorie land use (les, pole, voda, zástavba):', accept:['mnozny','mnozny znak'], canonical:'množný' },
+        { label:'Počet suchých měsíců v roce:', accept:['diskretni','diskretni znak'], canonical:'diskrétní' },
+        { label:'Průtok ve vodním toku / index stáří:', accept:['spojity','spojity znak'], canonical:'spojitý' }
+      ],
+      hint:'Kvalitativní = alternativní (2 možnosti) nebo množný (3+); kvantitativní = diskrétní (počty) nebo spojitý (měření i indexy/podíly).',
+      exp:'Zaměstnanost má jen 2 varianty (alternativní), land use víc kategorií (množný), počet měsíců jsou celá čísla (diskrétní), průtok i index stáří nabývají libovolných desetinných hodnot (spojitý).'
+    },
+    { id:'k1_2', cat:'1', tag:'Kap. 1 · Škály měření', q:'Urči přesnou škálu měření (nominální / ordinální / intervalová / poměrová):',
+      blanks:[
+        { label:'Kategorie pozemních komunikací / barva očí:', accept:['nominalni'], canonical:'nominální' },
+        { label:'Třída bonity půdy (1–5) / Beaufortova stupnice:', accept:['ordinalni'], canonical:'ordinální' },
+        { label:'Teplota vzduchu ve °C:', accept:['intervalova'], canonical:'intervalová' },
+        { label:'Množství srážek (mm) / délka řeky (km):', accept:['pomerova'], canonical:'poměrová' }
+      ],
+      hint:'Názvy = nominální, pořadí = ordinální, rozdíly bez pravé nuly = intervalová, pravá nula („nic“) = poměrová.',
+      exp:'0 °C neznamená „žádná teplota“ (intervalová), kdežto 0 mm srážek znamená, že nepršelo (poměrová).'
+    },
+    { id:'k1_3', cat:'1', tag:'Kap. 1 · Základní pojmy', q:'Z jakých 3 hledisek musí být vždy vymezena statistická jednotka?',
+      blanks:[
+        { label:'1. hledisko (kde):', accept:['prostorove','prostoroveho','prostor'], canonical:'prostorové' },
+        { label:'2. hledisko (co):', accept:['vecne','vecneho'], canonical:'věcné' },
+        { label:'3. hledisko (kdy):', accept:['casove','casoveho','cas'], canonical:'časové' }
+      ],
+      hint:'Kde, co a kdy (např. obyvatel Brna v roce 2025).',
+      exp:'Statistická jednotka musí být vždy vymezena prostorově, věcně a časově.'
+    },
+    { id:'k1_4', cat:'1', tag:'Kap. 1 · Soubory', q:'Jak se nazývá soubor obsahující VŠECHNY prvky, o kterých chceme učinit závěry, a jak se nazývá jeho vybraná část?',
+      blanks:[
+        { label:'Všechny prvky (celá populace):', accept:['zakladni soubor','zakladni','populace'], canonical:'základní soubor (populace)' },
+        { label:'Vybraná část k měření:', accept:['vyberovy soubor','vyberovy','vyber'], canonical:'výběrový soubor (výběr)' }
+      ],
+      hint:'Základní vs. výběrový soubor.',
+      exp:'Základní soubor = celá populace (parametry μ, σ); výběrový soubor = zkoumaný vzorek (charakteristiky x̄, s).'
+    },
+    { id:'k1_5', cat:'1', tag:'Kap. 1 · Spojité vs. diskrétní', q:'Jsou následující geografické ukazatele „diskrétní“, nebo „spojité“?',
+      blanks:[
+        { label:'Hrubá míra úmrtnosti / index stáří:', accept:['spojite','spojita','spojity'], canonical:'spojité' },
+        { label:'Věkové kategorie / tahání karet:', accept:['diskretni'], canonical:'diskrétní' }
+      ],
+      hint:'Indexy a míry jsou podíly → můžou mít libovolné desetinné číslo!',
+      exp:'Index stáří i hrubá míra úmrtnosti jsou podíly (mohou nabývat jakýchkoli desetinných hodnot → spojité). Věkové kategorie a tahání karet jsou oddělené hodnoty → diskrétní.'
+    },
+    { id:'k2_1', cat:'2', tag:'Kap. 2 · Četnosti & jednotky', q:'V jakých jednotkách se vyjadřují tyto četnosti (např. u měsíčních mezd v Kč)?',
+      blanks:[
+        { label:'Absolutní (i kumulovaná absolutní) četnost:', accept:['v poctu pripadu','pocet pripadu','poctu pripadu','v poctu','pocet'], canonical:'v počtu případů' },
+        { label:'Relativní (i kumulovaná relativní) četnost (uveď oba způsoby):', accept:['v procentech a desetinnym cislem','procenta a desetinne cislo','% a desetinne cislo','v % a desetinach','procenta, desetinne cislo','desetinnym cislem a v procentech','%','v procentech','desetinnym cislem'], canonical:'v procentech (%) nebo desetinným číslem' }
+      ],
+      hint:'Nikdy ne v Kč ani v °C! Kolikrát se to stalo vs. jaký podíl.',
+      exp:'Absolutní četnost je vždy v počtu případů; relativní četnost v procentech (%) nebo desetinným číslem (0 až 1).'
+    },
+    { id:'k2_2', cat:'2', tag:'Kap. 2 · Grafy četností', q:'Který graf se nejlépe hodí pro zobrazení těchto četností?',
+      blanks:[
+        { label:'Spojitá data v intervalech (sloupce bez mezer):', accept:['histogram','histogram a polygon','histogram a polygon cetnosti'], canonical:'histogram (příp. polygon četností)' },
+        { label:'Kategorická / diskrétní data (sloupce s mezerami):', accept:['sloupcovy','sloupkovy','sloupcovy graf','sloupkovy graf','pruhovy','pruhovy graf'], canonical:'sloupcový / pruhový graf' },
+        { label:'Relativní četnosti fᵢ (podíly na celku, 2–5 kategorií):', accept:['vysecovy','kolacovy','vysecovy graf','kolacovy graf'], canonical:'výsečový (koláčový) graf' },
+        { label:'Kumulované četnosti Nᵢ, Fᵢ (stoupá ke 100 %):', accept:['souctova cara','krivka kumulovanych cetnosti','ogiva','souctova krivka','kumulativni krivka'], canonical:'křivka kumulovaných četností (součtová čára / ogiva)' }
+      ],
+      hint:'Bez mezer = histogram; s mezerami = sloupcový; 100 % celek = výsečový; kumulované = součtová čára / ogiva.',
+      exp:'Histogram (spojitá data bez mezer), sloupcový (kategorie s mezerami), výsečový (relativní podíly), součtová čára/ogiva (kumulované četnosti).'
+    },
+    { id:'k2_3', cat:'2', tag:'Kap. 2 · Míry úrovně (polohy)', q:'Kterou charakteristiku úrovně (modus / medián / aritmetický průměr / vážený průměr / geometrický průměr) zvolíš?',
+      blanks:[
+        { label:'Jediná použitelná pro nominální data (nejčetnější hodnota):', accept:['modus'], canonical:'modus' },
+        { label:'Data s extrémní odlehlou hodnotou nebo ordinální data:', accept:['median'], canonical:'medián' },
+        { label:'Tempo růstu v čase, inflace, procentuální změny:', accept:['geometricky prumer','geometricky'], canonical:'geometrický průměr' },
+        { label:'Sloučení průměrů z různě velkých obcí (různá důležitost):', accept:['vazeny prumer','vazeny aritmeticky prumer','vazeny'], canonical:'vážený aritmetický průměr' }
+      ],
+      hint:'Nominální → modus; extrémy → medián; násobení v čase → geometrický; různé počty → vážený.',
+      exp:'Modus (nejčetnější), medián (odolný extrémům), geometrický průměr (tempo růstu/poměry), vážený průměr (různé váhy).'
+    },
+    { id:'k2_4', cat:'2', tag:'Kap. 2 · Kvantily', q:'Doplň přesné názvy / čísla u kvantilů:',
+      blanks:[
+        { label:'Kolikátý decil představuje hodnota mediánu?', accept:['5','5.','paty','paty decil','5. decil'], canonical:'5. (pátý) decil' },
+        { label:'Kolikátý percentil představuje horní kvartil (Q₃)?', accept:['75','75.','75. percentil','sedmdesaty paty'], canonical:'75. percentil' },
+        { label:'Jak se nazývá rozdíl Q₃ − Q₁?', accept:['mezikvartilove rozpeti','iqr','mezikvartilove rozpeti (iqr)'], canonical:'mezikvartilové rozpětí (IQR)' }
+      ],
+      hint:'Medián = polovina (50 %), horní kvartil = 3 čtvrtiny (75 %), Q₃ − Q₁ = IQR.',
+      exp:'Medián = 5. decil = 50. percentil; horní kvartil Q₃ = 75. percentil; Q₃ − Q₁ = mezikvartilové rozpětí (IQR).'
+    },
+    { id:'k2_5', cat:'2', tag:'Kap. 2 · Variabilita & jednotky', q:'V jakých jednotkách se vyjadřují tyto charakteristiky (např. u tlaku vzduchu v hPa)?',
+      blanks:[
+        { label:'Rozptyl (s²):', accept:['kvadrat hpa','hpa2','hpa^2','kvadrat jednotky','na druhou'], canonical:'kvadrát hPa (hPa²)' },
+        { label:'Směrodatná odchylka (s):', accept:['hpa','hektopascal','puvodni jednotka'], canonical:'hPa (původní jednotka)' },
+        { label:'Variační koeficient (v) – relativní míra variability:', accept:['%','v %','v procentech','procenta'], canonical:'%' },
+        { label:'Koeficient šikmosti (α) a špičatosti (ε):', accept:['nema jednotku','bezrozmerna','bezrozmerna velicina','zadna','bez jednotky'], canonical:'nemá jednotku (bezrozměrná veličina)' }
+      ],
+      hint:'Rozptyl na druhou, směrodatná odchylka původní, variační koeficient v %, tvary bez jednotky.',
+      exp:'Rozptyl = kvadrát jednotky, směrodatná odchylka = původní jednotka, variační koeficient = %, šikmost a špičatost = bezrozměrné.'
+    },
+    { id:'k2_6', cat:'2', tag:'Kap. 2 · Variabilita', q:'Která ze 4 běžných měr variability (variační rozpětí, rozptyl, směrodatná odchylka, variační koeficient) NENÍ založena na všech hodnotách souboru?',
+      blanks:[{ label:'Název míry:', accept:['variacni rozpeti','r','rozpeti'], canonical:'variační rozpětí (R)' }],
+      hint:'Bere jen nejvyšší minus nejnižší hodnotu.',
+      exp:'Variační rozpětí R = max − min využívá jen dvě krajní hodnoty, ostatní hodnoty uvnitř ignoruje.'
+    },
+    { id:'k2_7', cat:'2', tag:'Kap. 2 · Šikmost (MUNI terminologie)', q:'Podívej se na křivku na obrázku. Jak je rozdělení sešikmeno (podle MUNI přednášek) a co představují X1, X2, X3?', svg:svgSkewRight(),
+      blanks:[
+        { label:'Směr sešikmení (doleva / doprava):', accept:['doprava','sesikmeno doprava'], canonical:'doprava (vrchol vpravo, α < 0)' },
+        { label:'X1 (nejvíc vlevo):', accept:['prumer','aritmeticky prumer'], canonical:'průměr' },
+        { label:'X2 (uprostřed):', accept:['median'], canonical:'medián' },
+        { label:'X3 (pod vrcholem):', accept:['modus'], canonical:'modus' }
+      ],
+      hint:'V MUNI testech se směr říká podle VRCHOLU! Vrchol vpravo = sešikmeno doprava; modus je vždy pod vrcholem a průměr je tažený ocasem.',
+      exp:'Vrchol je vpravo → v MUNI sešikmeno doprava (α < 0). Modus je pod vrcholem (X3), medián uprostřed (X2) a průměr je stažený dlouhým levým ocasem (X1).'
+    },
+    { id:'k2_8', cat:'2', tag:'Kap. 2 · Špičatost', q:'Jaký tvar / druh zašpičatění představuje koeficient špičatosti (exces) ε?',
+      blanks:[
+        { label:'ε > 0 (vysoký úzký vrchol):', accept:['kladne zaspicateni','kladna spicatost','spicate','kladne'], canonical:'kladné zašpičatění (špičaté / „věž“)' },
+        { label:'ε = 0 (normální zvon):', accept:['normalni zaspicateni','normalni'], canonical:'normální zašpičatění' },
+        { label:'ε < 0 (široká placka):', accept:['zaporne zaspicateni','zaporna spicatost','ploche','zaporne'], canonical:'záporné zašpičatění (ploché / „placka“)' }
+      ],
+      hint:'+ nahoru (kladné), 0 = normální, − dolů (záporné).',
+      exp:'ε > 0 = kladné zašpičatění (věž), ε = 0 = normální zvon, ε < 0 = záporné zašpičatění (placka).'
+    },
+    { id:'k3_1', cat:'3', tag:'Kap. 3 · EDA', q:'Co znamená zkratka EDA a patří do ní „testování hypotéz“ a „intervaly spolehlivosti“? (ano / ne)',
+      blanks:[
+        { label:'Český název EDA:', accept:['pruzkumova analyza dat','exploracni analyza dat','pruzkumova (exploracni) analyza dat','pruzkumova analyza'], canonical:'průzkumová (explorační) analýza dat' },
+        { label:'Patří do EDA testování hypotéz a intervaly spolehlivosti? (ano/ne):', accept:['ne'], canonical:'ne (to je až induktivní statistika)' }
+      ],
+      hint:'EDA = kontrola dat, odlehlé hodnoty, charakteristiky úrovně a grafy PŘED samotným testováním.',
+      exp:'EDA zahrnuje logickou kontrolu dat, posouzení odlehlých hodnot, výpočet charakteristik úrovně a grafické znázornění — nikoli testování hypotéz či predikce.'
+    },
+    { id:'k3_2', cat:'3', tag:'Kap. 3 · Speciální graf & ideografika', q:'Jak se jmenuje speciální graf na obrázku a jaký význam (kvalitativní / kvantitativní) mají ideografické prostředky?', svg:svgTernary(),
+      blanks:[
+        { label:'Název trojúhelníkového grafu (3 složky = 100 %):', accept:['ternarni','ternarni graf'], canonical:'ternární graf' },
+        { label:'Ideografické prostředky (piktogramy) mají význam:', accept:['kvalitativni'], canonical:'kvalitativní' }
+      ],
+      hint:'Tři složky (písek/prach/jíl) = ternární; piktogramy neukazují přesná čísla, ale povahu jevu.',
+      exp:'Trojúhelníkový graf pro 3 složky se součtem 100 % = ternární graf. Ideografické prostředky mají význam kvalitativní.'
+    },
+    { id:'k3_3', cat:'3', tag:'Kap. 3 · Statistická tabulka', q:'Napiš 3 povinné náležitosti správné statistické tabulky (kromě samotných čísel):',
+      blanks:[
+        { label:'1. (nad tabulkou – co v ní je / číslo):', accept:['nazev','nazev tabulky','oznaceni','oznaceni tabulky','casove urceni','jednotky','jednotky mereni','zdroj','zdroj dat','poznamky','vysvetlivky'], canonical:'název a označení tabulky (např. Tab. 1)' },
+        { label:'2. (kdy a v čem jsou data):', accept:['jednotky','jednotky mereni','casove urceni','cas','obdobi','rok','prostorove urceni','nazev','zdroj','zdroj dat','poznamky','vysvetlivky'], canonical:'časové určení a jednotky měření' },
+        { label:'3. (pod tabulkou – metodika / původ dat):', accept:['zdroj','zdroj dat','poznamky','vysvetlivky','poznamky nebo vysvetlivky','jednotky','jednotky mereni','casove urceni','nazev'], canonical:'zdroj dat a poznámky/vysvětlivky k metodice' }
+      ],
+      hint:'Označení (Tab. 1), úplný název, časové/prostorové určení, jednotky měření, poznámky/vysvětlivky, zdroj dat.',
+      exp:'Tabulka musí mít označení, úplný název, časové a prostorové určení, jednotky měření, přesná čísla, poznámky/vysvětlivky a zdroj dat.'
+    },
+    { id:'k3_4', cat:'3', tag:'Kap. 3 · Boxplot (písmena A–H)', q:'Urči podle obrázku boxplotu, co znamenají tato písmena (pozor na F vs. G vs. A!):', svg:svgBox(),
+      blanks:[
+        { label:'F (nejvyšší tečka úplně nahoře):', accept:['maximalni hodnota','max','maximum','maximalni hodnota v datech','maximalni hodnota v datech (extrem)','extrem','absolutni maximum'], canonical:'maximální hodnota v datech (extrém)' },
+        { label:'G (skupina teček nad horním fousem):', accept:['odlehle hodnoty','odlehla hodnota','outliers','odlehle'], canonical:'odlehlé hodnoty (outliers)' },
+        { label:'B (horní hrana krabice):', accept:['horni kvartil','q3','3. kvartil','treti kvartil'], canonical:'horní kvartil (Q₃)' },
+        { label:'C (čára uvnitř krabice):', accept:['median','q2'], canonical:'medián (Q₂)' },
+        { label:'D (dolní hrana krabice):', accept:['dolni kvartil','q1','1. kvartil','prvni kvartil'], canonical:'dolní kvartil (Q₁)' }
+      ],
+      hint:'F = Finiš (abs. max), G = odlehlé tečky, A = konec fousu, B = Q₃, C = medián, D = Q₁, B−D = IQR.',
+      exp:'F = maximální hodnota v datech (extrém), G = odlehlé hodnoty, A = horní fous, B = horní kvartil Q₃, C = medián, D = dolní kvartil Q₁, E = dolní fous, H = minimální hodnota.'
+    },
+    { id:'k3_5', cat:'3', tag:'Kap. 3 · P–P a Q–Q graf', q:'K čemu slouží P–P graf a Q–Q graf a jak z nich poznáš, že data mají normální rozdělení?',
+      blanks:[
+        { label:'K čemu oba grafy slouží:', accept:['overeni normality','posouzeni normality','normalita','test normality','overeni normalniho rozdeleni','posouzeni normalniho rozdeleni'], canonical:'posouzení / ověření normality dat' },
+        { label:'Kdy jsou data podle grafu normální (kde leží body)?', accept:['u primky','na primce','blizko primky','kolem primky','podel primky','u cervene primky','blizko cervene primky'], canonical:'body leží blízko (podél) přímky' }
+      ],
+      hint:'Oba ověřují normalitu; sleduješ, jestli se body drží přímky.',
+      exp:'P–P (pravděpodobnostní) i Q–Q (kvantil–kvantilový) graf slouží k grafickému posouzení normality. Pokud body leží blízko přímky, data jsou normální.'
+    },
+    { id:'k3_6', cat:'3', tag:'Kap. 3 · Standardizace vs. transformace', q:'Doplň klíčové vlastnosti standardizace a spočítej jeden příklad z-skóre:',
+      blanks:[
+        { label:'Standardizovaná řada má aritmetický průměr rovný:', accept:['0','nula','nule'], canonical:'0' },
+        { label:'Standardizovaná řada má směrodatnou odchylku rovnou:', accept:['1','jedna','jedne'], canonical:'1' },
+        { label:'Průměrná teplota je 17 °C, s = 1 °C. Jaké je z pro rok s 19 °C?', accept:['2','+2'], canonical:'2' },
+        { label:'Co děláš, když data NEJSOU normální a chceš změnit jejich tvar (standardizace / transformace)?', accept:['transformace','transformaci'], canonical:'transformace (např. ln x)' }
+      ],
+      hint:'z = (x − x̄) / s. Standardizace nemění tvar (průměr 0, s = 1); tvar mění transformace.',
+      exp:'Standardizovaná řada má x̄ = 0 a s = 1. z = (19 − 17) / 1 = 2. Tvar šikmých dat mění transformace.'
+    },
+    { id:'k4_1', cat:'45', tag:'Kap. 4 · Charakterizace teoretických rozdělení', q:'Kterými 3 věcmi charakterizujeme teoretická rozdělení ve statistice?',
+      blanks:[
+        { label:'1. funkce (malé f(x) – zvon / sloupky):', accept:['frekvencni funkce','prubehem frekvencni funkce','frekvencni','hustota','hustota pravdepodobnosti'], canonical:'průběhem frekvenční funkce' },
+        { label:'2. funkce (velké F(x) – esíčko / schody od 0 do 1):', accept:['distribucni funkce','prubehem distribucni funkce','distribucni'], canonical:'průběhem distribuční funkce' },
+        { label:'3. čísla určující polohu a tvar (např. μ, σ, λ, ν):', accept:['parametry','parametry rozdeleni','parametrem'], canonical:'parametry rozdělení' }
+      ],
+      hint:'Dvě funkce (f a F) + parametry.',
+      exp:'Teoretická rozdělení charakterizujeme průběhem frekvenční funkce, průběhem distribuční funkce a parametry rozdělení.'
+    },
+    { id:'k4_2', cat:'45', tag:'Kap. 4 · Frekvenční vs. distribuční', q:'Co přesně je na obrázku? (jaká funkce + jakého konkrétního rozdělení – koukni na osu X!)', svg:svgDistFunc(),
+      blanks:[
+        { label:'Typ funkce (frekvenční / distribuční):', accept:['distribucni','distribucni funkce'], canonical:'distribuční funkce' },
+        { label:'Které konkrétní rozdělení (střed v 0, rozsah −3 až +3)?', accept:['normovane normalni','normovaneho normalniho','normovane normalni rozdeleni','n(0,1)','n(0.1)'], canonical:'normované normální rozdělení N(0, 1)' }
+      ],
+      hint:'Roste z 0 na 1 (esíčko) = distribuční; osa X od −3 do +3 se středem v 0 = normované normální.',
+      exp:'Esíčko rostoucí od 0 do 1 = distribuční funkce F(x). Střed přesně v 0 a rozsah −3 až +3 prozrazuje normované normální rozdělení N(0, 1).'
+    },
+    { id:'k4_3', cat:'45', tag:'Kap. 4 · Pravděpodobnost', q:'Spočítej pravděpodobnost (v %) a uveď, v čem pravděpodobnost vyjadřujeme:',
+      blanks:[
+        { label:'Z 10 hodů kostkou padla dvojka 2×. Jaká je empirická P (v %)?', accept:['20','20%','20 %','20.0'], canonical:'20 %' },
+        { label:'Pravděpodobnost vyjadřujeme v % nebo v …:', accept:['desetinach','v desetinach','desetinnym cislem','desetinnych cislech'], canonical:'v desetinách (0 až 1)' }
+      ],
+      hint:'2 / 10 = 0,2 = 20 %.',
+      exp:'Empirická (a posteriori) pravděpodobnost = 2/10 = 0,20 = 20 %. Vyjadřujeme ji v % nebo v desetinách.'
+    },
+    { id:'k5_1', cat:'45', tag:'Kap. 5 · Normální rozdělení (pravidlo 3σ)', q:'Doplň pravděpodobnosti a intervaly u normálního (Gaussova) rozdělení N(μ, σ):',
+      blanks:[
+        { label:'Kolik % hodnot leží v intervalu μ ± 1σ?', accept:['68.3','68.3%','68.3 %','68.27','68'], canonical:'68,3 %' },
+        { label:'Který interval odpovídá přesně 95 % pravděpodobnosti? (μ ± ?σ):', accept:['1.96','u+-1.96','1.96s','1.96 sigma','mu +- 1.96 sigma','+-1.96'], canonical:'μ ± 1,96σ' },
+        { label:'Který interval odpovídá 95,5 % pravděpodobnosti? (μ ± ?σ):', accept:['2','2s','2 sigma','+-2'], canonical:'μ ± 2σ' },
+        { label:'Kolik % hodnot leží v intervalu μ ± 3σ?', accept:['99.7','99.7%','99.7 %'], canonical:'99,7 %' }
+      ],
+      hint:'68,3 % (±1σ), 95 % (±1,96σ), 95,5 % (±2σ), 99,7 % (±3σ).',
+      exp:'Pravidlo 3σ: ±1σ = 68,3 %, ±1,96σ = 95 %, ±2σ = 95,5 %, ±3σ = 99,7 %.'
+    },
+    { id:'k5_2', cat:'45', tag:'Kap. 5 · Police 1 (diskrétní rozdělení)', q:'Které diskrétní rozdělení (binomické / Poissonovo) a jaký má parametr?',
+      blanks:[
+        { label:'Pokus má jen 2 výsledky (ANO/NE), známe pevný počet n:', accept:['binomicke','binomicke rozdeleni'], canonical:'binomické rozdělení' },
+        { label:'Počet vzácných jevů za čas / na ploše (bouřky za rok):', accept:['poissonovo','poissonovo rozdeleni','poisson'], canonical:'Poissonovo rozdělení' },
+        { label:'Jak se nazývá parametr Poissonova rozdělení (řecké písmeno)?', accept:['lambda','λ'], canonical:'lambda (λ)' }
+      ],
+      hint:'2 možnosti + známé n = binomické; vzácné jevy za čas = Poissonovo s parametrem λ.',
+      exp:'Binomické (2 výsledky, parametry n, p); Poissonovo (vzácné jevy za čas/plochu, parametr λ).'
+    },
+    { id:'k5_3', cat:'45', tag:'Kap. 5 · Police 3 (pomocná rozdělení)', q:'Přiřaď správné pomocné (testovací) rozdělení (Studentovo t / Chí-kvadrát / Fisherovo F):',
+      blanks:[
+        { label:'Symetrické, kladné i záporné hodnoty, parametr ν (testy průměru):', accept:['t','studentovo','studentovo t','t rozdeleni','t-rozdeleni'], canonical:'Studentovo (t) rozdělení' },
+        { label:'Asymetrické, jen kladné hodnoty, 1 parametr ν (rozptyl, dobrá shoda):', accept:['chi-kvadrat','chi kvadrát','chi2','chi kvadrat','chí-kvadrát','chí kvadrát','x2'], canonical:'Chí-kvadrát (χ²) rozdělení' },
+        { label:'Asymetrické, jen kladné hodnoty, 2 parametry ν₁ a ν₂ (poměr 2 rozptylů):', accept:['f','fisherovo','fisher-snedecorovo','f rozdeleni','f-rozdeleni','fisherovo-snedecorovo'], canonical:'Fisher–Snedecorovo (F) rozdělení' }
+      ],
+      hint:'Jediné symetrické z těch tří je t; jen kladné s jedním ν je χ²; se dvěma ν₁, ν₂ je F.',
+      exp:'Studentovo t (symetrické, +/−, ν), Chí-kvadrát χ² (asymetrické, jen +, ν), Fisher–Snedecorovo F (asymetrické, jen +, ν₁ a ν₂).'
+    },
+    { id:'k5_4', cat:'45', tag:'Kap. 5 · Lognormální rozdělení', q:'Doplň 3 klíčové vlastnosti lognormálního rozdělení (pozor na MUNI směr sešikmení!):',
+      blanks:[
+        { label:'Je symetrické, nebo asymetrické?', accept:['asymetricke','nesymetricke'], canonical:'asymetrické' },
+        { label:'Jakých hodnot nabývá (jen kladných / kladných i záporných)?', accept:['jen kladnych','kladnych','jen kladnych hodnot'], canonical:'jen kladných hodnot' },
+        { label:'Je v MUNI terminologii sešikmeno doleva, nebo doprava (vrchol je vlevo)?', accept:['doleva','sesikmeno doleva'], canonical:'doleva (vrchol vlevo!)' }
+      ],
+      hint:'Srážky a koncentrace nemůžou být záporné; vrchol je vlevo u nuly → v MUNI sešikmeno doleva.',
+      exp:'Lognormální rozdělení je asymetrické, nabývá jen kladných hodnot a v MUNI terminologii je sešikmeno doleva (vrchol vlevo).'
+    },
+    { id:'k6_1', cat:'6', tag:'Kap. 6 · Parametr & typy odhadů', q:'Doplň základní pojmy z odhadů parametrů:',
+      blanks:[
+        { label:'Parametr je číselná hodnota, která platí pro (výběr / celou populaci):', accept:['celou populaci','populaci','zakladni soubor','cely zakladni soubor'], canonical:'celou populaci (základní soubor)' },
+        { label:'Odhad jedním číslem (např. x̄ = 174 cm) se nazývá:', accept:['bodovy','bodovy odhad'], canonical:'bodový odhad' },
+        { label:'Odhad rozmezím od–do se nazývá:', accept:['intervalovy','intervalovy odhad'], canonical:'intervalový odhad' }
+      ],
+      hint:'Parametr patří populaci; jedno číslo = bodový, rozmezí = intervalový.',
+      exp:'Parametr platí pro celou populaci (základní soubor). Bodový odhad je jedno číslo, intervalový odhad udává rozmezí se zvolenou spolehlivostí.'
+    },
+    { id:'k6_2', cat:'6', tag:'Kap. 6 · Hladina významnosti α', q:'Doplň hladinu významnosti α (desetinným číslem) a správnou slovní interpretaci:',
+      blanks:[
+        { label:'Jaká je hladina významnosti α pro 90% interval spolehlivosti?', accept:['0.1','0.10'], canonical:'0,10' },
+        { label:'Jaká je hladina významnosti α pro 95% interval spolehlivosti?', accept:['0.05'], canonical:'0,05' },
+        { label:'Pro P(42 ≤ μ ≤ 48) = 0,95 říkáme: „Na hladině významnosti ___ % odhadujeme…“:', accept:['5','5%','5 %'], canonical:'5 % (nikoli 95 % ani 0,05 %!)' }
+      ],
+      hint:'Spolehlivost = 1 − α. Pro 95 % je α = 0,05 = 5 %.',
+      exp:'90 % → α = 0,10; 95 % → α = 0,05 = 5 %. Pozor: říkáme „s 95% spolehlivostí“ NEBO „na hladině významnosti 5 %“!'
+    },
+    { id:'k6_3', cat:'6', tag:'Kap. 6 · Z vs. t matice', q:'Které rozdělení (Z / t) použiješ pro intervalový odhad střední hodnoty μ?',
+      blanks:[
+        { label:'Známá směrodatná odchylka populace σ a velký výběr (n > 30):', accept:['z','normalni','z rozdeleni','z-rozdeleni','normovane normalni'], canonical:'Z (normální rozdělení)' },
+        { label:'Neznámá σ populace (mám jen výběrové s) a malý výběr (n < 30):', accept:['t','studentovo','t rozdeleni','t-rozdeleni','studentovo t'], canonical:'t (Studentovo rozdělení)' }
+      ],
+      hint:'Znám σ → Z; neznám σ + malý vzorek → vždy t.',
+      exp:'Při známé σ (a/nebo velkém výběru) používáme Z (normální), při neznámé σ a malém výběru (n < 30) vždy Studentovo t.'
+    },
+    { id:'k6_4', cat:'6', tag:'Kap. 6 · Přesnost × spolehlivost', q:'Co se stane se šířkou intervalu spolehlivosti (zúží se / rozšíří se)?',
+      blanks:[
+        { label:'Zvýšíme hladinu významnosti α (z 0,05 na 0,10, tj. 90 % místo 95 %):', accept:['zuzi se','zuzi','zmensi se','zmensi'], canonical:'zúží se' },
+        { label:'Zvětší se směrodatná odchylka σ (data jsou rozházenější):', accept:['rozsiri se','rozsiri','zvetsi se','zvetsi'], canonical:'rozšíří se' },
+        { label:'Co jediné obecně ZVYŠUJE přesnost odhadu bez ztráty spolehlivosti?', accept:['zvetseni velikosti vyberu','vetsi vyber','vetsi n','zvyseni n','zvetseni n','zvetseni rozsahu vyberu','vetsi vzorek'], canonical:'zvětšení velikosti výběru (větší n)' }
+      ],
+      hint:'Nižší spolehlivost (větší α) → užší interval; větší σ → širší interval; pro lepší přesnost potřebuješ větší n.',
+      exp:'Větší α (nižší spolehlivost) interval zúží, větší σ ho rozšíří. Přesnost bez ztráty spolehlivosti zvyšuje jedině větší rozsah výběru n.'
+    },
+    { id:'k7_1', cat:'78', tag:'Kap. 7 · Formulace H₀ slovně', q:'Formuluj správně nulovou hypotézu H₀ (vždy „žádný vliv / přesný logický opak“):',
+      blanks:[
+        { label:'Testujeme, zda dostupnost péče ovlivňuje délku života → H₀: Dostupnost péče …', accept:['nema vliv na delku zivota','nema vliv','nema vliv na prumernou delku zivota','neovlivnuje delku zivota','neovlivnuje'], canonical:'nemá vliv na průměrnou délku života' },
+        { label:'Ověřujeme, že hustota obyvatelstva klesá se vzdáleností od centra → H₀: Hustota …', accept:['neklesa s rostouci vzdalenosti od centra','neklesa se vzdalenosti od centra','neklesa se vzdalenosti','neklesa'], canonical:'neklesá s rostoucí vzdáleností od centra' },
+        { label:'Test normality (Shapiro–Wilk / K–S) → H₀: Data …', accept:['maji normalni rozdeleni','jsou normalni','pochazi z normalniho rozdeleni'], canonical:'mají normální rozdělení' }
+      ],
+      hint:'H₀ vždy popírá to, co chceme dokázat („nemá vliv“, „neklesá“); u testu normality je H₀ „data mají normální rozdělení“.',
+      exp:'H₀ je vždy „nic se neděje“ nebo přesný opak zkoumaného tvrzení (nemá vliv; neklesá; u normality = data jsou normální).'
+    },
+    { id:'k7_2', cat:'78', tag:'Kap. 7 · Rozhodování (kritická hodnota & p)', q:'Rozhodni (zamítáme H₀ / nezamítáme H₀) a u K–S testu napiš i závěr o normalitě:',
+      blanks:[
+        { label:'Testovací kritérium Z = 2,15; kritická hodnota = 1,96 → rozhodnutí:', accept:['zamitame h0','zamitam h0','zamitame nulovou hypotezu','zamitam nulovou hypotezu','zamitame','zamitam'], canonical:'zamítáme H₀' },
+        { label:'Testovací kritérium Z = 0,85; kritická hodnota = 1,96 → rozhodnutí:', accept:['nezamitame h0','nezamitam h0','nezamitame nulovou hypotezu','nezamitam nulovou hypotezu','nezamitame','nezamitam'], canonical:'nezamítáme H₀' },
+        { label:'p-hodnota = 0,005; hladina významnosti α = 0,01 → rozhodnutí:', accept:['zamitame h0','zamitam h0','zamitame nulovou hypotezu','zamitam nulovou hypotezu','zamitame','zamitam'], canonical:'zamítáme H₀ (protože 0,005 ≤ 0,01)' },
+        { label:'V K–S testu normality je kritérium VĚTŠÍ než kritická hodnota → mají data normalitu? (ano / ne):', accept:['ne','nemaji','nemaji normalni rozdeleni'], canonical:'ne (zamítáme H₀ → data nemají normální rozdělení)' }
+      ],
+      hint:'Kritérium > kritická hodnota NEBO p ≤ α → VŽDY zamítáme H₀!',
+      exp:'Vždy když je kritérium > kritická hodnota nebo p ≤ α, zamítáme H₀. U K–S testu normality to tedy znamená, že data NEMAJÍ normální rozdělení.'
+    },
+    { id:'k7_3', cat:'78', tag:'Kap. 7 · p-hodnota & Chyby I. a II. druhu', q:'Doplň přesné definice p-hodnoty a chyb rozhodování:',
+      blanks:[
+        { label:'Chyba I. druhu (α): ___ H₀, ačkoliv H₀ ve skutečnosti platí (zamítli / nezamítli):', accept:['zamitli','zamitli jsme','zamitneme','zamitnuti'], canonical:'zamítli jsme H₀ (odsoudili nevinného)' },
+        { label:'Chyba II. druhu (β): ___ H₀, ačkoliv H₀ ve skutečnosti neplatí (zamítli / nezamítli):', accept:['nezamitli','nezamitli jsme','nezamitneme','nezamitnuti'], canonical:'nezamítli jsme H₀ (propustili viníka)' },
+        { label:'Je p-hodnota „pravděpodobnost, že H₀ je pravdivá“? (ano / ne):', accept:['ne'], canonical:'ne (je to pravděpodobnost tak extrémního výsledku ZA PŘEDPOKLADU, že H₀ platí!)' }
+      ],
+      hint:'I. druh = zamítli jsme platnou H₀; II. druh = nezamítli jsme neplatnou H₀.',
+      exp:'Chyba I. druhu = zamítnutí platné H₀; Chyba II. druhu = nezamítnutí neplatné H₀. p-hodnota je P(tak extrémní výsledek | platí H₀).'
+    },
+    { id:'k7_4', cat:'78', tag:'Kap. 7–8 · Výběr správného testu', q:'Který konkrétní test použiješ v těchto situacích?',
+      blanks:[
+        { label:'Ověření shody 2 rozptylů před dvouvýběrovým t-testem:', accept:['f-test','f test','ftest'], canonical:'F-test' },
+        { label:'Hladina cholesterolu u týchž pacientů před a po 1 měsíci léku (normální):', accept:['parovy t-test','parovy t test','t-test pro parove hodnoty','t test pro parove hodnoty'], canonical:'párový t-test' },
+        { label:'Typy půdy (písčitá–hlinitá–jílovitá = ordinální) v horském vs. nížinném regionu:', accept:['mann-whitney','mann-whitney u test','mann whitney u test','mann-whitneyuv test','mann whitney'], canonical:'Mann–Whitney U test' },
+        { label:'2 závislé skupiny (před/po), ale data NEJSOU normální:', accept:['wilcoxon','wilcoxonuv parovy','wilcoxonuv parovy test','wilcoxon parovy'], canonical:'Wilcoxonův párový test' },
+        { label:'Pro soubory s jakým rozsahem (malým / velkým) je vhodný χ² test normality?', accept:['velkym','velkym rozsahem','s velkym rozsahem','velky'], canonical:'s velkým rozsahem' }
+      ],
+      hint:'2 rozptyly = F-test; před/po normální = párový t-test; 2 nezávislé ordinální/nenormální = Mann–Whitney U; před/po nenormální = Wilcoxon párový; χ² potřebuje velké n.',
+      exp:'F-test (rozptyly), párový t-test (před/po normální), Mann–Whitney U (2 nezávislé neparametricky), Wilcoxon párový (před/po neparametricky), χ² test normality vyžaduje velký rozsah souboru.'
+    },
+    { id:'k7_5', cat:'78', tag:'Kap. 7–8 · Parametrické vs. neparametrické', q:'Jaký je hlavní princip neparametrických testů (Mann–Whitney U, Wilcoxon) — s čím pracují místo původních hodnot?',
+      blanks:[
+        { label:'Místo původních hodnot pracují s jejich:', accept:['poradim','poradi','ranks','s poradim'], canonical:'pořadím (ranks)' },
+        { label:'Vyžadují neparametrické testy normální rozdělení dat? (ano / ne):', accept:['ne'], canonical:'ne' }
+      ],
+      hint:'Seřadí data od 1. do n-tého místa.',
+      exp:'Neparametrické testy nevyžadují normalitu dat a místo původních hodnot pracují s jejich pořadím (ranks).'
+    },
+    { id:'k9_1', cat:'910', tag:'Kap. 9 · Korelace – základy', q:'Doplň základní pojmy z korelační analýzy:',
+      blanks:[
+        { label:'Jak se nazývá bodový graf vztahu dvou proměnných v korelaci?', accept:['korelacni pole'], canonical:'korelační pole' },
+        { label:'Znečištění ovzduší → výskyt respiračních nemocí. Která je NEZÁVISLÁ (x)?', accept:['znecisteni ovzdusi','znecisteni','koncentrace znecistujicich latek'], canonical:'znečištění ovzduší (příčina)' },
+        { label:'Dostupnost služeb → kvalita života. Která je ZÁVISLÁ (y)?', accept:['kvalita zivota','kvalita zivota obyvatel'], canonical:'kvalita života obyvatel (následek)' },
+        { label:'Která korelace je silnější: r = +0,90 nebo r = −0,90?', accept:['stejne','stejne silne','obe stejne','jsou stejne','stejne silna'], canonical:'obě jsou stejně silné (znaménko je jen směr!)' }
+      ],
+      hint:'Graf = korelační pole; příčina = nezávislá x, následek = závislá y; sílu určuje |r|.',
+      exp:'Korelační pole = bodový graf; x = příčina (nezávislá), y = následek (závislá); +0,90 a −0,90 jsou stejně silné korelace s opačným směrem.'
+    },
+    { id:'k9_2', cat:'910', tag:'Kap. 9 · Determinace r² & testy', q:'Spočítej koeficient determinace a rozhodni chyták s p-hodnotou:',
+      blanks:[
+        { label:'r = 0,2 → kolik % variability y vysvětluje proměnná x?', accept:['4','4%','4 %'], canonical:'4 % (0,2² = 0,04)' },
+        { label:'r = 0,1 → kolik % variability jedné proměnné vysvětluje druhá?', accept:['1','1%','1 %'], canonical:'1 % (0,1² = 0,01)' },
+        { label:'Jaký korelační koeficient zvolíš pro ordinální nebo nenormální data?', accept:['spearman','spearmanuv','spearmanova korelace','spearmanuv koeficient','rs','kendall','kendallovo tau'], canonical:'Spearmanův (rₛ) / Kendallovo τ' },
+        { label:'Zadání dá r = −0,8 a p = 0,066, ale NEUVEDE α. Lze vyslovit závěr? (ano / ne):', accept:['ne','nelze'], canonical:'ne (bez znalosti α nelze p = 0,066 vyhodnotit!)' }
+      ],
+      hint:'r² · 100 = %. Bez zadaného α (0,05 vs. 0,10) nejde p = 0,066 rozhodnout!',
+      exp:'0,2² = 4 %, 0,1² = 1 %. Pro nenormální/ordinální data Spearman (rₛ). Bez zadané hladiny α nelze z p = 0,066 vyslovit závěr.'
+    },
+    { id:'k10_1', cat:'910', tag:'Kap. 10 · Rovnice regresní přímky', q:'Máme rovnici lineární regrese pro teplotu vzduchu podle nadmořské výšky: y′ = 15 − 0,005x.',
+      blanks:[
+        { label:'Jak se nazývá číslo 15 (parametr a) v této rovnici?', accept:['prusecik s osou y','prusecik regresni primky s osou y','prusecik','usek','intercept'], canonical:'průsečík regresní přímky s osou y (úsek a)' },
+        { label:'Je závislost přímá, nebo nepřímá (podle znaménka u b)?', accept:['neprima'], canonical:'nepřímá (b = −0,005 < 0)' },
+        { label:'Vypočítej teplotu y′ ve výšce x = 1000 m (ve °C):', accept:['10','10 c','10 °c'], canonical:'10 °C' },
+        { label:'Jak se nazývá svislá odchylka skutečného bodu od přímky (yᵢ − y′ᵢ)?', accept:['reziduum','rezidua','chyba modelu'], canonical:'reziduum' }
+      ],
+      hint:'a = průsečík s osou y; záporné b = nepřímá; dosadíš x = 1000: 15 − 0,005·1000.',
+      exp:'15 je průsečík s osou y; záporné b znamená nepřímou závislost; y′ = 15 − 5 = 10 °C; odchylka od přímky = reziduum.'
+    },
+    { id:'k10_2', cat:'910', tag:'Kap. 10 · ANOVA v regresi & intervaly', q:'Vyhodnoť výsledky metodou ANOVA a doplň význam intervalů spolehlivosti v regresi:',
+      blanks:[
+        { label:'ANOVA vhodnosti modelu: F = 12,9; p = 0,0552. Na jaké hladině (0,05 / 0,1) je model vhodný?', accept:['0.1','0.10','10%','10 %'], canonical:'0,1 (protože 0,0552 > 0,05, ale ≤ 0,10)' },
+        { label:'b = −0,00027; p-hodnota u b = 0,0541 (hladina α = 0,05). Jaká je závislost (směr + významnost)?', accept:['neprima statisticky nevyznamna','neprima nevyznamna','neprima a nevyznamna','neprima a statisticky nevyznamna'], canonical:'nepřímá statisticky nevýznamná' },
+        { label:'Intervaly spolehlivosti v regresi udávají rozsah pro kterou proměnnou (x / y)?', accept:['y','zavislou','zavislou promennou y','hodnoty y'], canonical:'závislou proměnnou y (nikoli x!)' },
+        { label:'Kde je pás spolehlivosti kolem přímky nejužší (uprostřed / na krajích)?', accept:['uprostred','ve stredu','v tezisti'], canonical:'uprostřed (v těžišti x̄, ȳ)' }
+      ],
+      hint:'p = 0,0552 spadá pod 0,10; záporné b = nepřímá, p > 0,05 = nevýznamná; v regresi předpovídáme y.',
+      exp:'Model je vhodný na α = 0,1; b < 0 a p > 0,05 = nepřímá statisticky nevýznamná závislost; intervaly i pás jsou vždy pro závislou proměnnou y (nejužší uprostřed).'
+    }
+  ];
+
+  let currentCat = 'ALL', currentList = [...QUESTIONS];
+  const state = {};
+  function updateRetryTab(){
+    $('qt_retryTab').textContent = `🔁 K opakování (${retrySet.size})`;
+    document.querySelector('#qt_filters [data-cat="ALL"]').textContent = `Vše (${QUESTIONS.length})`;
+  }
+  function getFiltered(cat){
+    if(cat==='ALL') return [...QUESTIONS];
+    if(cat==='RETRY') return QUESTIONS.filter(q=>retrySet.has(q.id));
+    return QUESTIONS.filter(q=>q.cat===cat);
+  }
+  function updateScore(){
+    let done=0, ok=0;
+    currentList.forEach(q=>{ if(state[q.id]?.checked){ done++; if(state[q.id].ok) ok++; } });
+    const tot = currentList.length;
+    $('qt_scoreTxt').textContent = `Zodpovězeno: ${done} / ${tot} · Správně: ${ok}`;
+    $('qt_barFill').style.width = tot ? `${Math.round(ok/tot*100)}%` : '0%';
+  }
+  function buildFb(q, st){
+    const list = q.blanks.map((bl,i)=>`<li><b>${bl.label}</b> ${st.blankOk[i]?'✅':'❌'} → <b>${bl.canonical}</b></li>`).join('');
+    return `<b>${st.ok?'✅ Správně!':'❌ Mrkni na řešení (přidáno do „K opakování“):'}</b><ul style="margin:6px 0 6px 18px;padding:0">${list}</ul><div>${q.exp}</div>`;
+  }
+  function render(){
+    const box = $('qt_quiz');
+    if(!currentList.length){
+      box.innerHTML = `<div class="qt-empty"><h3>🎉 Nemáš tu žádné otázky k opakování!</h3><p>Jakmile někde uděláš chybu nebo si otázku označíš hvězdičkou ⭐, objeví se přesně tady.</p><button type="button" class="qt-btn qt-btn-p" data-act="all">Zpět na všechny otázky</button></div>`;
+      updateScore(); return;
+    }
+    box.innerHTML = currentList.map((q, idx)=>{
+      const st = state[q.id] || {}, starred = retrySet.has(q.id);
+      const cls = st.checked ? (st.ok ? 'ok' : 'bad') : '';
+      const blanksHtml = q.blanks.map((bl, bi)=>{
+        const val = (st.inputs && st.inputs[bi]) ? st.inputs[bi].replace(/"/g,'&quot;') : '';
+        const inCls = st.checked ? (st.blankOk?.[bi] ? 'in-ok' : 'in-bad') : '';
+        return `<div class="qt-row"><label for="qin_${q.id}_${bi}">${bl.label}</label><input id="qin_${q.id}_${bi}" class="${inCls}" type="text" value="${val}" placeholder="Napiš odpověď…" autocomplete="off" data-qid="${q.id}"></div>`;
+      }).join('');
+      return `<div class="qt-card ${cls}"><div class="qt-head"><span class="qt-tag">#${idx+1} · ${q.tag}</span><button type="button" class="qt-star ${starred?'on':''}" data-act="star" data-id="${q.id}">${starred?'⭐ K opakování':'☆ Označit k opakování'}</button></div><div class="qt-q">${q.q}</div>${q.svg?`<div class="qt-svg">${q.svg}</div>`:''}<div class="qt-blanks">${blanksHtml}</div><div class="qt-actions"><button type="button" class="qt-btn qt-btn-p" data-act="check" data-id="${q.id}">✔ Zkontrolovat</button><button type="button" class="qt-btn qt-btn-g" data-act="hint" data-id="${q.id}">💡 Nápověda</button><button type="button" class="qt-btn qt-btn-g" data-act="reveal" data-id="${q.id}">👁 Ukázat řešení</button>${st.checked && !st.ok ? `<button type="button" class="qt-btn qt-btn-ok" data-act="selfok" data-id="${q.id}">✓ Uznat si (jiná formulace)</button>` : ''}</div><div class="qt-hint" id="qhint_${q.id}">${q.hint}</div><div class="qt-fb ${st.checked?(st.ok?'ok':'bad'):''}" style="${st.checked?'display:block':''}">${st.checked?buildFb(q,st):''}</div></div>`;
+    }).join('');
+    updateScore();
+  }
+  function checkOne(id, skip){
+    const q = QUESTIONS.find(x=>x.id===id);
+    const inputs = q.blanks.map((_,bi)=>{ const el=$(`qin_${id}_${bi}`); return el?el.value:''; });
+    const blankOk = q.blanks.map((bl,bi)=>matchAnswer(inputs[bi], bl.accept));
+    const ok = blankOk.every(Boolean);
+    state[id] = { checked:true, ok, inputs, blankOk };
+    if(!ok) retrySet.add(id); else if(currentCat==='RETRY') retrySet.delete(id);
+    saveRetry(); if(!skip) render();
+  }
+  function selectCat(cat){
+    currentCat = cat;
+    document.querySelectorAll('#qt_filters .qt-pill').forEach(p=>p.classList.toggle('active', p.dataset.cat===cat));
+    currentList = getFiltered(cat); render();
+  }
+  $('qt_quiz').addEventListener('click', e=>{
+    const btn = e.target.closest('button[data-act]'); if(!btn) return;
+    const act = btn.dataset.act, id = btn.dataset.id;
+    if(act==='all') selectCat('ALL');
+    else if(act==='check') checkOne(id);
+    else if(act==='reveal') checkOne(id);
+    else if(act==='hint'){ const h=$(`qhint_${id}`); if(h) h.style.display=h.style.display==='block'?'none':'block'; }
+    else if(act==='star'){ if(retrySet.has(id)) retrySet.delete(id); else retrySet.add(id); saveRetry(); render(); }
+    else if(act==='selfok'){ if(state[id]){ state[id].ok=true; state[id].blankOk=state[id].blankOk.map(()=>true); retrySet.delete(id); saveRetry(); render(); } }
+  });
+  $('qt_quiz').addEventListener('keydown', e=>{
+    if(e.key==='Enter' && e.target.dataset.qid) checkOne(e.target.dataset.qid);
+  });
+  document.querySelectorAll('#qt_filters .qt-pill').forEach(b=>b.addEventListener('click',()=>selectCat(b.dataset.cat)));
+  $('qt_checkAll').addEventListener('click',()=>{ currentList.forEach(q=>checkOne(q.id,true)); render(); });
+  $('qt_startRetry').addEventListener('click',()=>{ retrySet.forEach(id=>delete state[id]); selectCat('RETRY'); });
+  $('qt_shuffle').addEventListener('click',()=>{ for(let i=currentList.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [currentList[i],currentList[j]]=[currentList[j],currentList[i]]; } render(); });
+  $('qt_reset').addEventListener('click',()=>{ currentList.forEach(q=>delete state[q.id]); render(); });
+  updateRetryTab(); render();
+})();
 </script>
 </body>
 </html>
